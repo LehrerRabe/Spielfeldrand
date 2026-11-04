@@ -337,6 +337,42 @@ label.tool{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>.seg.modes{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:var(--r)}
+.seg.modes button{border-radius:calc(var(--r) - 4px)}
+.mq .mrow,.field .mrow{display:flex;gap:8px;align-items:center}
+.mq .mrow input,.field .mrow input{max-width:180px}
+.munit{font-weight:700;color:var(--muted)}
+.mq select{max-width:320px}
+.mq input.ok,.mq select.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--surface))}
+.mq input.no,.mq select.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
+.uvsearch{flex-wrap:nowrap;align-items:stretch}.uvsearch input{flex:1;min-width:0}
+.uvlist{display:grid;gap:10px}
+.uvitem{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.uvitem>div:first-child{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 260px}
+.uvitem small{color:var(--muted)}
+table.rub td.rc{text-align:center;width:54px;padding:6px 2px}
+table.rub th.lvh{text-align:center;font-size:1rem;width:54px}
+table.rub th.lvh small{display:block;font-family:inherit;font-size:.68rem;font-weight:400;color:var(--muted);line-height:1.15}
+table.rub tr.grp td{background:var(--accent-soft);font-weight:800;color:var(--accent)}
+.rbtn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.rbtn[aria-pressed="true"]{background:var(--court);border-color:var(--court);color:#fff}
+.wt{font-size:.8rem;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 7px}
+.bwres .score{font-size:1.25rem;font-weight:800}
+.gkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px}
+.gk{display:flex;align-items:center;gap:6px}.gk span:first-child{min-width:58px;font-weight:700}.gk input{width:74px;padding:7px 9px}
+.zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.zclock{transition:background-color .3s}.zclock.rest{background:#2D8A57}.zclock.fin{background:#3A4A5C}
+.zclock .clockt.big{font-size:4.6rem}.zclock .zl{color:#fff;opacity:.9;display:block}
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.wstep{display:flex;flex-direction:column;gap:2px;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-s);padding:9px 11px;font:inherit;cursor:pointer}
+.wstep small{color:var(--muted);font-size:.75rem}.wstep span{font-size:.8rem;color:var(--muted)}
+.wstep.cur{border-color:var(--court);box-shadow:inset 0 0 0 1px var(--court)}
+.wstep.ok{background:color-mix(in srgb,var(--good) 10%,var(--surface))}.wstep.ok b::after{content:" ✓";color:var(--good)}
+.wcard{display:flex;flex-direction:column;gap:10px}.wsay{font-size:1.12rem;line-height:1.55}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.pcard{border:1px solid #9AA8AE;border-radius:3mm;padding:3mm;break-inside:avoid;font-size:9.5pt}.pcard small{color:#55637A}.pcard b{display:block;font-size:11pt;margin:1mm 0}.pcard p{margin:1mm 0}
+@media (max-width:560px){.seg.modes{grid-template-columns:1fr 1fr}.zclock .clockt.big{font-size:3.4rem}table.rub td.rc,table.rub th.lvh{width:40px}.rbtn{width:34px;height:34px}}
+</style>
 </head>
 <body>
 
@@ -4870,6 +4906,373 @@ zz:'<rect x="8" y="8" width="32" height="32" rx="7"/><circle cx="17" cy="17" r="
 const sportIcon=(id,cls='sicon')=>`<svg class="${cls}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id]||(/^i[a-f]\d$/.test(id)?ICONS.th:'')}</svg>`;
 
 
+
+/* Sporttheorie Klasse 5/6 – je ein Thema pro Inhaltsfeld,
+   nach KLP Sport Sek I G9 (2019), Kap. 2.4.1 Kompetenzerwartungen bis zum Ende der Erprobungsstufe */
+(function(){
+const T5=[];
+T5.push({id:'ia5',th:true,if:'a',lk:false,name:'Meinen Körper spüren und Bewegungen beobachten',sub:'Sinne, Körpergefühl, Bewegungsmerkmale, Hilfen',bf:'Inhaltsfeld a · Bewegungsstruktur und Bewegungslernen',field:'grid',
+L:{u:{t:'Meinen Körper spüren und Bewegungen beobachten',s:[
+['Was mein Körper spürt','Beim Sport spürt man den eigenen Körper besonders gut. Nach einem Lauf schlägt das [Herz] schneller, und man atmet tiefer. Die Haut wird warm, und man schwitzt. Bei einer Rolle merkt man, wie sich der Körper dreht. Auf einem schmalen Balken spürt man, ob man im [Gleichgewicht] ist. Wenn man den Körper fest anspannt, fühlt er sich wie ein Brett an. Das nennt man [Körperspannung]. Wer genau auf seinen Körper achtet, kann besser beschreiben, was gut klappt und was nicht.',
+ [['Nenne drei Dinge, die du nach einem schnellen Lauf an deinem Körper spürst.','Z. B. Herz schlägt schneller, tiefere Atmung, warme Haut, Schwitzen.'],['Was ist Körperspannung?','Den ganzen Körper fest anspannen, sodass er sich wie ein Brett anfühlt.']]],
+['Unsere Sinne beim Sport','Für jede Bewegung braucht man seine [Sinne]. Mit den Augen sieht man den Ball, die Mitspieler und die Linien. Mit den Ohren hört man den Pfiff oder den Zuruf der Mitspielerin. Im Ohr sitzt auch der [Gleichgewichtssinn]. Er meldet, ob man gerade steht oder kippt. Über die Haut spürt man, wo der Ball die Hand berührt. Und die Muskeln melden, wie die Arme und Beine gerade stehen. Schließt man beim Balancieren die [Augen], wird es viel schwerer. Dann fehlt ein wichtiger Sinn.',
+ [['Welche Sinne brauchst du beim Fangen eines Balls?','Z. B. Augen (Ball sehen), Tastsinn (Ball in der Hand spüren), Muskelsinn (Lage der Arme).'],['Warum ist Balancieren mit geschlossenen Augen schwerer?','Weil die Augen als wichtiger Sinn für das Gleichgewicht fehlen.']]],
+['Bewegungen haben Merkmale','Jede Bewegung kann man genau anschauen. Dabei achtet man auf bestimmte [Merkmale]. Ist die Bewegung schnell oder langsam? Ist sie fließend oder stockt sie? Bleibt der Körper gespannt? Beim Weitsprung gibt es einen [Anlauf], einen Absprung, einen Flug und eine Landung. Beim Werfen holt man zuerst aus und wirft dann. Eine gute Bewegung hat oft einen gleichmäßigen [Rhythmus], zum Beispiel beim Hürdenlauf. Wer die Merkmale kennt, kann sie beim Üben gezielt verbessern.',
+ [['In welche Teile kann man einen Weitsprung einteilen?','Anlauf, Absprung, Flug, Landung.'],['Nenne zwei Merkmale, auf die man bei einer Bewegung achten kann.','Z. B. schnell oder langsam, fließend oder stockend, Körperspannung, Rhythmus.']]],
+['Genau beobachten','Beim Beobachten schaut man nicht einfach irgendwie zu. Man legt vorher fest, worauf man achtet. Diese Punkte heißen [Kriterien]. Für eine Rolle vorwärts sind das zum Beispiel: Kinn zur Brust, runder Rücken, Aufstehen ohne Hände. Man schaut jedes Kriterium nacheinander an. Danach gibt man eine [Rückmeldung]: Zuerst sagt man, was schon gut war. Dann gibt man einen Tipp. Mit einem Tablet kann man die Bewegung auch filmen und in [Zeitlupe] anschauen. Dafür braucht man immer die Erlaubnis.',
+ [['Was sind Kriterien beim Beobachten?','Punkte, die man vorher festlegt, auf die man achtet, z. B. „Kinn zur Brust“.'],['Wie gibt man eine gute Rückmeldung?','Zuerst sagen, was gut war, dann einen Tipp geben.']]],
+['Hilfen beim Lernen','Neue Bewegungen lernt man leichter mit [Hilfen]. Eine Mitschülerin kann dich beim Turnen festhalten oder stützen. Das ist eine [Hilfestellung]. Eine schräge Matte macht die Rolle leichter. So eine Hilfe durch den Aufbau heißt Geländehilfe. Auch Bilder helfen, weil man sieht, wie die Bewegung aussehen soll. Beim Anlauf kann die Lehrkraft [klatschen]. Dann findet man leichter den richtigen Rhythmus. Wenn die Bewegung gut klappt, lässt man die Hilfen nach und nach weg.',
+ [['Nenne drei Hilfen, mit denen man eine Bewegung leichter lernt.','Z. B. Hilfestellung, schräge Matte (Geländehilfe), Bilder, Klatschen.'],['Was passiert mit den Hilfen, wenn eine Bewegung gut klappt?','Man lässt sie nach und nach weg.']]],
+['Bewegungen beurteilen','Am Ende einer Übung kann man beurteilen, wie gut eine Bewegung schon gelingt. Dafür nutzt man wieder die [Kriterien]. Man kann zählen, wie viele Kriterien erfüllt sind. Zum Beispiel: Bei der Rolle sind zwei von drei Kriterien erfüllt. Wichtig ist ein faires Urteil. Man beurteilt die [Bewegung], nicht die Person. Man vergleicht auch mit dem eigenen [Fortschritt]: Was klappt heute besser als letzte Woche? So sieht jeder, dass sich Üben lohnt.',
+ [['Wie kann man beurteilen, wie gut eine Bewegung gelingt?','Man prüft die Kriterien und zählt, wie viele erfüllt sind.'],['Warum ist der Vergleich mit dem eigenen Fortschritt sinnvoll?','Man sieht, dass sich Üben lohnt, auch wenn andere schon weiter sind.']]]
+]}},
+quiz:[
+ ['Was schlägt nach einem schnellen Lauf schneller?',['Das Herz','Die Füße','Die Ohren','Die Haare'],0,1],
+ ['Wo sitzt der Gleichgewichtssinn?',['Im Bauch','Im Ohr','In der Nase','Im Knie'],1,1],
+ ['Was bedeutet Körperspannung?',['Ganz locker sein','Den Körper fest wie ein Brett halten','Schnell laufen','Laut rufen'],1,1],
+ ['Welche Teile hat ein Weitsprung?',['Anlauf, Absprung, Flug, Landung','Nur Anlauf','Werfen und Fangen','Rolle und Stand'],0,1],
+ ['Was sagt man bei einer Rückmeldung zuerst?',['Was schlecht war','Was schon gut war','Gar nichts','Die Note'],1,1],
+ ['Was ist eine Hilfestellung?',['Jemand stützt oder hält dich beim Turnen','Ein Pfiff','Eine Regel','Ein Wettkampf'],0,1],
+ ['Warum ist Balancieren mit geschlossenen Augen schwerer?',['Weil es dunkel ist','Weil ein wichtiger Sinn fehlt','Weil der Balken wackelt','Weil man müde ist'],1,0],
+ ['Was sind Kriterien beim Beobachten?',['Festgelegte Punkte, auf die man achtet','Die Namen der Kinder','Die Uhrzeit','Die Kleidung'],0,0],
+ ['Eine schräge Matte für die Rolle ist eine …',['Geländehilfe','Strafe','Pause','Regel'],0,0],
+ ['Was beurteilt man bei einer Bewegung?',['Die Person','Die Bewegung','Die Kleidung','Die Freunde'],1,0],
+ ['Wozu kann man beim Beobachten ein Tablet nutzen?',['Zum Spielen','Um die Bewegung in Zeitlupe anzusehen','Um Musik zu hören','Gar nicht'],1,0],
+ ['Was hilft, beim Anlauf einen Rhythmus zu finden?',['Klatschen','Augen schließen','Stehen bleiben','Flüstern'],0,0]
+],
+mo:[['Körperspannung','Körper fest wie ein Brett halten'],['Gleichgewicht','sicher stehen, ohne umzufallen'],['Gleichgewichtssinn','Sinn im Ohr, der meldet, ob man kippt'],['Merkmal','Eigenschaft einer Bewegung, z. B. schnell oder fließend'],['Rhythmus','gleichmäßiger Takt einer Bewegung'],['Kriterium','Punkt, auf den man beim Beobachten achtet'],['Rückmeldung','Lob und Tipp nach einer Beobachtung'],['Hilfestellung','Unterstützung durch eine andere Person'],['Geländehilfe','Aufbau, der die Bewegung leichter macht'],['Fortschritt','Verbesserung im Vergleich zu früher']],
+sk:{u:['Zeichne eine Strichfigur in Körperspannung und eine ohne Körperspannung.','Zeichne einen Weitsprung in vier Bildern: Anlauf, Absprung, Flug, Landung.','Zeichne einen Aufbau mit einer Geländehilfe für die Rolle vorwärts.']},
+de:{u:'Erfinde eine Station, an der Kinder ihr Gleichgewicht üben. Beschreibe, wie man sie leichter und schwerer machen kann.'},
+beob:'Beobachte eine Bewegung in der laufenden Stunde (ohne Namen). Lege drei Kriterien fest und schreibe auf, welche erfüllt sind.'});
+
+T5.push({id:'ib5',th:true,if:'b',lk:false,name:'Bewegungen verändern und vorführen',sub:'Grundformen, Variation, Aufstellungen, Präsentation',bf:'Inhaltsfeld b · Bewegungsgestaltung',field:'stage',
+df:['Name unserer Vorführung','Welche Grundformen wir nutzen (z. B. gehen, hüpfen, drehen)','Wie wir die Bewegungen verändern','Unsere Aufstellungen','Anfangs- und Schlussbild'],
+L:{u:{t:'Bewegungen verändern und vorführen',s:[
+['Grundformen der Bewegung','Es gibt Bewegungen, die fast jeder kann: gehen, laufen, hüpfen, springen, drehen und rollen. Das sind [Grundformen] der Bewegung. Aus ihnen kann man viele neue Bewegungen bauen. Ein Hüpfer mit einer halben Drehung ist schon etwas Neues. Beim Tanzen, beim Turnen und bei der [Gymnastik] werden Grundformen ständig verbunden. Auch mit einem [Seil], einem Reifen oder einem Ball kann man sie ausführen. So entsteht eine eigene kleine Vorführung.',
+ [['Nenne vier Grundformen der Bewegung.','Z. B. gehen, laufen, hüpfen, springen, drehen, rollen.'],['Wie kann aus Grundformen etwas Neues entstehen?','Man verbindet sie, z. B. Hüpfer mit Drehung, oder führt sie mit einem Seil, Reifen oder Ball aus.']]],
+['Bewegungen verändern','Eine Bewegung kann man auf viele Arten [verändern]. Man kann sie schnell oder langsam machen. Man kann sie groß oder klein machen. Man kann sie hoch in die Luft oder tief am Boden ausführen. Man kann vorwärts, rückwärts oder seitwärts gehen. Auch die [Kraft] lässt sich ändern: Ein Schritt kann stampfend oder ganz leise sein. Wer eine Bewegung verändert, nennt das [Variation]. So wird aus einer einfachen Bewegung eine spannende Gestaltung.',
+ [['Nenne drei Möglichkeiten, eine Bewegung zu verändern.','Z. B. schnell/langsam, groß/klein, hoch/tief, Richtung, laut/leise.'],['Was bedeutet Variation?','Eine Bewegung verändern.']]],
+['Aufstellungen','Wenn eine Gruppe zusammen etwas vorführt, braucht sie eine [Aufstellung]. In einer Reihe stehen alle nebeneinander. Im Kreis schauen alle zur Mitte oder nach außen. Bei einer Gasse stehen sich zwei Reihen gegenüber. In einem Block stehen alle in mehreren Reihen hintereinander. Eine Gruppe kann ihre Aufstellung während der Vorführung [wechseln]. Das sieht schön aus. Wichtig ist, dass jeder seinen [Platz] kennt und niemand verdeckt wird.',
+ [['Nenne drei Aufstellungen für eine Gruppe.','Z. B. Reihe, Kreis, Gasse, Block.'],['Warum muss jeder in der Gruppe seinen Platz kennen?','Damit die Aufstellung klappt und niemand verdeckt wird.']]],
+['Nachmachen und umgestalten','Viele Gestaltungen beginnen mit dem [Nachmachen]. Die Lehrkraft zeigt eine Bewegungsfolge, und alle machen sie nach. Dann wird sie umgestaltet. Man verändert zum Beispiel das Tempo oder die Richtung. Danach erfindet die Gruppe eigene [Teile]. Am Ende wird alles zu einer Folge verbunden. Hilfreich ist es, die Folge zu zählen, zum Beispiel in [Achtern]. So weiß jeder, wann welche Bewegung kommt.',
+ [['In welchen Schritten entsteht eine Gestaltung?','Nachmachen, umgestalten, eigene Teile erfinden, verbinden.'],['Warum zählt man eine Bewegungsfolge?','Damit jeder weiß, wann welche Bewegung kommt.']]],
+['Vorführen','Am Ende zeigt man die Gestaltung den anderen. Das ist eine [Präsentation]. Am Anfang stehen alle still in einem Anfangsbild. Dann beginnt die Bewegung. Am Ende frieren alle in einem [Schlussbild] ein. Wer vorführt, schaut zum Publikum. Wenn ein Fehler passiert, macht man einfach weiter. Das Publikum schaut leise zu und klatscht am Ende. Lampenfieber ist normal. Tief [atmen] hilft vor dem Auftritt.',
+ [['Was ist ein Schlussbild?','Am Ende frieren alle in einer Haltung ein.'],['Was macht man, wenn bei der Vorführung ein Fehler passiert?','Einfach weitermachen.']]],
+['Vorführungen beurteilen','Nach einer Vorführung gibt das Publikum eine [Rückmeldung]. Dafür gibt es einfache Kriterien. Passen die Bewegungen zur Musik? Bewegen sich alle gleichzeitig, wenn es so geplant ist? Gibt es ein klares Anfangs- und Schlussbild? Werden Aufstellungen [gewechselt]? Man sagt zuerst, was gut gelungen ist, und gibt dann einen Tipp. Eine Rückmeldung ist immer [freundlich]. Niemand wird ausgelacht.',
+ [['Nenne drei Kriterien, nach denen man eine Vorführung beurteilen kann.','Z. B. passt zur Musik, alle gleichzeitig, Anfangs- und Schlussbild, Aufstellungswechsel.'],['Wie gibt man nach einer Vorführung eine gute Rückmeldung?','Freundlich: zuerst Gelungenes nennen, dann einen Tipp geben.']]]
+]}},
+quiz:[
+ ['Welche ist eine Grundform der Bewegung?',['Hüpfen','Schreiben','Lesen','Rechnen'],0,1],
+ ['Wie kann man eine Bewegung verändern?',['Schneller oder langsamer machen','Gar nicht','Nur beim Fußball','Nur mit Musik'],0,1],
+ ['Was ist eine Gasse?',['Zwei Reihen stehen sich gegenüber','Alle stehen im Kreis','Einer steht allein','Alle liegen am Boden'],0,1],
+ ['Was passiert im Schlussbild?',['Alle laufen weg','Alle frieren in einer Haltung ein','Alle klatschen','Alle sprechen'],1,1],
+ ['Was tut man bei einem Fehler in der Vorführung?',['Weitermachen','Weglaufen','Weinen','Neu anfangen'],0,1],
+ ['Wie verhält sich das Publikum?',['Laut rufen','Leise zuschauen und am Ende klatschen','Mitspielen','Auslachen'],1,1],
+ ['Was bedeutet Variation?',['Eine Bewegung verändern','Eine Regel','Ein Gerät','Eine Pause'],0,0],
+ ['In welchen Zählzeiten zählt man oft Bewegungsfolgen?',['In Achtern','In Hundertern','In Zweiern','Gar nicht'],0,0],
+ ['Womit kann man Grundformen auch ausführen?',['Mit Seil, Reifen oder Ball','Nur mit Schuhen','Nur im Wasser','Nur im Liegen'],0,0],
+ ['Was ist der erste Schritt beim Gestalten oft?',['Nachmachen','Bewerten','Aufräumen','Pause'],0,0],
+ ['Was ist eine Präsentation?',['Das Vorführen einer Gestaltung','Ein Spiel','Eine Matte','Eine Note'],0,0],
+ ['Warum soll niemand verdeckt werden?',['Damit das Publikum alle sieht','Damit es schneller geht','Weil es eine Strafe gibt','Ohne Grund'],0,0]
+],
+mo:[['Grundform','einfache Bewegung wie gehen, hüpfen oder drehen'],['Variation','Veränderung einer Bewegung'],['Aufstellung','Anordnung der Gruppe'],['Reihe','alle stehen nebeneinander'],['Gasse','zwei Reihen stehen sich gegenüber'],['Block','mehrere Reihen hintereinander'],['Anfangsbild','Haltung aller zu Beginn'],['Schlussbild','alle frieren am Ende ein'],['Präsentation','Vorführung vor Publikum'],['Achter','Zählweise einer Bewegungsfolge']],
+sk:{u:['Zeichne von oben vier Aufstellungen: Reihe, Kreis, Gasse, Block.','Zeichne ein Anfangsbild und ein Schlussbild deiner Gruppe als Strichfiguren.','Zeichne den Weg deiner Gruppe durch den Raum mit zwei Aufstellungswechseln.']},
+de:{u:'Erfinde mit Grundformen (gehen, hüpfen, drehen, springen) eine kurze Vorführung für vier Kinder. Lege Aufstellungen, Anfangsbild und Schlussbild fest.'},
+beob:'Beobachte in der laufenden Stunde eine Gruppe (ohne Namen), die etwas vorführt. Welche Grundformen und Aufstellungen erkennst du?'});
+
+T5.push({id:'ic5',th:true,if:'c',lk:false,name:'Mutig und sicher',sub:'Herausforderungen einschätzen, Unterstützung geben',bf:'Inhaltsfeld c · Wagnis und Verantwortung',field:'grid',
+L:{u:{t:'Mutig und sicher',s:[
+['Was ist eine Herausforderung?','Im Sport gibt es viele Aufgaben, die etwas [Mut] brauchen. Man springt vom Kasten auf die Matte, klettert an der Sprossenwand nach oben oder balanciert über eine wackelige Bank. So eine Aufgabe ist eine [Herausforderung]. Sie ist nicht zu leicht und nicht zu schwer. Wenn sie gelingt, ist man stolz. Manche Kinder finden eine Aufgabe leicht, andere finden sie schwer. Das ist [normal], denn jeder hat andere Erfahrungen.',
+ [['Was ist eine Herausforderung im Sport?','Eine Aufgabe, die etwas Mut braucht, nicht zu leicht und nicht zu schwer.'],['Warum finden manche Kinder eine Aufgabe leicht und andere schwer?','Weil jeder andere Erfahrungen hat; das ist normal.']]],
+['Drei Fragen vor dem Start','Bevor man etwas wagt, stellt man sich drei Fragen. Erstens: Was verlangt die [Aufgabe]? Zum Beispiel: hoch klettern und wieder herunter. Zweitens: Was kann ich schon? Habe ich so etwas schon einmal geschafft? Drittens: Was könnte [gefährlich] sein? Liegen genug Matten? Ist jemand da, der hilft? Wenn man alle drei Fragen beantwortet hat, kann man gut [entscheiden], ob man es versucht.',
+ [['Welche drei Fragen stellt man sich vor einem Wagnis?','Was verlangt die Aufgabe? Was kann ich schon? Was könnte gefährlich sein?'],['Warum hilft es, die Fragen vor dem Start zu beantworten?','Man kann besser entscheiden, ob man es versucht.']]],
+['Angst ist erlaubt','Vor einer schwierigen Aufgabe spüren viele Kinder [Angst]. Das Herz klopft, und der Bauch kribbelt. Angst ist nicht schlimm. Sie warnt uns vor Gefahren. Man kann trotzdem mutig sein. Hilfreich ist es, klein anzufangen: erst vom niedrigen Kasten springen, dann vom höheren. Ruhig [atmen] hilft auch. Und man darf auch [Nein] sagen. Niemand darf gezwungen oder ausgelacht werden.',
+ [['Warum ist Angst nicht schlimm?','Sie warnt uns vor Gefahren.'],['Was hilft, wenn man vor einer Aufgabe Angst hat?','Klein anfangen, sich langsam steigern, ruhig atmen.']]],
+['Andere unterstützen','Wer etwas Schwieriges versucht, freut sich über [Unterstützung]. Man kann Mut zusprechen: „Du schaffst das!“ Man kann einen Tipp geben: „Schau nach vorn!“ Das ist Unterstützung mit Worten. Man kann auch ohne Worte helfen, zum Beispiel mit einem Daumen hoch oder einem [Lächeln]. Beim Turnen gibt man Hilfestellung und hält das Kind fest. Wer hilft, muss sich gut [konzentrieren] und darf nicht herumalbern.',
+ [['Nenne zwei Arten, ein Kind mit Worten zu unterstützen.','Z. B. Mut zusprechen („Du schaffst das!“), einen Tipp geben („Schau nach vorn!“).'],['Wie kann man ohne Worte unterstützen?','Z. B. Daumen hoch, Lächeln, Hilfestellung geben.']]],
+['Aufgaben passend machen','Nicht jede Aufgabe passt für jedes Kind. Deshalb gibt es oft verschiedene [Stufen]. Beim Springen kann man von einem niedrigen oder einem hohen Kasten starten. Beim Balancieren kann man auf einer breiten oder einer schmalen Bank gehen. Man wählt die Stufe, die gerade [passt]. Wenn sie gut klappt, kann man die nächste Stufe versuchen. So wird man Schritt für Schritt [mutiger].',
+ [['Wie kann eine Aufgabe leichter oder schwerer gemacht werden?','Z. B. niedriger oder höherer Kasten, breite oder schmale Bank.'],['Wann versucht man die nächste Stufe?','Wenn die jetzige Stufe gut klappt.']]],
+['Sicher zusammen','Damit alle sicher bleiben, gibt es [Regeln]. Man wartet, bis das Kind vor einem fertig ist. Man springt nur, wenn die Matte frei ist. Man drängelt nicht. Wer eine Gefahr bemerkt, sagt sofort der Lehrkraft [Bescheid]. So übernimmt man Verantwortung für sich und für die anderen. Wer fair und vorsichtig ist, macht das Wagnis für alle [sicherer].',
+ [['Nenne zwei Sicherheitsregeln bei Wagnis-Aufgaben.','Z. B. warten, bis der Vordermann fertig ist; nur springen, wenn die Matte frei ist; nicht drängeln.'],['Was tust du, wenn du eine Gefahr bemerkst?','Sofort der Lehrkraft Bescheid sagen.']]]
+]}},
+quiz:[
+ ['Was ist eine Herausforderung?',['Eine Aufgabe, die etwas Mut braucht','Eine Pause','Ein Pokal','Eine Strafe'],0,1],
+ ['Ist Angst vor einer schweren Aufgabe schlimm?',['Ja, immer','Nein, sie warnt vor Gefahren','Nur bei Jungen','Nur bei Mädchen'],1,1],
+ ['Darf man bei einer Aufgabe auch Nein sagen?',['Nein, nie','Ja','Nur am Freitag','Nur mit Zettel'],1,1],
+ ['Wie unterstützt man mit Worten?',['„Du schaffst das!“','Auslachen','Wegschauen','Schubsen'],0,1],
+ ['Wann springt man auf die Matte?',['Wenn sie frei ist','Immer sofort','Wenn jemand darauf liegt','Nie'],0,1],
+ ['Was tust du bei einer Gefahr?',['Der Lehrkraft Bescheid sagen','Weitermachen','Weglaufen','Nichts'],0,1],
+ ['Welche Frage stellt man sich vor dem Start?',['Was könnte gefährlich sein?','Wer ist der Schnellste?','Was gibt es zum Essen?','Wie spät ist es?'],0,0],
+ ['Wie macht man das Balancieren leichter?',['Breite Bank statt schmaler','Augen schließen','Rennen','Rückwärts springen'],0,0],
+ ['Wie unterstützt man ohne Worte?',['Daumen hoch','Schreien','Weggehen','Lachen über Fehler'],0,0],
+ ['Was hilft gegen Angst?',['Klein anfangen und ruhig atmen','Gleich den höchsten Kasten nehmen','Augen zu','Schneller laufen'],0,0],
+ ['Was muss jemand tun, der Hilfestellung gibt?',['Sich konzentrieren','Herumalbern','Wegschauen','Telefonieren'],0,0],
+ ['Wann versucht man die nächste Stufe?',['Wenn die jetzige gut klappt','Sofort','Nie','Wenn es klingelt'],0,0]
+],
+mo:[['Herausforderung','Aufgabe, die etwas Mut braucht'],['Mut','trotz Angst etwas versuchen'],['Angst','Gefühl, das vor Gefahren warnt'],['Gefahr','etwas, wobei man sich verletzen kann'],['Unterstützung','Hilfe mit Worten oder Taten'],['Hilfestellung','ein Kind beim Turnen halten oder stützen'],['Stufe','leichtere oder schwerere Form einer Aufgabe'],['Verantwortung','auf sich und andere achten'],['Regel','Vereinbarung, damit alle sicher sind'],['Entscheidung','sich überlegen, ob man es versucht']],
+sk:{u:['Zeichne eine „Mutleiter“ mit vier Stufen für das Springen vom Kasten.','Zeichne einen sicheren Aufbau mit Kasten und Matten.','Zeichne zwei Kinder: eines versucht eine Aufgabe, das andere unterstützt es. Schreibe auf, was es sagt.']},
+de:{u:'Erfinde einen kleinen Mut-Parcours mit drei Stationen. Gib jeder Station eine leichte und eine schwere Stufe.'},
+beob:'Beobachte in der laufenden Stunde (ohne Namen), wo Kinder sich etwas trauen oder andere unterstützen. Beschreibe eine Situation.'});
+
+T5.push({id:'id5',th:true,if:'d',lk:false,name:'Was macht mich fit?',sub:'Grundfähigkeiten, Körperreaktionen, Messen, eigene Leistung',bf:'Inhaltsfeld d · Leistung',field:'grid',
+L:{u:{t:'Was macht mich fit?',s:[
+['Vier Fähigkeiten','Wer fit ist, kann im Sport viel leisten. Dazu braucht man vier [motorische Grundfähigkeiten]. Mit Kraft kann man etwas heben, stemmen oder weit werfen. Mit [Schnelligkeit] kann man schnell sprinten oder schnell reagieren. Mit Ausdauer kann man lange laufen, ohne müde zu werden. Mit Beweglichkeit kann man sich gut dehnen und strecken. Jede Sportart braucht diese Fähigkeiten in anderer Mischung. Beim Sprint ist Schnelligkeit wichtig, beim langen Lauf die [Ausdauer].',
+ [['Nenne die vier motorischen Grundfähigkeiten.','Kraft, Schnelligkeit, Ausdauer, Beweglichkeit.'],['Welche Fähigkeit ist bei einem langen Lauf besonders wichtig?','Die Ausdauer.']]],
+['Kopf und Wille','Nicht nur der Körper entscheidet über eine Leistung. Auch der Kopf spielt mit. Wer sich [anstrengen] will, hält länger durch. Das nennt man Anstrengungsbereitschaft. Wer sich gut [konzentriert], macht weniger Fehler, zum Beispiel beim Zielwerfen. Auch die Stimmung zählt: Wer Spaß hat und an sich glaubt, ist oft besser. Wer Angst hat oder abgelenkt ist, schafft weniger. Deshalb hilft es, sich vor einer Aufgabe kurz zu [sammeln].',
+ [['Was bedeutet Anstrengungsbereitschaft?','Den Willen haben, sich anzustrengen und durchzuhalten.'],['Warum ist Konzentration beim Zielwerfen wichtig?','Wer sich konzentriert, macht weniger Fehler.']]],
+['Was der Körper bei Anstrengung macht','Wenn man sich anstrengt, reagiert der Körper. Das Herz schlägt schneller. Man kann das am [Puls] fühlen, zum Beispiel am Hals oder am Handgelenk. Die Atmung wird schneller und tiefer. Die Haut wird rot und warm, und man [schwitzt]. Schwitzen kühlt den Körper. Nach der Anstrengung beruhigt sich alles wieder. Je fitter man ist, desto schneller [erholt] sich der Körper.',
+ [['Nenne drei Reaktionen des Körpers bei Anstrengung.','Z. B. schnellerer Puls, schnellere Atmung, rote warme Haut, Schwitzen.'],['Wozu schwitzt man?','Schwitzen kühlt den Körper.']]],
+['Leistung messen','Leistungen kann man [messen]. Beim Sprint misst man die Zeit mit einer Stoppuhr. Beim Weitsprung misst man die Weite mit einem Maßband. Bei Liegestützen zählt man die [Wiederholungen]. Den Puls zählt man 15 Sekunden lang und nimmt das Ergebnis mal vier. Wichtig ist, dass man immer gleich misst. Sonst kann man die Ergebnisse nicht [vergleichen]. Alle Werte schreibt man in eine Tabelle.',
+ [['Womit misst man beim Sprint und beim Weitsprung?','Sprint: Stoppuhr (Zeit). Weitsprung: Maßband (Weite).'],['Warum muss man immer gleich messen?','Sonst kann man die Ergebnisse nicht vergleichen.']]],
+['Die eigene Leistung beurteilen','Wie gut war meine Leistung? Das kann man auf verschiedene Arten beantworten. Man kann sich mit [anderen] vergleichen. Man kann sich aber auch mit sich selbst vergleichen: Bin ich heute weiter gesprungen als vor vier Wochen? Dieser Vergleich zeigt den eigenen [Fortschritt]. Er ist oft fairer, weil alle unterschiedlich groß und erfahren sind. Ein gutes Ziel ist zum Beispiel: „Ich möchte zehn Zentimeter weiter springen.“ So bleibt man [motiviert].',
+ [['Mit wem kann man die eigene Leistung vergleichen?','Mit anderen oder mit sich selbst (eigene frühere Leistung).'],['Warum ist der Vergleich mit sich selbst oft fairer?','Weil alle unterschiedlich groß und erfahren sind; man sieht den eigenen Fortschritt.']]],
+['Fit werden','Fit wird man durch regelmäßiges [Üben]. Wer zweimal pro Woche läuft, wird mit der Zeit ausdauernder. Wichtig sind auch [Pausen], denn in der Erholung wird der Körper stärker. Man sollte sich langsam steigern und nicht übertreiben. Abwechslung ist gut: Spiele, Laufen, Klettern und Turnen trainieren verschiedene Fähigkeiten. Vor jeder Anstrengung wärmt man sich [auf].',
+ [['Wie wird man fit?','Durch regelmäßiges Üben, langsames Steigern und genug Pausen.'],['Warum sind Pausen wichtig?','In der Erholung wird der Körper stärker.']]]
+]}},
+quiz:[
+ ['Welche ist eine motorische Grundfähigkeit?',['Ausdauer','Lesen','Singen','Malen'],0,1],
+ ['Wo kann man den Puls fühlen?',['Am Hals oder Handgelenk','Am Knie','An den Haaren','Am Ohrläppchen'],0,1],
+ ['Wozu schwitzt man?',['Der Körper kühlt sich','Man wird schneller','Es ist eine Krankheit','Ohne Grund'],0,1],
+ ['Womit misst man beim Weitsprung?',['Mit einem Maßband','Mit einer Waage','Mit einem Thermometer','Mit einer Uhr'],0,1],
+ ['Was passiert mit dem Herzen bei Anstrengung?',['Es schlägt schneller','Es bleibt stehen','Es schlägt langsamer','Nichts'],0,1],
+ ['Wann wird der Körper stärker?',['In der Erholung','Nur beim Fernsehen','Nie','Nur nachts im Traum'],0,1],
+ ['Welche Fähigkeit braucht man beim Sprint besonders?',['Schnelligkeit','Beweglichkeit','Ausdauer','Geduld'],0,0],
+ ['Wie misst man den Puls richtig?',['15 Sekunden zählen und mal vier nehmen','Eine Sekunde zählen','Raten','Gar nicht'],0,0],
+ ['Was zeigt der Vergleich mit sich selbst?',['Den eigenen Fortschritt','Wer der Beste ist','Die Note','Das Alter'],0,0],
+ ['Was bedeutet Anstrengungsbereitschaft?',['Den Willen, sich anzustrengen','Müdigkeit','Eine Regel','Ein Gerät'],0,0],
+ ['Warum misst man immer gleich?',['Damit man die Ergebnisse vergleichen kann','Weil es schneller geht','Weil es Spaß macht','Ohne Grund'],0,0],
+ ['Was ist ein gutes Ziel?',['„Ich möchte zehn Zentimeter weiter springen.“','„Ich will irgendwie besser werden.“','„Ich will der Beste sein.“','„Gar keins.“'],0,0]
+],
+mo:[['Kraft','etwas heben, stemmen oder weit werfen können'],['Schnelligkeit','schnell laufen oder reagieren können'],['Ausdauer','lange durchhalten können'],['Beweglichkeit','sich gut dehnen und strecken können'],['Anstrengungsbereitschaft','Wille, sich anzustrengen'],['Konzentration','sich ganz auf eine Sache achten'],['Puls','Herzschläge pro Minute'],['Wiederholung','einmal eine Übung ausführen'],['Fortschritt','Verbesserung im Vergleich zu früher'],['Erholung','Zeit, in der der Körper stärker wird']],
+sk:{u:['Zeichne zu jeder der vier Grundfähigkeiten eine Strichfigur bei einer passenden Übung.','Zeichne eine Tabelle, in die du vier Wochen lang deine Weitsprung-Weiten einträgst.','Zeichne ein Kind und markiere, wo man den Puls fühlen kann.']},
+de:{u:'Erfinde einen Fitness-Parcours mit vier Stationen: eine für Kraft, eine für Schnelligkeit, eine für Ausdauer und eine für Beweglichkeit.'},
+beob:'Beobachte die laufende Stunde (ohne Namen): Welche Grundfähigkeit wird gerade gebraucht? Welche Körperreaktionen siehst du bei den Kindern?'});
+
+T5.push({id:'ie5',th:true,if:'e',lk:false,name:'Fair miteinander spielen',sub:'Fairness, Teamgeist, Regeln, Auf- und Abbau',bf:'Inhaltsfeld e · Kooperation und Konkurrenz',field:'grid',
+L:{u:{t:'Fair miteinander spielen',s:[
+['Was heißt fair?','Fair spielen heißt, sich an die [Regeln] zu halten und die anderen zu achten. Wer fair ist, schummelt nicht und tut niemandem absichtlich weh. Er gibt zu, wenn er einen Fehler gemacht hat. Er hilft einem gefallenen Gegner wieder auf. Nach dem Spiel gibt man sich die Hand oder klatscht ab. Auch wer [verliert], bleibt fair und freut sich mit dem Gewinner. Das nennt man [Fairplay].',
+ [['Nenne drei Beispiele für faires Verhalten.','Z. B. Regeln einhalten, Fehler zugeben, Gegner aufhelfen, nach dem Spiel abklatschen.'],['Wie verhält sich ein fairer Verlierer?','Er bleibt fair und freut sich mit dem Gewinner.']]],
+['Zusammen im Team','Viele Spiele spielt man in einer [Mannschaft]. Dort ist jeder wichtig. Gute Teams spielen sich den Ball zu und lassen auch die anderen mitspielen. Sie sprechen sich ab, zum Beispiel: „Ich decke die Rote!“ Sie [loben] sich gegenseitig und meckern nicht. Wer einen Fehler macht, bekommt aufmunternde Worte. Das nennt man [Teamgeist]. Ein Team ist stärker, wenn alle zusammenhalten.',
+ [['Woran erkennt man ein gutes Team?','Alle spielen mit, sprechen sich ab, loben sich, meckern nicht.'],['Was ist Teamgeist?','Zusammenhalten, sich gegenseitig unterstützen und aufmuntern.']]],
+['Wozu Regeln da sind','Ohne [Regeln] gäbe es beim Spielen ständig Streit. Regeln legen fest, was erlaubt ist und was nicht. Sie sorgen dafür, dass für alle das [Gleiche] gilt. Manche Regeln schützen auch vor Verletzungen, zum Beispiel: „Nicht schubsen!“ Im Sportunterricht kann man Regeln verändern, damit ein Spiel besser klappt. Dann einigt man sich vorher [gemeinsam] darauf. Wichtig ist, dass alle die neuen Regeln kennen.',
+ [['Warum braucht man beim Spielen Regeln?','Damit es keinen Streit gibt, für alle das Gleiche gilt und niemand verletzt wird.'],['Was muss man beachten, wenn man eine Regel verändert?','Sich vorher gemeinsam einigen; alle müssen die neue Regel kennen.']]],
+['Messen und Zählen','In vielen Sportarten wird gezählt oder gemessen. Beim Fußball zählt man die [Tore]. Beim Weitsprung misst man die Weite. Beim Sprint stoppt man die Zeit. Dafür gibt es feste Vereinbarungen: Beim Weitsprung misst man vom Brett bis zum Abdruck, der am nächsten am Brett ist. Nur wenn alle gleich gemessen werden, ist es [gerecht]. Wer misst oder zählt, muss genau und [ehrlich] sein.',
+ [['Wie misst man beim Weitsprung?','Vom Brett bis zum Abdruck, der am nächsten am Brett ist.'],['Warum muss beim Messen jeder gleich gemessen werden?','Nur so ist es gerecht.']]],
+['Gemeinsam auf- und abbauen','Im Sportunterricht bauen alle [gemeinsam] auf und ab. Schwere Geräte wie den Kasten trägt man zu viert. Matten trägt man an den Griffen und schleift sie nicht über den Boden. Man achtet darauf, dass niemand [eingeklemmt] wird. Jeder hat eine Aufgabe, und keiner drückt sich. Am Ende kommt alles an seinen [Platz] zurück. So geht es schnell und sicher.',
+ [['Wie trägt man eine Matte richtig?','An den Griffen tragen, nicht über den Boden schleifen.'],['Warum soll beim Aufbau jeder eine Aufgabe haben?','Damit es schnell und sicher geht und sich keiner drückt.']]],
+['Mannschaften fair bilden','Wenn Mannschaften gebildet werden, sollen sie ungefähr gleich [stark] sein. Dann bleibt das Spiel spannend. Öffentliches Wählen ist oft unfair, weil immer dieselben Kinder zuletzt gewählt werden. Besser ist es, [auszulosen] oder die Lehrkraft einteilen zu lassen. Man kann auch nach Farben von Leibchen oder nach Geburtsmonaten einteilen. Wichtig ist, dass sich niemand [ausgeschlossen] fühlt.',
+ [['Warum sollen Mannschaften ungefähr gleich stark sein?','Damit das Spiel spannend bleibt.'],['Warum ist öffentliches Wählen oft unfair?','Immer dieselben Kinder werden zuletzt gewählt und fühlen sich ausgeschlossen.']]]
+]}},
+quiz:[
+ ['Was gehört zum Fairplay?',['Einen Fehler zugeben','Schummeln','Schubsen','Auslachen'],0,1],
+ ['Was macht man nach dem Spiel?',['Abklatschen','Weglaufen','Meckern','Streiten'],0,1],
+ ['Wie trägt man einen Kasten?',['Zu viert','Allein','Gar nicht','Rollend'],0,1],
+ ['Was ist Teamgeist?',['Zusammenhalten','Allein spielen','Gewinnen um jeden Preis','Schimpfen'],0,1],
+ ['Wozu sind Regeln da?',['Damit für alle das Gleiche gilt','Damit es Streit gibt','Damit einer gewinnt','Ohne Grund'],0,1],
+ ['Wie trägt man eine Matte?',['An den Griffen','Über den Boden schleifen','Mit einem Fuß','Gar nicht'],0,1],
+ ['Was muss man tun, bevor eine Regel verändert wird?',['Sich gemeinsam einigen','Einfach machen','Nur einer entscheidet','Nichts'],0,0],
+ ['Wo misst man beim Weitsprung?',['Vom Brett bis zum nächsten Abdruck','Vom Anlauf bis zum Ende','Irgendwo','Vom Kopf'],0,0],
+ ['Warum ist öffentliches Wählen von Mannschaften oft unfair?',['Immer dieselben werden zuletzt gewählt','Es dauert zu kurz','Es ist zu lustig','Es ist verboten'],0,0],
+ ['Wie kann man Mannschaften fair bilden?',['Auslosen','Die Stärksten wählen','Nur Freunde nehmen','Gar nicht'],0,0],
+ ['Was tut ein faires Team, wenn jemand einen Fehler macht?',['Aufmuntern','Auslachen','Schimpfen','Ignorieren'],0,0],
+ ['Wer zählt oder misst, muss …',['genau und ehrlich sein','schnell und laut sein','immer gewinnen','wegschauen'],0,0]
+],
+mo:[['Fairplay','sich fair verhalten und andere achten'],['Regel','Vereinbarung, was erlaubt ist'],['Mannschaft','Gruppe, die zusammen spielt'],['Teamgeist','Zusammenhalt im Team'],['Absprache','sich im Spiel verständigen'],['gerecht','für alle gleich'],['messen','Zeit oder Weite genau feststellen'],['Aufbau','Geräte gemeinsam aufstellen'],['auslosen','per Zufall einteilen'],['Gegner','Kind aus der anderen Mannschaft']],
+sk:{u:['Zeichne ein Plakat mit fünf Regeln für faires Spielen in deiner Klasse.','Zeichne, wie vier Kinder einen Kasten richtig tragen.','Zeichne ein Spielfeld für ein kleines Spiel und schreibe zwei Regeln dazu.']},
+de:{u:'Erfinde ein Spiel, in dem alle mitspielen können und das ohne Schubsen auskommt. Schreibe drei Regeln auf und erkläre, warum sie fair sind.'},
+beob:'Beobachte ein Spiel in der laufenden Stunde (ohne Namen). Wo zeigt sich faires Verhalten? Wo hättest du dir mehr Fairness gewünscht?'});
+
+T5.push({id:'if5',th:true,if:'f',lk:false,name:'Sicher und gesund Sport treiben',sub:'Gefahren, Sicherheit, Aufwärmen, Kleidung, Anstrengung',bf:'Inhaltsfeld f · Gesundheit',field:'grid',
+L:{u:{t:'Sicher und gesund Sport treiben',s:[
+['Sport ist gesund','Sport tut dem Körper gut. Das [Herz] wird stärker, die Muskeln werden kräftiger, und die Knochen werden fester. Nach dem Sport fühlt man sich oft fröhlich und ausgeglichen. Beim Sport trifft man auch Freunde. Damit Sport gesund bleibt, muss man aber auf ein paar Dinge achten. Man sollte sich nicht [überanstrengen] und auf Verletzungen achten. Wer krank ist, zum Beispiel mit [Fieber], macht keinen Sport.',
+ [['Nenne drei Gründe, warum Sport gesund ist.','Z. B. stärkeres Herz, kräftigere Muskeln, festere Knochen, gute Laune, Freunde treffen.'],['Warum macht man mit Fieber keinen Sport?','Weil der Körper krank ist; das wäre gefährlich.']]],
+['Die richtige Kleidung','Für den Sport braucht man passende [Kleidung]. Sportschuhe mit heller Sohle geben Halt und machen keine Streifen auf dem Hallenboden. Die Schnürsenkel sind fest gebunden. Die Kleidung ist bequem und nicht zu weit. [Schmuck] wie Ketten, Ringe oder Ohrringe legt man ab, weil man damit hängen bleiben oder andere verletzen kann. Lange Haare bindet man zusammen. Eine [Trinkflasche] mit Wasser gehört auch dazu.',
+ [['Warum legt man beim Sport Schmuck ab?','Man kann damit hängen bleiben oder andere verletzen.'],['Was gehört zur richtigen Sportkleidung?','Z. B. Hallenschuhe mit heller Sohle, fest gebundene Schnürsenkel, bequeme Kleidung, Haare zusammengebunden.']]],
+['Aufwärmen','Vor dem Sport wärmt man sich [auf]. Man beginnt langsam, zum Beispiel mit lockerem Laufen. Dann werden die Übungen etwas schneller und kräftiger. Man bewegt die Arme, die Beine und den Rücken. Dadurch werden die Muskeln warm und weich. Das Herz schlägt schneller, und man wird [wach] und aufmerksam. So kann man sich weniger leicht [verletzen]. Ein gutes Aufwärmen dauert etwa zehn Minuten.',
+ [['Wie beginnt ein gutes Aufwärmen?','Langsam, zum Beispiel mit lockerem Laufen.'],['Warum wärmt man sich auf?','Die Muskeln werden warm und weich, man wird wach und verletzt sich weniger leicht.']]],
+['Gefahren in der Halle','In der Sporthalle gibt es einige [Gefahren]. Bälle liegen herum, auf die man treten kann. Geräte können umkippen, wenn sie nicht richtig stehen. Zwischen Matten können [Lücken] sein, in die man hineinfällt. Beim Werfen können Bälle andere treffen. Deshalb gibt es Sicherheitsregeln: Bälle kommen nach dem Spiel in den Ballwagen. Geräte werden nur mit der Lehrkraft aufgebaut. Beim Werfen steht niemand im [Wurfbereich].',
+ [['Nenne zwei Gefahren in der Sporthalle.','Z. B. herumliegende Bälle, umkippende Geräte, Lücken zwischen Matten, Bälle beim Werfen.'],['Nenne zwei Sicherheitsregeln in der Halle.','Z. B. Bälle in den Ballwagen, Geräte nur mit der Lehrkraft aufbauen, niemand im Wurfbereich.']]],
+['Auf den Körper hören','Bei Anstrengung schlägt das Herz schneller, und man atmet schneller. Das ist [normal]. Es gibt aber Warnzeichen, bei denen man sofort aufhören sollte: Schwindel, Übelkeit, Schmerzen in der Brust oder starkes Seitenstechen. Dann sagt man der Lehrkraft [Bescheid] und macht eine Pause. Ein gutes Tempo für längeres Laufen ist, wenn man sich noch [unterhalten] kann. Man nennt das Wohlfühltempo.',
+ [['Nenne zwei Warnzeichen, bei denen man mit dem Sport aufhören sollte.','Z. B. Schwindel, Übelkeit, Schmerzen in der Brust, starkes Seitenstechen.'],['Woran erkennt man das Wohlfühltempo?','Man kann sich beim Laufen noch unterhalten.']]],
+['Wenn doch etwas passiert','Manchmal passiert trotz aller Vorsicht ein [Unfall]. Dann bleibt man ruhig. Man sagt sofort der Lehrkraft Bescheid. Das verletzte Kind wird nicht allein gelassen. Man bewegt es nicht unnötig. Bei einer Prellung hilft oft [Kühlen], zum Beispiel mit einem Kühlpack. Die Lehrkraft entscheidet, was weiter passiert. Wer sich nicht gut fühlt, setzt sich hin und macht eine [Pause].',
+ [['Was tust du als Erstes, wenn sich ein Kind verletzt hat?','Ruhig bleiben und sofort der Lehrkraft Bescheid sagen.'],['Was hilft oft bei einer Prellung?','Kühlen, zum Beispiel mit einem Kühlpack.']]]
+]}},
+quiz:[
+ ['Was legt man vor dem Sport ab?',['Schmuck','Die Schuhe','Die Trinkflasche','Die Hose'],0,1],
+ ['Wie beginnt man das Aufwärmen?',['Langsam','Mit einem Sprint','Mit einem Wettkampf','Gar nicht'],0,1],
+ ['Was macht man mit Fieber?',['Keinen Sport','Extra viel Sport','Schwimmen','Wettrennen'],0,1],
+ ['Wohin kommen die Bälle nach dem Spiel?',['In den Ballwagen','In die Ecke','Auf die Matte','Unter die Bank'],0,1],
+ ['Was ist das Wohlfühltempo?',['Man kann sich noch unterhalten','Man rennt so schnell wie möglich','Man steht still','Man hüpft'],0,1],
+ ['Was tust du bei einem Unfall?',['Der Lehrkraft Bescheid sagen','Weitermachen','Weglaufen','Lachen'],0,1],
+ ['Warum haben Hallenschuhe eine helle Sohle?',['Damit sie keine Streifen machen','Weil es schöner ist','Damit man schneller ist','Ohne Grund'],0,0],
+ ['Was ist ein Warnzeichen?',['Schwindel','Lachen','Hunger','Gute Laune'],0,0],
+ ['Wie lange dauert ein gutes Aufwärmen etwa?',['Zehn Minuten','Eine Minute','Eine Stunde','Gar nicht'],0,0],
+ ['Was hilft oft bei einer Prellung?',['Kühlen','Massieren','Weiterlaufen','Hüpfen'],0,0],
+ ['Wer baut Geräte auf?',['Die Kinder mit der Lehrkraft','Jeder allein','Niemand','Nur die Eltern'],0,0],
+ ['Was macht Sport mit den Knochen?',['Sie werden fester','Sie werden weich','Nichts','Sie werden kürzer'],0,0]
+],
+mo:[['Aufwärmen','den Körper langsam auf Sport vorbereiten'],['Schmuck','Ketten, Ringe, Ohrringe, die man ablegt'],['Hallenschuhe','Sportschuhe mit heller Sohle'],['Gefahr','etwas, wobei man sich verletzen kann'],['Sicherheitsregel','Vereinbarung, damit niemand verletzt wird'],['Warnzeichen','Signal des Körpers, aufzuhören'],['Wohlfühltempo','Tempo, bei dem man sich noch unterhalten kann'],['Überanstrengung','zu viel Anstrengung für den Körper'],['Prellung','Verletzung durch einen Stoß'],['Kühlpack','kalter Beutel zum Kühlen einer Verletzung']],
+sk:{u:['Zeichne ein Kind in richtiger Sportkleidung und beschrifte, worauf es geachtet hat.','Zeichne eine Sporthalle von oben und markiere drei Gefahren.','Zeichne einen Ablauf für ein zehnminütiges Aufwärmen in drei Bildern.']},
+de:{u:'Erfinde ein Aufwärmspiel für deine Klasse, das langsam beginnt und schneller wird. Schreibe auch eine Sicherheitsregel dazu.'},
+beob:'Beobachte die laufende Stunde (ohne Namen): Wie wurde aufgewärmt? Welche Sicherheitsregeln werden eingehalten?'});
+
+for(const t of T5){ t.mb=t.mo; t.va={n:'',ph:[]}; t.fe=[]; THEO.push(t); }
+})();
+
+/* Zusatzdaten: Aufwärmkarten, Mathe im Sport, Bewertungsraster, Notenschlüssel */
+
+/* Aufwärmkarten. Aufbau nach KLP Sport (BF 1): allgemeines und spezielles Aufwärmen, langsam steigern.
+   n Name, d Dauer in Sekunden, a Ansage/Anleitung, s Sicherheit, v Variation */
+const WARM_GEN={
+ puls:[
+  {n:'Lockeres Einlaufen',d:120,a:'Lauft locker durch die Halle. Nutzt den ganzen Raum und lauft nicht im Kreis hintereinander her. Auf mein Klatschen: Richtung wechseln.',s:'Abstand halten, nicht rempeln.',v:'Leichter: zügig gehen. Schwerer: kurze Steigerungen auf Pfiff.'},
+  {n:'Lauf-ABC',d:120,a:'Wir laufen über die Hallenlänge: Fußgelenkarbeit, Kniehebelauf, Anfersen, Hopserlauf. Zurück geht ihr locker.',s:'In Reihen starten, erst losgehen, wenn die Reihe vor euch weit genug weg ist.',v:'Leichter: nur zwei Übungen. Schwerer: zusätzlich Seitgalopp und Überkreuzlaufen.'},
+  {n:'Feuer – Wasser – Luft',d:120,a:'Lauft locker. Bei „Feuer“ lauft ihr zur Wand, bei „Wasser“ auf eine Bank, bei „Luft“ legt ihr euch auf den Rücken und streckt Arme und Beine nach oben.',s:'Langsam auf die Bänke steigen, nicht drängeln.',v:'Schwerer: neue Kommandos dazu, z. B. „Erde“ = in die Hocke.'},
+  {n:'Schattenlaufen',d:90,a:'Immer zu zweit: Eine Person läuft vor und wechselt Tempo und Richtung, die andere folgt wie ein Schatten. Nach meinem Pfiff wechselt ihr.',s:'Nur gehen oder traben, keine plötzlichen Stopps.',v:'Schwerer: Hüpfer und Drehungen einbauen.'},
+  {n:'Hampelmann-Runde',d:60,a:'Alle stehen im Kreis. Wir machen zehn Hampelmänner, dann zehn Kniehebelauf auf der Stelle, dann noch einmal zehn Hampelmänner.',s:'Weich in den Fußballen landen.',v:'Leichter: Arme nur halb hoch. Schwerer: zwanzig Wiederholungen.'},
+  {n:'Kettenfangen in Zeitlupe',d:120,a:'Eine Person fängt im schnellen Gehen. Wer gefangen ist, fasst sie an der Hand und fängt mit. So wird die Kette immer länger.',s:'Nur gehen, nicht rennen. Die Kette löst sich nicht.',v:'Schwerer: lockeres Traben erlaubt.'}],
+ mob:[
+  {n:'Armkreisen',d:45,a:'Füße schulterbreit. Kreist beide Arme zehnmal vorwärts und zehnmal rückwärts, erst klein, dann groß.',s:'Abstand zu den Nachbarn: Arme ausstrecken und niemanden berühren.',v:'Schwerer: gegengleich kreisen, ein Arm vor, einer zurück.'},
+  {n:'Hüftkreisen',d:45,a:'Hände in die Hüfte, Füße schulterbreit. Kreist die Hüfte langsam zehnmal links und zehnmal rechts herum.',s:'Ruhig atmen, langsam bewegen.',v:'Schwerer: dabei auf einem Bein stehen.'},
+  {n:'Ausfallschritt mit Drehung',d:60,a:'Macht einen großen Schritt nach vorn, das hintere Knie sinkt Richtung Boden. Dreht den Oberkörper zum vorderen Bein. Dann Beinwechsel. Fünfmal pro Seite.',s:'Vorderes Knie bleibt über dem Fuß und kippt nicht nach innen.',v:'Leichter: kleiner Schritt. Schwerer: Arme über den Kopf strecken.'},
+  {n:'Beinpendel',d:60,a:'Stützt euch mit einer Hand an der Wand. Schwingt ein Bein locker vor und zurück, zehnmal. Dann seitlich vor dem Körper. Dann das andere Bein.',s:'Nur so hoch schwingen, wie es angenehm ist.',v:'Schwerer: ohne Abstützen.'},
+  {n:'Rumpfbeugen und Strecken',d:45,a:'Streckt euch ganz lang nach oben, als wolltet ihr die Decke berühren. Dann rollt ihr den Oberkörper langsam nach unten ab. Fünfmal.',s:'Knie leicht gebeugt lassen.',v:'Schwerer: unten kurz in die Hocke und hochspringen.'},
+  {n:'Schulterblätter zusammen',d:45,a:'Arme seitlich in Schulterhöhe, Ellbogen gebeugt. Zieht die Arme nach hinten, die Schulterblätter gehen zusammen. Zehnmal.',s:'Rücken gerade, Bauch fest.',v:'Schwerer: mit Hampelmann-Sprung kombinieren.'}],
+ end:[
+  {n:'Steigerungsläufe',d:90,a:'Lauft dreimal über die Hallenlänge. Ihr beginnt langsam und werdet bis zur Linie immer schneller. Zurück geht ihr.',s:'Vor der Wand rechtzeitig abbremsen.',v:'Leichter: zwei Läufe. Schwerer: aus verschiedenen Startpositionen starten.'},
+  {n:'Reaktionsstart',d:90,a:'Alle stehen an der Grundlinie. Bei meinem Klatschen sprintet ihr fünf Schritte und trabt dann locker weiter.',s:'Nur fünf schnelle Schritte, dann abbremsen.',v:'Schwerer: Start aus dem Sitzen oder Liegen.'}]
+};
+const WARM_SP={
+ fb:[{n:'Ball am Fuß',d:120,a:'Jede Person hat einen Ball und dribbelt durch die Halle. Auf Klatschen: Ball mit der Sohle stoppen und in eine andere Richtung weiter.',s:'Kopf hoch, Zusammenstöße vermeiden.',v:'Schwerer: nur mit dem schwächeren Fuß.'},{n:'Passen zu zweit',d:120,a:'Zu zweit mit zehn Metern Abstand. Passt mit der Innenseite und stoppt den Ball, bevor ihr zurückspielt.',s:'Nicht hart schießen, nur flach passen.',v:'Schwerer: direkt zurückspielen.'},{n:'Hütchen-Slalom',d:90,a:'Dribbelt durch die Hütchenreihe hin und zurück, wechselt dabei Innen- und Außenseite.',s:'Abstand zur Person vor euch.',v:'Schwerer: auf Zeit.'}],
+ bb:[{n:'Dribbel-Ampel',d:120,a:'Alle dribbeln. Grün = schnell, Gelb = langsam, Rot = Ball stoppen und Stellung halten.',s:'Kopf hoch.',v:'Schwerer: Handwechsel bei jedem Kommando.'},{n:'Brustpass zu zweit',d:90,a:'Zu zweit, drei Meter Abstand. Brustpass mit beiden Händen, Daumen zeigen nach dem Pass nach unten.',s:'Erst passen, wenn die andere Person bereit ist.',v:'Schwerer: Bodenpass im Wechsel.'},{n:'Korbleger-Gehen',d:120,a:'Geht den Korbleger in Zeitlupe: rechts, links, hoch. Dann langsam mit Ball.',s:'Eine Reihe pro Korb, nacheinander.',v:'Schwerer: mit Dribbling.'}],
+ hb:[{n:'Prellen und Passen',d:120,a:'Zu zweit mit einem Ball. Eine Person prellt drei Mal, dann Schlagwurf-Pass zur anderen.',s:'Nur passen, nicht werfen. Blickkontakt vor dem Pass.',v:'Schwerer: im Laufen.'},{n:'Dreierschritt',d:90,a:'Übt den Dreierschritt ohne Ball: links, rechts, links und Wurfbewegung. Dann mit Ball.',s:'Genug Abstand zur Person neben euch.',v:'Schwerer: mit Sprung.'},{n:'Abwehrbeinarbeit',d:60,a:'Abwehrstellung: Knie gebeugt, Arme hoch. Bewegt euch seitwärts im Nachstellschritt bis zur Linie und zurück.',s:'Füße nicht überkreuzen.',v:'Schwerer: auf Zeichen Richtung wechseln.'}],
+ vb:[{n:'Ball hochhalten',d:90,a:'Jede Person spielt sich den Ball im oberen Zuspiel selbst hoch. Zählt mit, wie oft es klappt.',s:'Finger fest, Ball über der Stirn spielen.',v:'Leichter: zwischendurch fangen. Schwerer: im Wechsel mit Baggern.'},{n:'Pritschen zu zweit',d:120,a:'Zu zweit, drei Meter Abstand. Spielt euch den Ball im oberen Zuspiel zu.',s:'Hände bilden ein Körbchen, Daumen zur Stirn.',v:'Schwerer: Abstand vergrößern.'},{n:'Bereitschaftsstellung',d:60,a:'Auf mein Zeichen alle in die Bereitschaftsstellung: Knie gebeugt, Gewicht vorn, Arme vor dem Körper. Dann seitwärts ein Schritt und wieder Stellung.',s:'Langsam steigern.',v:'Schwerer: schneller Wechsel.'}],
+ bm:[{n:'Federballführen',d:90,a:'Balanciert den Federball auf dem Schläger durch die Halle.',s:'Nicht rennen.',v:'Schwerer: Ball hochspielen und wieder auffangen.'},{n:'Hochspielen zu zweit',d:120,a:'Zu zweit ohne Netz: Spielt euch den Federball hoch und weit zu.',s:'Abstand zu anderen Paaren halten.',v:'Schwerer: über ein Netz oder eine Schnur.'},{n:'Schattenbadminton',d:60,a:'Ohne Ball: Bewegt euch von der Mitte nach vorn, zurück zur Mitte, nach hinten, zurück. Der Schläger ist immer oben.',s:'Platz rundherum frei.',v:'Schwerer: Richtung auf Zuruf.'}],
+ la:[{n:'Lauf-ABC',d:120,a:'Über die Hallenlänge: Fußgelenkarbeit, Kniehebelauf, Anfersen, Hopserlauf.',s:'Nacheinander starten.',v:'Schwerer: Sprunglauf.'},{n:'Sprungkraft-Hopser',d:60,a:'Zehn Schlusssprünge auf der Stelle, dann zehn Hopser nach vorn.',s:'Weich landen.',v:'Schwerer: einbeinig.'},{n:'Wurfarm lockern',d:60,a:'Wurfarm locker kreisen, dann zehn Wurfbewegungen ohne Ball mit Gegenbein vorn.',s:'Abstand zu den Nachbarn.',v:'Schwerer: mit leichtem Ball an die Wand.'}],
+ sw:[{n:'Wassergewöhnung',d:90,a:'Geht durch das flache Wasser, taucht dreimal ganz unter und atmet unter Wasser aus.',s:'Nur im Nichtschwimmerbereich, auf Abstand achten.',v:'Schwerer: unter Wasser Gegenstände aufsammeln.'},{n:'Einschwimmen',d:180,a:'Schwimmt zwei Bahnen locker in eurer Lieblingslage.',s:'Rechts schwimmen, nicht überholen.',v:'Schwerer: vier Bahnen.'},{n:'Gleiten',d:90,a:'Stoßt euch vom Rand ab und gleitet in Streckhaltung so weit wie möglich.',s:'Bahn vor euch frei.',v:'Schwerer: mit Beinschlag.'}],
+ tu:[{n:'Tiergänge',d:120,a:'Bewegt euch als Krebs, Bär und Hase durch die Halle, je eine Hallenlänge.',s:'Handgelenke vorher kreisen.',v:'Schwerer: Spinnengang.'},{n:'Körperspannung',d:60,a:'Unterarmstütz 20 Sekunden, dann Rückenlage mit gestrecktem Körper, Partner hebt die Füße an.',s:'Bauch fest.',v:'Schwerer: 30 Sekunden.'},{n:'Handgelenke vorbereiten',d:60,a:'Hände falten und kreisen, dann im Vierfüßlerstand das Gewicht langsam über die Hände schieben.',s:'Langsam und ohne Schmerzen.',v:'Schwerer: Finger zeigen nach hinten.'}],
+ ta:[{n:'Musikgehen',d:120,a:'Geht im Takt der Musik durch den Raum. Bei jedem neuen Achter ändert ihr die Richtung.',s:'Raum gut nutzen.',v:'Schwerer: Schritte variieren, z. B. Seitschritt.'},{n:'Spiegel',d:90,a:'Zu zweit: Eine Person bewegt sich langsam, die andere spiegelt alles.',s:'Langsam bewegen.',v:'Schwerer: mit Drehungen.'},{n:'Isolationen',d:60,a:'Bewegt nacheinander nur Kopf, Schultern, Brustkorb und Hüfte im Takt.',s:'Kopf nur sanft bewegen.',v:'Schwerer: zwei Körperteile gleichzeitig.'}],
+ fi:[{n:'Mobilisationsrunde',d:120,a:'Armkreisen, Hüftkreisen, Ausfallschritte – je zehn Wiederholungen.',s:'Saubere Ausführung vor Tempo.',v:'Schwerer: Ausfallschritte mit Drehung.'},{n:'Mini-Zirkel',d:120,a:'Je 20 Sekunden: Hampelmann, Kniebeugen, Unterarmstütz, Skipping. 10 Sekunden Pause.',s:'Fersen bei Kniebeugen am Boden.',v:'Schwerer: 30 Sekunden.'},{n:'Partner-Handklatschen',d:60,a:'Im Liegestütz gegenüber: Klatscht abwechselnd die Hand des Partners ab.',s:'Rumpf stabil halten.',v:'Leichter: auf den Knien.'}],
+ au:[{n:'Einlaufen im Wohlfühltempo',d:180,a:'Lauft so, dass ihr euch noch unterhalten könnt.',s:'Nicht zu schnell starten.',v:'Schwerer: zum Ende leicht steigern.'},{n:'Puls fühlen',d:60,a:'Stoppt kurz und fühlt euren Puls am Hals. Zählt 15 Sekunden mit.',s:'Nicht mit dem Daumen fühlen.',v:'Danach mal vier rechnen.'},{n:'Laufschule',d:90,a:'Kniehebelauf und Anfersen je eine Hallenlänge.',s:'Aufrecht laufen.',v:'Schwerer: Sprunglauf.'}],
+ rk:[{n:'Rückenkraulen',d:60,a:'Zu zweit im Vierfüßlerstand: Wer kann den Partner sanft auf den Rücken drehen?',s:'Kein Schlagen, Stopp-Regel gilt.',v:'Schwerer: im Bankstand.'},{n:'Fallübung',d:90,a:'Aus der Hocke nach hinten abrollen, Kinn zur Brust, Arme schlagen ab.',s:'Kinn bleibt auf der Brust.',v:'Schwerer: aus dem Stand.'},{n:'Schiebekampf',d:90,a:'Zu zweit, Schulter an Schulter: Schiebt euch über eine Linie.',s:'Stopp heißt sofort aufhören.',v:'Leichter: Hände auf die Schultern.'}],
+ uf:[{n:'Scheibe fangen',d:90,a:'Zu zweit: Werft die Scheibe mit Rückhand und fangt sie mit beiden Händen (Pancake).',s:'Nur werfen, wenn der Partner schaut.',v:'Schwerer: Vorhandwurf.'},{n:'Anbieten',d:120,a:'In Dreiergruppen: Zwei bieten sich mit Antritten an, eine Person wirft.',s:'Auf andere Gruppen achten.',v:'Schwerer: mit Verteidiger.'},{n:'Pivot',d:60,a:'Übt den Sternschritt: Ein Fuß bleibt stehen, der andere setzt um.',s:'Standfuß bleibt fest.',v:'Schwerer: mit Wurftäuschung.'}],
+ hk:[{n:'Ball führen',d:120,a:'Jede Person führt den Ball mit dem Schläger durch die Halle.',s:'Schläger unter Hüfthöhe.',v:'Schwerer: Vor- und Rückhand im Wechsel.'},{n:'Schieben zu zweit',d:120,a:'Schiebt euch den Ball zu und stoppt ihn.',s:'Nicht schlagen.',v:'Schwerer: im Laufen.'},{n:'Hütchenslalom',d:90,a:'Ball durch die Hütchen führen.',s:'Abstand halten.',v:'Schwerer: auf Zeit.'}],
+ tt:[{n:'Ball tippen',d:90,a:'Tippt den Ball auf dem Schläger, erst Vorhand, dann Rückhand.',s:'Platz frei halten.',v:'Schwerer: im Wechsel.'},{n:'Einspielen',d:120,a:'Spielt euch am Tisch locker Vorhand zu.',s:'Bälle sofort aufsammeln.',v:'Schwerer: Rückhand diagonal.'},{n:'Beinarbeit',d:60,a:'Seitwärts zwei Schritte nach links, zwei nach rechts in Grundstellung.',s:'Knie leicht gebeugt.',v:'Schwerer: schneller.'}],
+ tn:[{n:'Ball prellen',d:90,a:'Prellt den Ball mit dem Schläger auf den Boden, dann in die Luft.',s:'Abstand halten.',v:'Schwerer: im Wechsel.'},{n:'Zuspielen',d:120,a:'Zu zweit: Spielt euch den Ball über eine Linie zu.',s:'Langsame Bälle.',v:'Schwerer: Rückhand.'},{n:'Split-Step',d:60,a:'Kleiner Sprung in die Bereitschaftsstellung, dann seitlich zwei Schritte.',s:'Weich landen.',v:'Schwerer: auf Zuruf.'}],
+ kt:[{n:'Finger und Unterarme',d:60,a:'Finger öffnen und schließen, Handgelenke kreisen, Unterarme leicht dehnen.',s:'Ohne Schmerzen.',v:'Schwerer: mit Knetball.'},{n:'Quergang niedrig',d:120,a:'Klettert eine Traverse knapp über dem Boden.',s:'Fallraum frei, nicht höher als Kniehöhe.',v:'Schwerer: nur große Griffe verboten.'},{n:'Leise Füße',d:90,a:'Klettert so leise wie möglich – die Füße setzen genau.',s:'Matte unter der Wand.',v:'Schwerer: mit geschlossenen Augen ein Tritt.'}],
+ ks:[{n:'Kettenfangen',d:120,a:'Ein Fänger, wer gefangen wird, nimmt die Hand und fängt mit.',s:'Nur gehen.',v:'Schwerer: traben.'},{n:'Atomspiel',d:90,a:'Lauft durch die Halle. Auf eine Zahl bildet ihr Gruppen in dieser Größe.',s:'Langsam zusammenkommen.',v:'Schwerer: mit Aufgaben.'},{n:'Schwarz und Weiß',d:120,a:'Zwei Reihen. Auf „Schwarz“ fängt die eine, auf „Weiß“ die andere.',s:'Nur bis zur Linie fangen.',v:'Schwerer: aus dem Sitzen.'}],
+ sf:[{n:'Mobilisation ohne Ski',d:90,a:'Knie und Fußgelenke kreisen, Hüftkreisen, Arme schwingen.',s:'Auf sicherem Untergrund.',v:'Schwerer: einbeinig.'},{n:'Skigymnastik',d:90,a:'Zehn tiefe Kniebeugen, zehn Hocksprünge seitlich.',s:'Knie über den Füßen.',v:'Schwerer: Sprünge über eine Linie.'},{n:'Gleichgewicht',d:60,a:'Auf einem Bein stehen und das andere vor und zurück schwingen.',s:'Ruhig atmen.',v:'Schwerer: Augen schließen.'}],
+ rf:[{n:'Fahrrad-Check',d:60,a:'Prüft Bremsen, Reifen und Helm.',s:'Helm sitzt fest.',v:'Partner prüfen sich gegenseitig.'},{n:'Langsamfahren',d:120,a:'Fahrt so langsam wie möglich über eine Strecke.',s:'Abstand halten.',v:'Schwerer: Füße nicht absetzen.'},{n:'Schulterblick',d:90,a:'Fahrt geradeaus und schaut auf Zeichen über die Schulter.',s:'Geschwindigkeit niedrig.',v:'Schwerer: Zahl ansagen, die gezeigt wird.'}],
+ fl:[{n:'Ball führen',d:120,a:'Jede Person führt den Ball mit der Kelle durch die Halle.',s:'Schläger unter Hüfthöhe.',v:'Schwerer: Richtung auf Zuruf.'},{n:'Passen zu zweit',d:120,a:'Passt flach zu zweit und nehmt den Ball an.',s:'Nicht schlagen.',v:'Schwerer: im Laufen.'},{n:'Bande nutzen',d:90,a:'Spielt den Ball an die Bande oder Wand und nehmt ihn wieder an.',s:'Abstand halten.',v:'Schwerer: Pass über die Bande zum Partner.'}],
+ kb:[{n:'Passen ohne Laufen',d:120,a:'Zu dritt: Passt, ohne mit dem Ball zu laufen. Wer passt, läuft sich danach frei.',s:'Erst passen, wenn die Person schaut.',v:'Schwerer: mit Verteidiger.'},{n:'Standbein',d:60,a:'Übt das Drehen auf dem Standbein mit Ball.',s:'Standbein bleibt fest.',v:'Schwerer: mit Wurftäuschung.'},{n:'Wurf aus den Beinen',d:90,a:'Werft beidhändig aus den Knien an einen hohen Punkt der Wand.',s:'Platz zur Seite.',v:'Schwerer: auf den Korb.'}],
+ tc:[{n:'Fangen und Werfen',d:120,a:'Zu zweit: Werft und fangt sicher mit beiden Händen.',s:'Blickkontakt.',v:'Schwerer: Pass mit einer Hand.'},{n:'Rahmen-Einwerfen',d:120,a:'Werft auf den Rahmen und fangt den Rückprall selbst.',s:'Eine Person pro Rahmen.',v:'Schwerer: Partner fängt.'},{n:'Bereitschaftsstellung',d:60,a:'Auf Zeichen in die Bereitschaftsstellung, dann seitlich zwei Schritte.',s:'Knie gebeugt.',v:'Schwerer: Richtung auf Zuruf.'}],
+ bs:[{n:'Werfen zu zweit',d:120,a:'Werft euch einen weichen Ball zu, Gegenbein vorn.',s:'Nur werfen, wenn die andere Person schaut.',v:'Schwerer: Abstand vergrößern.'},{n:'Schlagbewegung ohne Ball',d:90,a:'Übt den Schwung ohne Ball: seitlich stehen, Schritt, Hüfte dreht, Schläger flach.',s:'Mindestens drei Meter Abstand zu allen.',v:'Schwerer: vom Tee.'},{n:'Basenlauf',d:90,a:'Lauft die vier Bases ab und berührt jede.',s:'Nacheinander starten.',v:'Schwerer: auf Zeit.'}],
+ bt:[{n:'Gehen wie …',d:120,a:'Geht durch den Raum wie eine alte Person, ein Kind, ein Roboter, ein stolzer König.',s:'Raum gut nutzen.',v:'Schwerer: in Zeitlupe.'},{n:'Gesichtsgymnastik',d:60,a:'Zeigt nacheinander Freude, Angst, Ärger und Staunen.',s:'Locker bleiben.',v:'Schwerer: Partner rät.'},{n:'Freeze',d:90,a:'Bewegt euch zur Musik. Stoppt die Musik, friert ihr ein.',s:'Abstand halten.',v:'Schwerer: in einer Figur einfrieren.'}]
+};
+
+/* Mathe im Sport: Datenrahmen je Sportart (Beispieldaten werden zufällig erzeugt).
+   game: A/B = [Zähler, Nenner, Bereich Nenner, Bereich Quote], C = [Bezeichnung, Bereich, Statistik-Schlüssel]
+   list: Disziplin mit Wertebereich; score: Kampfrichterwertung */
+const MA={
+ fb:{t:'game',A:['Tore','Torschüsse',[6,16],[.15,.4]],B:['angekommene Pässe','Pässe',[60,140],[.65,.88]],C:['Fouls',[3,12],'foul']},
+ bb:{t:'game',A:['Treffer aus dem Feld','Würfe aus dem Feld',[30,60],[.3,.55]],B:['verwandelte Freiwürfe','Freiwürfe',[8,20],[.5,.85]],C:['Rebounds',[15,35],'reb']},
+ hb:{t:'game',A:['Tore','Würfe',[25,45],[.45,.7]],B:['Paraden','gegnerische Würfe aufs Tor',[25,45],[.2,.4]],C:['Technische Fehler',[5,15],'tf']},
+ vb:{t:'game',A:['Aufschläge im Feld','Aufschläge',[30,50],[.75,.95]],B:['erfolgreiche Angriffe','Angriffe',[25,45],[.3,.55]],C:['Blockpunkte',[1,8],'block']},
+ bm:{t:'game',A:['gewonnene Ballwechsel nach eigenem Aufschlag','eigene Aufschläge',[20,35],[.35,.65]],B:['Smash-Punkte','Smashes',[8,20],[.3,.6]],C:['Netzfehler',[2,10],'netz']},
+ rk:{t:'game',A:['gewonnene Kämpfe','Kämpfe',[6,14],[.3,.7]],B:['Wertungen','Angriffsversuche',[10,25],[.2,.5]],C:['Regelverstöße',[0,4],'vers']},
+ uf:{t:'game',A:['Punkte','Angriffe',[10,20],[.3,.6]],B:['angekommene Pässe','Pässe',[60,120],[.7,.9]],C:['Drops',[3,12],'drop']},
+ hk:{t:'game',A:['Tore','Torschüsse',[6,16],[.15,.4]],B:['angekommene Pässe','Pässe',[50,120],[.65,.88]],C:['Strafecken',[2,8],'ecke']},
+ tt:{t:'game',A:['Punkte nach eigenem Aufschlag','eigene Aufschläge',[20,40],[.45,.7]],B:['Topspin-Gewinnschläge','Topspin-Versuche',[10,25],[.3,.6]],C:['Netzfehler',[3,10],'netz']},
+ tn:{t:'game',A:['erste Aufschläge im Feld','erste Aufschläge',[30,60],[.5,.75]],B:['gewonnene Punkte nach erstem Aufschlag','erste Aufschläge im Feld',[20,40],[.55,.75]],C:['Doppelfehler',[1,8],'df']},
+ ks:{t:'game',A:['gefangene Mitspieler','Fangversuche',[15,30],[.3,.6]],B:['Befreiungen','Befreiungsversuche',[8,20],[.4,.8]],C:['Regelverstöße',[0,5],'regel']},
+ fl:{t:'game',A:['Tore','Torschüsse',[10,25],[.1,.3]],B:['angekommene Pässe','Pässe',[60,130],[.65,.88]],C:['Ballgewinne',[8,20],'ball']},
+ kb:{t:'game',A:['Körbe','Korbwürfe',[25,45],[.15,.3]],B:['angekommene Pässe','Pässe',[60,130],[.7,.9]],C:['Rebounds',[8,20],'reb']},
+ tc:{t:'game',A:['Punkte','Würfe auf den Rahmen',[20,40],[.3,.55]],B:['gefangene Rückpralle','gegnerische Würfe',[20,40],[.4,.7]],C:['Fehlwürfe',[3,10],'fw']},
+ bs:{t:'game',A:['Treffer (Batter erreicht eine Base)','Schlagversuche',[20,35],[.2,.35]],B:['Punkte (Runs)','Läufer auf einer Base',[6,14],[.3,.6]],C:['Strikeouts',[3,10],'k']},
+ la:{t:'list',n:'Sprint 50 m',u:'s',r:[7.0,9.8],dec:1,low:true,dist:50},
+ sw:{t:'list',n:'50 m Freistil',u:'s',r:[34,62],dec:1,low:true,dist:50},
+ fi:{t:'list',n:'Kniebeugen in 30 Sekunden',u:'Wdh.',r:[14,32],dec:0},
+ au:{t:'list',n:'Zeit für 1000 m',u:'s',r:[230,420],dec:0,low:true,dist:1000},
+ kt:{t:'list',n:'Traverse: Zeit an der Wand',u:'s',r:[20,120],dec:0},
+ sf:{t:'list',n:'Torlauf (Zeit)',u:'s',r:[28,45],dec:1,low:true},
+ rf:{t:'list',n:'Parcours (Zeit)',u:'s',r:[35,70],dec:1,low:true},
+ tu:{t:'score',n:'Bodenturnen',who:'Turnerin bzw. Turner'},
+ ta:{t:'score',n:'Tanzgestaltung',who:'Gruppe'},
+ bt:{t:'score',n:'Szene ohne Worte',who:'Gruppe'}
+};
+
+/* Bewertungsraster für die Lehrkraft. Kompetenzbereiche nach KLP Sport NRW:
+   S = Sachkompetenz, M = Methodenkompetenz, U = Urteilskompetenz. lv: nur für diese Stufen (leer = alle), w Gewicht */
+const RUBRIC_LEVELS=['nicht erkennbar','ansatzweise','überwiegend','vollständig'];
+const RUBRICS={
+ ze:{n:'Selbst entwerfen',c:[
+  ['S','Ziel und Idee sind klar und passen zur Aufgabe',2],['S','Fachlich richtig (Regeln, Technik, Belastung)',2],['S','Bezug zum Inhaltsfeld bzw. zur Theorie',1,'mo'],
+  ['M','Ablauf vollständig und von anderen umsetzbar',2],['M','Organisation: Material, Gruppen, Aufbau, Zeit',1],['M','Sicherheit bedacht',1],['M','Variation: leichter und schwerer',1],
+  ['U','Entscheidungen werden begründet',1,'mo'],['U','Selbstcheck ehrlich und nachvollziehbar',1]]},
+ sp:{n:'Stundenprotokoll',c:[
+  ['S','Phasen der Stunde vollständig und in richtiger Reihenfolge',2],['S','Fachbegriffe richtig verwendet',1],['S','Bezug zu einem Inhaltsfeld hergestellt',1,'mo'],
+  ['M','Beobachtungen beschreibend statt wertend',2],['M','Organisation (Gruppen, Material) erfasst',1],['M','Datenschutz: keine Namen',1],
+  ['U','Begründete Bewertung der Stunde',1],['U','Konkreter Verbesserungsvorschlag',1]]},
+ va:{n:'Video-Analyse',c:[
+  ['S','Kriterien sachgerecht beurteilt',2],['S','Fehler und Ursachen fachlich richtig benannt',2],['S','Theoriebezug (z. B. biomechanisches Prinzip)',1,'mo'],
+  ['M','Video sinnvoll genutzt (Perspektive, Zeitlupe)',1],['M','Rückmeldung konkret und konstruktiv',2],['M','Datenschutz eingehalten',1],
+  ['U','Vergleich der Versuche begründet',1],['U','Nutzen des Videos beurteilt',1,'mo']]},
+ sk:{n:'Skizze',c:[
+  ['S','Positionen, Abläufe bzw. Modell fachlich richtig',2],['S','Fachbegriffe in der Erklärung',1],
+  ['M','Darstellung eindeutig (Legende eingehalten)',2],['M','Erklärung passt zur Skizze',2],
+  ['U','Begründung der dargestellten Lösung',1,'mo']]},
+ tf:{n:'Text & Fragen / offene Antworten',c:[
+  ['S','Inhaltlich richtig',3],['S','Vollständig',2],['S','Fachsprache',1],
+  ['M','Antworten in ganzen Sätzen und strukturiert',1],['M','Operator beachtet',1,'mo'],
+  ['U','Eigene Begründung bzw. Transfer zur Stunde',1]]},
+ ka:{n:'Klausurtraining',c:[
+  ['S','Aufgabe 1 (AFB I) sachlich richtig und vollständig',2,'o'],['S','Aufgabe 2 (AFB II) fachlich erläutert, Material genutzt',3,'o'],
+  ['U','Aufgabe 3 (AFB III) begründetes Urteil bzw. begründete Planung',3,'o'],['M','Operatoren beachtet, Fachsprache, Struktur',2,'o']]},
+ rl:{n:'Hilfsrolle',c:[
+  ['M','Zuverlässig und durchgehend ausgeführt',2],['S','Korrekt gezählt bzw. Regeln richtig angewendet',2],
+  ['M','Auftreten und Kommunikation (deutlich, ruhig, fair)',1],['U','Auswertung fachlich und mit Zahlen bzw. Regeln begründet',2]]},
+ ma:{n:'Mathe im Sport',c:[
+  ['S','Rechnungen richtig',3],['M','Diagramm sauber und beschriftet',1],['M','Lösungsweg nachvollziehbar',1],['U','Ergebnisse sportlich gedeutet',2]]},
+ mi:{n:'Mitarbeit als Nichtteilnehmer (allgemein)',c:[
+  ['M','Arbeitet die ganze Stunde konzentriert',2],['S','Fachlich richtige Ergebnisse',2],['M','Ergebnis gesichert (PDF, Protokoll)',1],['U','Bezug zur laufenden Stunde hergestellt',1]]}
+};
+/* Notenschlüssel (Voreinstellung). Für die Sek I gibt es in NRW keinen landesweit festgelegten Prozentschlüssel;
+   die Fachkonferenz legt Grundsätze fest. Voreinstellung angelehnt an die Zuordnung im Zentralabitur NRW. */
+const GRADE_DEF={
+ sek1:[85,70,55,39,20],                           // Mindestprozent für Note 1,2,3,4,5 (darunter 6)
+ sek2:[95,90,85,80,75,70,65,60,55,50,45,39,33,27,20] // Mindestprozent für 15 … 1 Punkte (darunter 0)
+};
+
+ICONS.rzn='<circle cx="24" cy="27" r="15"/><path d="M24 27V18M24 27l6 4M20 6h8M24 6v6M37 13l3-3"/>';
+ICONS.raw='<circle cx="14" cy="10" r="4"/><path d="M14 15v13M14 19l-7-5M14 19l7-5M14 28l-5 12M14 28l5 12"/><path d="M30 16c4 0 7 3 7 7M30 10c7 0 13 6 13 13M30 22c1 0 1 1 1 1"/>';
+
+Object.assign(EN,{
+'Unterrichtsvorhaben':'Teaching unit','Bewerten':'Assess','Mathe im Sport':'Maths in sport','Mit Sportdaten rechnen: Quoten, Mittelwerte, Diagramme':'Calculate with sports data: rates, averages, charts',
+'Zur laufenden Unterrichtsreihe passende Aufgaben finden: Sportart, inhaltlicher Schwerpunkt und Inhaltsfeld wählen, Vorschlag per QR-Code ausgeben.':'Find tasks that fit the current teaching unit: choose sport, focus and content area, then hand out a suggestion by QR code.',
+'Ergebnisse bewerten: Raster abhaken, Notenvorschlag erhalten. Den Notenschlüssel kannst du unten anpassen.':'Assess results: tick the rubric and get a grade suggestion. You can adjust the grading scale below.',
+'Länge und Jahrgangsstufe':'Length and year group','Bewegungsfeld und Sportart der Reihe':'Movement field and sport of the unit','Inhaltlicher Schwerpunkt':'Content focus',
+'Wähle das Thema der laufenden Reihe oder gib ein Stichwort ein, z. B. „Pritschen“, „Abseits“ oder „Startsprung“.':'Choose the topic of the current unit or enter a keyword, e.g. “Pritschen”, “Abseits” or “Startsprung”.',
+'Stichwort zur Reihe':'Keyword for the unit','Passenden Abschnitt suchen':'Find matching section','Pädagogischer Schwerpunkt (Inhaltsfeld)':'Pedagogical focus (content area)',
+'Nach Kernlehrplan Sport NRW verbindet ein Unterrichtsvorhaben ein Bewegungsfeld mit einem Inhaltsfeld als Schwerpunkt.':'According to the NRW PE core curriculum, a teaching unit combines a movement field with a content area as its focus.',
+'Ohne Schwerpunkt':'No focus','Vielseitige Aufgaben':'Varied tasks','Vorschläge für die Stunde':'Suggestions for the lesson','Kopiervorlage':'Worksheet',
+'Was wird bewertet?':'What is being assessed?','Bewertungsraster':'Rubric','Kriterium':'Criterion','Anmerkung':'Note','Kürzel oder Name (freiwillig, nur im PDF)':'Initials or name (optional, PDF only)',
+'Sachkompetenz':'Subject competence','Methodenkompetenz':'Method competence','Urteilskompetenz':'Judgement competence',
+'Bewertung als PDF':'Assessment as PDF','Zurücksetzen':'Reset','Noch keine Auswahl':'Nothing selected yet','Notenschlüssel anpassen':'Adjust grading scale',
+'Notenschlüssel speichern':'Save grading scale','Voreinstellung wiederhergestellt':'Default restored','Voreinstellung wiederherstellen':'Restore default','Notenschlüssel gespeichert':'Grading scale saved',
+'Klasse 5 bis 10: Mindestprozent je Note':'Years 5 to 10: minimum percent per grade','Oberstufe: Mindestprozent je Notenpunkt':'Upper school: minimum percent per point','darunter':'below',
+'Der Vorschlag ersetzt nicht die pädagogische Gesamtbewertung der Lehrkraft.':'The suggestion does not replace the teacher’s overall pedagogical judgement.',
+'Punkte einer ausgewerteten Aufgabe':'Points from an auto-marked task','Erreicht':'Achieved','Möglich':'Possible',
+'Zeitnehmer':'Timekeeper','Aufwärmleiter':'Warm-up leader','Intervall-Timer für Zirkel und Stationen, Spielzeit oder Stoppuhr mit Signalton':'Interval timer for circuits and stations, game time or stopwatch with beep',
+'Leitet das Aufwärmen der Klasse mit Übungskarten an – erst allgemein, dann speziell':'Leads the class warm-up with exercise cards – general first, then specific',
+'Zirkel und Stationen':'Circuit and stations','Spielzeit':'Game time','Stoppuhr':'Stopwatch','Belastung':'Work','Pause':'Rest','Stationen':'Stations','Runden':'Rounds','Rundenpause':'Rest between rounds',
+'Start':'Start','Anhalten':'Pause','Weiter':'Next','Runde':'Lap','Protokoll':'Log','Zwischenzeiten':'Lap times','Signalton (3 – 2 – 1 und Wechsel)':'Beep (3 – 2 – 1 and change)','Zeitnahme abschließen':'Finish timekeeping','Bereit':'Ready','Fertig':'Done',
+'Aufwärmen abschließen':'Finish warm-up','Timer starten':'Start timer','Timer anhalten':'Pause timer','Karte tauschen':'Swap card','← Vorherige Karte':'← Previous card','Erledigt, nächste Karte →':'Done, next card →','Letzte Karte erledigt':'Last card done',
+'So ist ein gutes Aufwärmen aufgebaut':'How a good warm-up is built','Vor dem Start':'Before you start','Dauer':'Duration',
+'Rechnen':'Calculate','Diagramm':'Chart','Deuten':'Interpret','Daten':'Data','Rechenweg':'Working','Sport trifft Mathe':'Sport meets maths','Daten aus meiner Statistik':'Data from my statistics','Beispieldaten':'Sample data','– bitte wählen –':'– please choose –',
+'Lies die Tabelle genau.':'Read the table carefully.','Rechne die Aufgaben. Schreibe Kommazahlen mit Komma oder Punkt.':'Solve the tasks. Write decimals with a comma or point.','Zeichne das Diagramm.':'Draw the chart.','Prüfe, beantworte die Fragen und speichere das PDF.':'Check, answer the questions and save the PDF.',
+'Die Lösungswege stehen jetzt unter jeder Aufgabe.':'The worked solutions are now shown below each task.'
+});
+EN_RX.unshift([/^(\d+) von (\d+) Rechnungen richtig$/,(m,a,b)=>`${a} of ${b} calculations correct`],[/^(\d+) von (\d+) Kriterien bewertet – nicht bewertete Kriterien zählen nicht mit\.$/,(m,a,b)=>`${a} of ${b} criteria rated – unrated criteria are not counted.`],[/^Inhaltsfeld ([a-f])$/,(m,a)=>`Content area ${a}`],[/^Abschnitt (\d+)$/,(m,a)=>`Section ${a}`]);
 </script>
 <script>
 (function(){
@@ -4900,11 +5303,12 @@ const TYPES=[
  {id:'sp',name:'Stundenprotokoll',d:'Die laufende Stunde beobachten und festhalten'},
  {id:'va',name:'Video-Analyse',d:'Bewegung filmen und nach Kriterien auswerten'},
  {id:'fa',name:'Fehleranalyse',d:'Fehlerbilder erkennen, Ursachen und Korrekturen finden'},
+ {id:'ma',name:'Mathe im Sport',d:'Mit Sportdaten rechnen: Quoten, Mittelwerte, Diagramme'},
  {id:'ka',name:'Klausurtraining',d:'Abiturnahe Aufgaben mit Operatoren und Erwartungshorizont'}
 ];
 const THEO_TYPES=['ld','lt','tf','qz','zo','sk','ze','sp'];
 const isTheo=sp=>!!(sp&&sp.th);
-const typesFor=(sp,lv)=>isTheo(sp)?TYPES.filter(t=>THEO_TYPES.includes(t.id)||(t.id==='ka'&&(lv===undefined||lv==='o')&&(sp.ka||sp.pseudo))):TYPES.filter(t=>t.id!=='ka');
+const typesFor=(sp,lv)=>isTheo(sp)?TYPES.filter(t=>THEO_TYPES.includes(t.id)||(t.id==='ka'&&(lv===undefined||lv==='o')&&(sp.ka||sp.pseudo))):TYPES.filter(t=>t.id!=='ka'&&(t.id!=='ma'||!sp||!sp.id||!!MA[sp.id]));
 const TNAME={qz:'Theorie-Quiz'}, TDESC={qz:'Fachfragen zum Thema mit Begründung',sk:'Modell, Schaubild oder Ablauf zeichnen',ze:'Training, Übung oder Spielform planen und begründen'};
 const tname=(t,sp)=>sp&&sp.custom&&t.id==='qz'?'Quiz':isTheo(sp)&&TNAME[t.id]?TNAME[t.id]:t.name;
 const tdesc=(t,sp)=>isTheo(sp)&&TDESC[t.id]?TDESC[t.id]:t.d;
@@ -4917,9 +5321,11 @@ const DESIGN_FIELDS={
 const ROLE_DEF=[
  {id:'st',name:'Statistiker',d:'Zählt Treffer, Pässe, Fehler oder Ergebnisse und wertet sie aus',hint:'Bei Spielen zählt die Schülerin bzw. der Schüler Aktionen pro Team, bei Einzelsportarten führt sie bzw. er eine Ergebnis- oder Wertungsliste (ohne Namen).'},
  {id:'sr',name:'Schiedsrichter-Karte',d:'Wichtigste Regeln, Handzeichen und eine Strichliste für Entscheidungen',hint:'Bei Einzelsportarten wird daraus eine Kampfrichter-Karte. Es gelten die offiziellen Regeln, die Lehrkraft kann sie für die Stunde vereinfachen.'},
- {id:'tp',name:'Turnierplaner',d:'Spielplan erstellen, Ergebnisse eintragen, Tabelle führen',hint:'Für Spiele und Zweikämpfe. Teams heißen z. B. Rot, Blau, Gelb – keine Namen von Mitschülern.'}];
+ {id:'tp',name:'Turnierplaner',d:'Spielplan erstellen, Ergebnisse eintragen, Tabelle führen',hint:'Für Spiele und Zweikämpfe. Teams heißen z. B. Rot, Blau, Gelb – keine Namen von Mitschülern.'},
+ {id:'zn',name:'Zeitnehmer',d:'Intervall-Timer für Zirkel und Stationen, Spielzeit oder Stoppuhr mit Signalton',hint:'Für alle Sportarten. Die Schülerin bzw. der Schüler stellt Belastung, Pause und Stationen ein und ruft die Wechsel an.'},
+ {id:'aw',name:'Aufwärmleiter',d:'Leitet das Aufwärmen der Klasse mit Übungskarten an – erst allgemein, dann speziell',hint:'Für alle Sportarten. Die Karten folgen dem Aufbau allgemeines – spezielles Aufwärmen aus dem Kernlehrplan (Bewegungsfeld 1).'}];
 const TP_SPORTS=['fb','bb','hb','vb','bm','uf','rk','hk','tt','tn','ks','fl','kb','tc','bs'];
-const roleSports=r=>SPORTS.map(s=>s.id).filter(id=>r==='tp'?TP_SPORTS.includes(id):!!ROLES[r==='st'?'stat':'ref'][id]);
+const roleSports=r=>SPORTS.map(s=>s.id).filter(id=>r==='zn'||r==='aw'?true:r==='tp'?TP_SPORTS.includes(id):!!ROLES[r==='st'?'stat':'ref'][id]);
 const PW_HASH='1475d1d4140517407653a38cf78daa9f704bb6a6725fb65b099213d7ac4d5cfe'; // Passwort Lehrkraft-Ansicht
 
 /* ---------- SHA-256 (für den Passwortschutz) ---------- */
@@ -4967,7 +5373,8 @@ function parseCode(c){
   if(p[0]==='rad'&&p.length===4&&(p[1]==='zz'||p[1]==='zt'||sportById(p[1]))&&lvOk(p[1],p[2])&&DURS.includes(p[3])) return {wheel:true,sport:p[1],lv:p[2],dur:p[3]};
   if(p[0]==='txt'&&p.length===4&&sportById(p[1])&&lvOk(p[1],p[2])&&DURS.includes(p[3])) return {txt:true,sport:p[1],lv:p[2],dur:p[3]};
   if(p[0]==='rl'&&p.length===3&&ROLE_DEF.some(r=>r.id===p[1])&&roleSports(p[1]).includes(p[2])) return {role:p[1],sport:p[2]};
-  if(p.length===4&&sportById(p[0])&&lvOk(p[0],p[1])&&typesFor(sportById(p[0]),p[1]).some(t=>t.id===p[2])&&DURS.includes(p[3])) return {sport:p[0],lv:p[1],type:p[2],dur:p[3]};
+  let foc=null; if(p.length===5&&/^f[1-6]$/.test(p[4])){ foc=+p[4][1]-1; p.pop(); }
+  if(p.length===4&&sportById(p[0])&&lvOk(p[0],p[1])&&typesFor(sportById(p[0]),p[1]).some(t=>t.id===p[2])&&DURS.includes(p[3])) return {sport:p[0],lv:p[1],type:p[2],dur:p[3],focus:foc};
   return null;
 }
 const baseUrl=()=>{ const s=store.get('base',''); return (s||location.href).split('#')[0]; };
@@ -4976,11 +5383,12 @@ const baseUrl=()=>{ const s=store.get('base',''); return (s||location.href).spli
 const parts=x=>x.split(/\[([^\]]+)\]/).map((s,i)=>i%2?{g:s.split('|')}:{t:s});
 const plain=x=>x.replace(/\[([^\]|]+)(\|[^\]]*)?\]/g,'$1');
 const norm=s=>s.toLowerCase().replace(/[„“”"'.,;:!?()]/g,'').replace(/\s+/g,' ').trim();
-const secs=(sp,lv,dur)=>sp.L[lv].s.slice(0,NSEC[dur]);
+let FOCUS=null;
+const secs=(sp,lv,dur)=>{ let a=sp.L[lv].s; if(FOCUS!=null&&a[FOCUS]) a=[a[FOCUS],...a.filter((_,i)=>i!==FOCUS)]; return a.slice(0,NSEC[dur]); };
 const allQ=(sp,lv,dur)=>secs(sp,lv,dur).flatMap(s=>s[2]);
 
 /* ---------- PDF ---------- */
-const pdfSafe=s=>String(s).replace(/[„“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/…/g,'...').replace(/→/g,'->').replace(/₂/g,'2').replace(/[^\x00-\xFF]/g,'');
+const pdfSafe=s=>String(s).replace(/[„“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/…/g,'...').replace(/→/g,'->').replace(/−/g,'-').replace(/≈/g,'~').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/₂/g,'2').replace(/[^\x00-\xFF]/g,'');
 function makePdf(sportName,title){
   const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:'mm',format:'a4'});
   const M=18,W=210-2*M; let y=20;
@@ -5012,9 +5420,9 @@ function svgToPng(svg,w=900,h=600){
 }
 
 /* ---------- Zustand Lehrkraft ---------- */
-const T={mode:store.get('mode','fix'),dur:store.get('dur','45'),lv:store.get('lv','u'),sport:store.get('sport','fb'),type:store.get('type','lt'),role:store.get('role','st'),easy:store.get('easy','0')==='1'};
-if(T.type!=='zz'&&!typeById(T.type)) T.type='lt'; if(!DURS.includes(T.dur)) T.dur='45'; if(!LV.includes(T.lv)) T.lv='u'; if(T.sport!=='zz'&&T.sport!=='zt'&&!sportById(T.sport)) T.sport='fb'; if(!['fix','rad','rl','my'].includes(T.mode)) T.mode='fix'; if(!ROLE_DEF.some(r=>r.id===T.role)) T.role='st';
-function persist(){ for(const k of ['mode','dur','lv','sport','type','role']) store.set(k,T[k]); store.set('easy',T.easy?'1':'0'); }
+const T={mode:store.get('mode','fix'),dur:store.get('dur','45'),lv:store.get('lv','u'),sport:store.get('sport','fb'),type:store.get('type','lt'),role:store.get('role','st'),easy:store.get('easy','0')==='1',uvSec:+store.get('uvSec','0')||0,uvIf:store.get('uvIf','x'),uvQ:'',bwType:store.get('bwType','ze')};
+if(T.type!=='zz'&&!typeById(T.type)) T.type='lt'; if(!DURS.includes(T.dur)) T.dur='45'; if(!LV.includes(T.lv)) T.lv='u'; if(T.sport!=='zz'&&T.sport!=='zt'&&!sportById(T.sport)) T.sport='fb'; if(!['fix','rad','rl','my','uv','bw'].includes(T.mode)) T.mode='fix'; if(!ROLE_DEF.some(r=>r.id===T.role)) T.role='st';
+function persist(){ for(const k of ['mode','dur','lv','sport','type','role','uvSec','uvIf','bwType']) store.set(k,T[k]); store.set('easy',T.easy?'1':'0'); }
 const codeLv=sp=>T.lv==='u'&&T.easy&&(!sp||sp.L.e)?'e':T.lv;
 
 /* ---------- Router ---------- */
@@ -5027,7 +5435,7 @@ function route(){
   const raw=location.hash.slice(1);
   if(/^a=/.test(raw)){ renderCustom(raw.slice(2)); return; }
   if(/^pa=/.test(raw)){ renderCustom(raw.slice(3),true); return; }
-  const c=parseCode(h);
+  const c=parseCode(h); FOCUS=c&&c.focus!=null?c.focus:null;
   if(c&&c.print){ renderPrint(c); return; }
   if(c&&c.wheel){ renderWheel(c); return; }
   if(c&&c.txt){ renderStation(c); enhance(sportById(c.sport)); return; }
@@ -5055,9 +5463,10 @@ function renderLock(){
 
 /* ---------- Lehrkraft-Ansicht ---------- */
 const TONE=bf=>/Inhaltsfeld/.test(bf)?'var(--accent)':/BF 7/.test(bf)?'var(--bf-spiel)':/BF 3/.test(bf)?'var(--bf-la)':/BF 4/.test(bf)?'var(--bf-wasser)':/BF 5/.test(bf)?'var(--bf-turnen)':/BF 6/.test(bf)?'var(--bf-tanz)':/BF 9/.test(bf)?'var(--bf-kampf)':/BF 2/.test(bf)?'var(--bf-entdeck)':/BF 8/.test(bf)?'var(--bf-gleit)':'var(--bf-fit)';
-const TCOL=['#1D5BB8','#C2412D','#E3A912','#2D8A57','#7B4FC4','#E8822F','#1C8C99','#C9467F','#9BBF3B','#3A4A5C','#0F2A66'];
+const TCOL=['#1D5BB8','#C2412D','#E3A912','#2D8A57','#7B4FC4','#E8822F','#1C8C99','#C9467F','#9BBF3B','#3A4A5C','#5E7A1F','#0F2A66'];
 function renderTeacher(){
   const app=$('#app');
+  if((T.mode==='uv'||T.mode==='bw')&&(!sportById(T.sport)||isTheo(sportById(T.sport)))) T.sport='fb';
   if(T.sport==='zt'?!THEO.some(t=>t.L[T.lv]):(isTheo(sportById(T.sport))&&!sportById(T.sport).L[T.lv])) T.sport='fb';
   if(T.mode==='rl'&&!roleSports(T.role).includes(T.sport)) T.sport=roleSports(T.role)[0];
   const selSp=T.sport==='zt'?{th:true,pseudo:T.lv==='o'}:sportById(T.sport);
@@ -5066,7 +5475,7 @@ function renderTeacher(){
   const sTile=s=>`<button class="tile" style="--tone:${TONE(s.bf)}" data-sport="${s.id}" aria-pressed="${T.sport===s.id}"><span class="tname">${sportIcon(s.id)}<b>${esc(SHY[s.name]||s.name)}</b></span><small>${esc(s.bf)}</small></button>`;
   const thTile=t=>`<button class="tile" style="--tone:var(--accent)" data-sport="${t.id}" aria-pressed="${T.sport===t.id}"><span class="tname">${sportIcon(t.id)}<b>${esc(t.name)}</b></span><small>${t.lk?'<span class="lk">LK</span> ':''}${esc(t.sub)}</small></button>`;
   const randS=`<button class="tile rand" data-sport="zz" aria-pressed="${T.sport==='zz'}"><span class="tname">${sportIcon('zz')}<b>Zufall</b></span><small>Die Seite wählt eine Sportart</small></button>`;
-  const theoHtml=T.lv!=='u'&&T.mode!=='rl'&&THEO.some(t=>t.L[T.lv])?`<div class="subhead"><h3>Sporttheorie nach Kernlehrplan</h3><p class="note">${T.lv==='o'?'Themen aus den sechs Inhaltsfeldern, Grundlage ist der Grundkurs. <span class="lk">LK</span> kennzeichnet Schwerpunkte, die nur im Leistungskurs verbindlich sind.':'Themen aus den sechs Inhaltsfeldern des Kernlehrplans für die Sekundarstufe I, passend für Klasse 7 bis 10.'}</p></div>
+  const theoHtml=T.mode!=='rl'&&THEO.some(t=>t.L[T.lv])?`<div class="subhead"><h3>Sporttheorie nach Kernlehrplan</h3><p class="note">${T.lv==='o'?'Themen aus den sechs Inhaltsfeldern, Grundlage ist der Grundkurs. <span class="lk">LK</span> kennzeichnet Schwerpunkte, die nur im Leistungskurs verbindlich sind.':T.lv==='u'?'Themen aus den sechs Inhaltsfeldern des Kernlehrplans für die Sekundarstufe I, passend für Klasse 5 und 6 (Erprobungsstufe).':'Themen aus den sechs Inhaltsfeldern des Kernlehrplans für die Sekundarstufe I, passend für Klasse 7 bis 10.'}</p></div>
     ${Object.keys(IFS).map(k=>{ const L=THEO.filter(t=>t.if===k&&t.L[T.lv]); return L.length?`<div class="ifgroup"><span class="eyebrow">Inhaltsfeld ${k}: ${IFS[k]}</span><div class="grid">${L.map(thTile).join('')}</div></div>`:''; }).join('')}
     <div class="grid"><button class="tile rand" data-sport="zt" aria-pressed="${T.sport==='zt'}"><span class="tname">${sportIcon('zz')}<b>Zufall Theorie</b></span><small>Die Seite wählt ein Theorie-Thema</small></button></div>`:'';
   const allowed=typesFor(selSp,T.lv).map(t=>t.id);
@@ -5075,7 +5484,7 @@ function renderTeacher(){
   const head=`<header class="top"><div class="brand"><h1>Spielfeldrand</h1><p class="sub">Aufgaben für alle, die heute nicht mitmachen können</p></div>
    <a class="toplink" href="#start">Code eingeben</a></header>`;
   const modeSeg=`<section class="step"><div class="step-head"><span class="step-no">1</span><h2>Modus</h2></div>
-    <div class="seg" role="group" aria-label="Modus"><button data-mode="fix" aria-pressed="${T.mode==='fix'}">Aufgabe festlegen</button><button data-mode="rad" aria-pressed="${T.mode==='rad'}">Glücksrad</button><button data-mode="rl" aria-pressed="${T.mode==='rl'}">Hilfsrolle</button><button data-mode="my" aria-pressed="${T.mode==='my'}">Eigene Aufgabe</button></div></section>`;
+    <div class="seg modes" role="group" aria-label="Modus"><button data-mode="fix" aria-pressed="${T.mode==='fix'}">Aufgabe festlegen</button><button data-mode="rad" aria-pressed="${T.mode==='rad'}">Glücksrad</button><button data-mode="rl" aria-pressed="${T.mode==='rl'}">Hilfsrolle</button><button data-mode="my" aria-pressed="${T.mode==='my'}">Eigene Aufgabe</button><button data-mode="uv" aria-pressed="${T.mode==='uv'}">Unterrichtsvorhaben</button><button data-mode="bw" aria-pressed="${T.mode==='bw'}">Bewerten</button></div></section>`;
   const settings=`<details class="card"><summary><b>Einstellungen</b></summary>
     <div class="field" style="margin-top:12px"><label for="base">Adresse dieser Seite für den QR-Code</label>
      <input type="url" id="base" placeholder="https://…" value="${esc(store.get('base',''))}">
@@ -5083,7 +5492,9 @@ function renderTeacher(){
     <div class="row" style="margin-top:12px"><button class="btn" id="logout">Lehrkraft-Ansicht sperren</button></div>
    </details>`;
   let body;
-  if(T.mode==='my'){ body=modeSeg+(ED?`<section class="step"><div class="step-head"><span class="step-no">2</span><h2>Aufgabe bearbeiten</h2></div>${myEditorHtml(ED)}</section>`:myLibHtml())+settings; }
+  if(T.mode==='uv'){ body=uvBody(modeSeg,settings); }
+  else if(T.mode==='bw'){ body=bwBody(modeSeg,settings); }
+  else if(T.mode==='my'){ body=modeSeg+(ED?`<section class="step"><div class="step-head"><span class="step-no">2</span><h2>Aufgabe bearbeiten</h2></div>${myEditorHtml(ED)}</section>`:myLibHtml())+settings; }
   else if(T.mode==='rl'){
     const R=ROLE_DEF.find(r=>r.id===T.role);
     body=`${modeSeg}
@@ -5100,13 +5511,13 @@ function renderTeacher(){
    <section class="step"><div class="step-head"><span class="step-no">3</span><h2>Jahrgangsstufe</h2></div>
     <div class="seg" role="group" aria-label="Jahrgangsstufe">${LV.map(l=>`<button data-lv="${l}" aria-pressed="${T.lv===l}">${LEVELS[l].name}</button>`).join('')}</div>
     ${T.lv==='u'?`<label class="switch"><input type="checkbox" id="easy" ${T.easy?'checked':''}><span><b>Einfache Sprache</b> – kurze Sätze, schwierige Wörter werden erklärt</span></label>`:''}</section>
-   <section class="step"><div class="step-head"><span class="step-no">4</span><h2>${T.lv==='o'?'Sportart oder Theorie':'Sportart'}</h2></div><div class="grid">${SPORTS.map(sTile).join('')+randS}</div>${theoHtml}</section>
+   <section class="step"><div class="step-head"><span class="step-no">4</span><h2>Sportart oder Theorie</h2></div><div class="grid">${SPORTS.map(sTile).join('')+randS}</div>${theoHtml}</section>
    <section class="step"><div class="step-head"><span class="step-no">5</span><h2>Aufgabentyp</h2></div>
     ${T.mode==='rad'?`<div class="wheelnote">Im Glücksrad-Modus dreht die Schülerin bzw. der Schüler selbst und landet zufällig auf einer der ${typesFor(selSp).length} Kategorien. Unter dem Rad sieht sie bzw. er alle Kategorien.</div>`:`<div class="grid">${typeTiles}</div>`}</section>
    ${settings}
    <div class="actionbar"><div class="sel" aria-label="Aktuelle Auswahl"><span>${T.mode==='rad'?'Glücksrad':(T.type==='zz'?'Aufgabentyp zufällig':esc(tname(typeById(T.type),selSp)))}</span><span>${T.sport==='zz'?'Sportart zufällig':T.sport==='zt'?'Theorie-Thema zufällig':esc(sportById(T.sport).name)}</span><span>${LEVELS[T.lv].name}${T.lv==='u'&&T.easy?' · einfach':''}</span><span>${T.dur} Min.</span></div><button class="btn primary" id="go">QR-Code anzeigen</button></div>`;
   }
-  app.innerHTML=`${head}<p class="intro">${T.mode==='my'?'Eigene Aufgaben nach dem Muster der App anlegen: Vorlage wählen, Inhalte eintragen, QR-Code zeigen.':T.mode==='rl'?'Mit einer Hilfsrolle übernimmt die Schülerin bzw. der Schüler eine Aufgabe in der laufenden Stunde: zählen, pfeifen oder ein Turnier leiten.':'Auswahl treffen, QR-Code zeigen, scannen lassen. Jede Aufgabe füllt die ganze Stunde.'}</p><div class="stack" style="margin-top:18px">${body}</div>`;
+  app.innerHTML=`${head}<p class="intro">${T.mode==='uv'?'Zur laufenden Unterrichtsreihe passende Aufgaben finden: Sportart, inhaltlicher Schwerpunkt und Inhaltsfeld wählen, Vorschlag per QR-Code ausgeben.':T.mode==='bw'?'Ergebnisse bewerten: Raster abhaken, Notenvorschlag erhalten. Den Notenschlüssel kannst du unten anpassen.':T.mode==='my'?'Eigene Aufgaben nach dem Muster der App anlegen: Vorlage wählen, Inhalte eintragen, QR-Code zeigen.':T.mode==='rl'?'Mit einer Hilfsrolle übernimmt die Schülerin bzw. der Schüler eine Aufgabe in der laufenden Stunde: zählen, pfeifen oder ein Turnier leiten.':'Auswahl treffen, QR-Code zeigen, scannen lassen. Jede Aufgabe füllt die ganze Stunde.'}</p><div class="stack" style="margin-top:18px">${body}</div>`;
   app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{T.mode=b.dataset.mode;persist();renderTeacher();});
   app.querySelectorAll('[data-dur]').forEach(b=>b.onclick=()=>{T.dur=b.dataset.dur;persist();renderTeacher();});
   app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{T.lv=b.dataset.lv;persist();renderTeacher();});
@@ -5118,12 +5529,14 @@ function renderTeacher(){
   $('#logout').onclick=()=>{ sess.set('ok','0'); renderLock(); };
   if($('#go')) $('#go').onclick=showQr;
   if(T.mode==='my') bindMy();
+  if(T.mode==='uv') bindUV();
+  if(T.mode==='bw') bindBW();
 }
 function closeLayer(){ $('#layer').innerHTML=''; }
 function showQr(){
   let code,label,sp=null,type=null,title;
   if(T.mode==='rl'){ const R=ROLE_DEF.find(r=>r.id===T.role); code=`rl-${T.role}-${T.sport}`; label=`Hilfsrolle · ${sportById(T.sport).name}`; title=R.name; }
-  else if(T.mode==='rad'){ code=`rad-${T.sport}-${codeLv(T.sport==='zz'||T.sport==='zt'?null:sportById(T.sport))}-${T.dur}`; label=`Glücksrad · ${T.sport==='zz'?'Sportart zufällig':T.sport==='zt'?'Theorie-Thema zufällig':sportById(T.sport).name} · ${LEVELS[T.lv].name} · ${T.dur} Min.`; title='Dreh am Rad'; }
+  else if(T.mode==='rad'){ code=`rad-${T.sport}-${T.sport==='zt'?T.lv:codeLv(T.sport==='zz'?null:sportById(T.sport))}-${T.dur}`; label=`Glücksrad · ${T.sport==='zz'?'Sportart zufällig':T.sport==='zt'?'Theorie-Thema zufällig':sportById(T.sport).name} · ${LEVELS[T.lv].name} · ${T.dur} Min.`; title='Dreh am Rad'; }
   else { sp=T.sport==='zz'?pick(SPORTS):T.sport==='zt'?pick(THEO.filter(t=>t.L[T.lv])):sportById(T.sport); type=T.type==='zz'?pick(typesFor(sp,T.lv)):typeById(T.type); const cl=codeLv(sp); code=`${sp.id}-${cl}-${type.id}-${T.dur}`; label=`${sp.name} · ${tname(type,sp)} · ${LEVELS[T.lv].name}${cl==='e'?' · Einfache Sprache':''} · ${T.dur} Min.`; title=view(sp,cl).sp.L[T.lv].t; }
   const url=baseUrl()+'#'+code;
   $('#layer').innerHTML=`<div class="overlay" role="dialog" aria-modal="true" aria-label="QR-Code"><div class="panel">
@@ -5570,7 +5983,7 @@ function taskKlausur(sp,lv,type,dur){
     };
   };
 }
-const TASKFN={lt:taskGap,tf:taskQuestions,ld:taskLauf,qz:taskQuiz,zo:taskMatch,sk:taskSketch,ze:taskDesign,sp:taskProtocol,va:taskVideo,fa:taskFault,ka:taskKlausur};
+const TASKFN={lt:taskGap,tf:taskQuestions,ld:taskLauf,qz:taskQuiz,zo:taskMatch,sk:taskSketch,ze:taskDesign,sp:taskProtocol,va:taskVideo,fa:taskFault,ka:taskKlausur,ma:taskMath};
 
 /* Vorlesen */
 const SAY_IC='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
@@ -5636,7 +6049,7 @@ function enhance(sp){
 /* ---------- Zusatzteile (Umfang nach Stundenlänge) ---------- */
 const XPOOL={ka:['terms','cloze','rules','ownq','poster'],ld:['cloze','terms','rules','ownq','poster'],lt:['rules','terms','ownq','transfer','poster'],tf:['cloze','rules','terms','ownq','transfer'],
  qz:['cloze','terms','ownq','transfer','poster'],zo:['cloze','rules','ownq','transfer','poster'],sk:['rules','cloze','terms','transfer','ownq'],
- ze:['cloze','rules','terms','ownq','transfer'],sp:['cloze','rules','terms','ownq','poster'],va:['cloze','rules','terms','ownq','poster'],fa:['cloze','rules','terms','ownq','transfer']};
+ ze:['cloze','rules','terms','ownq','transfer'],sp:['cloze','rules','terms','ownq','poster'],va:['cloze','rules','terms','ownq','poster'],fa:['cloze','rules','terms','ownq','transfer'],ma:['terms','rules','ownq','transfer','poster']};
 const XN={'45':2,'60':3,'90':5};
 const XSZ={cloze:{'45':8,'60':10,'90':12},rules:{'45':6,'60':8,'90':10},terms:{'45':4,'60':5,'90':6},ownq:{'45':3,'60':4,'90':5}};
 const NUMW=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
@@ -5745,9 +6158,9 @@ function renderRole(c){
   const key='role.'+c.role+'-'+c.sport;
   let st=null; try{ st=JSON.parse(sess.get(key)||'null'); }catch(e){ st=null; }
   CUR={sp,type:{id:'rl',name:R.name},lv:'',dur:'',dirty:!!st,saved:false,role:R.id}; CUR_HASH=location.hash; PDF_HOOK=null;
-  const save=o=>sess.set(key,JSON.stringify(o));
+  const save=o=>{ sess.set(key,JSON.stringify(o)); if(c.role==='st') store.set('laststat.'+c.sport,JSON.stringify({t:Date.now(),d:o})); };
   CUR.clear=()=>{ try{ sessionStorage.removeItem('sfr.'+key); }catch(e){} };
-  ({st:roleStat,sr:roleRef,tp:roleTour})[R.id](R,sp,st,save);
+  ({st:roleStat,sr:roleRef,tp:roleTour,zn:roleTimer,aw:roleWarm})[R.id](R,sp,st,save);
   if(st) toast('Deine bisherigen Eingaben wurden wiederhergestellt');
 }
 const reflect=(qs)=>`<div class="part"><h2>Auswertung</h2>${qs.map((q,i)=>ta('rf'+i,q)).join('')}</div>`;
@@ -6242,6 +6655,13 @@ function renderPrint(c){
         +(dur==='90'?pq('Entwirf eine methodische Übungsreihe in drei Schritten, mit der man einen der Fehler korrigieren kann.',5):'');
       sol.push(['Fehleranalyse',FE.map((f,i)=>`<b>${i+1}. ${esc(f.t)}:</b> ${esc(f.sol[0])} – Ursache: ${esc(f.sol[1])} – Korrektur: ${esc(f.sol[2])}`).join('<br>')+`<div class="pfes">${FE.map(f=>`<div class="pfig">${poseSvg(f.pose,true,true)}</div>`).join('')}</div>`]);
     }
+    if(id==='ma'){ const D=mathSample(sp), I=mathItems(D,lv,dur), O=mathOpen(D,lv,dur), Tb=mathTable(D);
+      body=head('Mathe im Sport: '+sp.name)+`<p class="pnote">${esc(mathIntro(D))} Kommazahlen mit Komma. Schreibe den Rechenweg auf.</p><table class="ptab"><tr>${Tb.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${Tb.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(String(x))}</td>`).join('')}</tr>`).join('')}</table>`
+        +I.map((it,i)=>pq(`${i+1}. ${it.q}${it.k==='ch'?' ('+it.opts.join(' / ')+')':''}`,2)).join('')
+        +(dur!=='45'||lv==='u'?`<h3>Diagramm</h3><p class="pq">${esc(mathChartTask(D))}</p><img class="pfield" data-kind="grid" alt="">`:'')
+        +O.map(q=>pq(q,3)).join('');
+      sol.push(['Mathe im Sport',I.map((it,i)=>`${i+1}. ${esc(it.k==='ch'?it.opts[it.a]:ansF(it))} <span class="muted">(${esc(it.how)})</span>`).join('<br>')]);
+    }
     if(id==='ka'){ const K=sp.ka;
       body=head('Klausurtraining: '+K.t)+`<div class="ptask"><b>Material:</b> ${esc(K.m)}</div>`+K.a.map((x,i)=>pq(`Aufgabe ${i+1} (${x.p} Punkte, AFB ${x.afb}): ${x.q}`,Math.max(6,Math.round(x.p*0.9)))).join('')
         +`<div class="pops"><b>Operatoren:</b> ${OPS.map(o=>`<span><b>${esc(o[0])}</b> – ${esc(o[1])}</span>`).join('')}</div>`;
@@ -6258,6 +6678,17 @@ function renderPrint(c){
       if(D.kind==='game') body=head('Spielstatistik')+`<p class="pread">${esc(D.how)}</p><table class="ptab tally"><tr><th>Kategorie</th><th>${esc(D.sideLabel)} 1: ________</th><th>${esc(D.sideLabel)} 2: ________</th></tr>${D.cats.map(x=>`<tr><td><b>${esc(x.n)}</b>${x.h?`<br><small>${esc(x.h)}</small>`:''}</td><td></td><td></td></tr>`).join('')}</table>${pq('Vergleiche die beiden Teams mit Zahlen aus deiner Statistik.',4)}${pq('Was zeigt die Statistik nicht?',3)}`;
       else if(D.kind==='list') body=head(D.title)+`<p class="pread">${esc(D.how)}</p><p class="pq">Disziplin: ______________________ Einheit: ________</p><table class="ptab tally"><tr><th>Kürzel</th><th>Versuch 1</th><th>Versuch 2</th><th>Versuch 3</th><th>Bestwert</th><th>Platz</th></tr>${'<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(10)}</table>${pq('Welche Messfehler können passieren, und wie hast du sie vermieden?',3)}`;
       else body=head(D.title)+`<p class="pnote">Skala: ${D.scale.map((x,i)=>`${i} = ${esc(x)}`).join(' · ')}</p><ul class="clist">${D.crit.map(x=>`<li><b>${esc(x[0])}:</b> ${esc(x[1])}</li>`).join('')}</ul><table class="ptab tally"><tr><th>${esc(D.rowLabel)}</th>${D.crit.map(x=>`<th>${esc(x[0])}</th>`).join('')}<th>Summe</th></tr>${`<tr><td></td>${'<td></td>'.repeat(D.crit.length+1)}</tr>`.repeat(6)}</table>${pq('Formuliere für zwei Gruppen je einen Verbesserungstipp.',4)}`;
+    }
+    if(R==='zn'){ const row=n=>`<tr>${'<td></td>'.repeat(n)}</tr>`;
+      body=head('Zeitnehmer: '+sp.name)+`<p class="pread">Stelle mit der Lehrkraft die Zeiten ein und rufe jeden Wechsel laut an. Mit der App piept das Tablet zusätzlich bei 3 – 2 – 1.</p>
+        <p class="pq">Art: ☐ Zirkel/Stationen ☐ Spielzeit ☐ Stoppuhr · Belastung: ____ s · Pause: ____ s · Stationen: ____ · Runden: ____</p>
+        <h3>Protokoll</h3><table class="ptab tally"><tr><th>Uhrzeit</th><th>Abschnitt</th><th>Dauer</th><th>Besonderheit</th></tr>${row(4).repeat(14)}</table>
+        ${pq('Wurden die Zeiten eingehalten? Was hat gestört?',3)}${pq('Berechne das Verhältnis von Belastung zu Pause und beurteile es.',3)}`;
+    }
+    if(R==='aw'){ const C=[...WARM_GEN.puls.map(c=>['Allgemein: Puls hoch',c]),...WARM_GEN.mob.map(c=>['Allgemein: Mobilisation',c]),...(WARM_SP[sp.id]||[]).map(c=>['Speziell: '+sp.name,c]),...WARM_GEN.end.map(c=>['Abschluss: Steigerung',c])];
+      body=head('Aufwärmkarten: '+sp.name)+`<p class="pread">Aufbau eines Aufwärmens: erst allgemein (Puls hoch, Gelenke beweglich machen), dann speziell für die Sportart, zum Schluss eine Steigerung. Wähle zwei Karten „Puls“, zwei „Mobilisation“, die speziellen Karten und eine Steigerung – zusammen etwa 10 bis 15 Minuten.</p>
+        <div class="pcards">${C.map(([ph,c])=>`<div class="pcard"><small>${esc(ph)} · ${fmtT(c.d)} min</small><b>${esc(c.n)}</b><p>${esc(c.a)}</p><p><i>Sicherheit:</i> ${esc(c.s)}</p><p><i>Variation:</i> ${esc(c.v)}</p></div>`).join('')}</div>
+        ${pq('Woran hast du erkannt, dass die Klasse aufgewärmt war?',3)}`;
     }
     if(R==='tp'){
       const row=n=>`<tr>${'<td></td>'.repeat(n)}</tr>`;
@@ -6337,7 +6768,7 @@ async function draftPdf(){
 /* ---------- Glücksrad ---------- */
 function renderWheel(c){
   const lv=c.lv, dur=c.dur, TH=c.sport==='zt'||isTheo(sportById(c.sport)), segs=TH?typesFor({th:true,pseudo:true,ka:true},lv).filter(t=>t.id!=='ka'||c.sport==='zt'||sportById(c.sport).ka):TYPES.filter(t=>t.id!=='ka'); const pseudo=TH?{th:true}:null;
-  const WC=[['#1D5BB8','#FFFFFF'],['#C2412D','#FFFFFF'],['#E3A912','#15212A'],['#2D8A57','#FFFFFF'],['#7B4FC4','#FFFFFF'],['#E8822F','#15212A'],['#1C8C99','#FFFFFF'],['#C9467F','#FFFFFF'],['#9BBF3B','#15212A'],['#3A4A5C','#FFFFFF'],['#0F2A66','#FFFFFF']];
+  const WC=[['#1D5BB8','#FFFFFF'],['#C2412D','#FFFFFF'],['#E3A912','#15212A'],['#2D8A57','#FFFFFF'],['#7B4FC4','#FFFFFF'],['#E8822F','#15212A'],['#1C8C99','#FFFFFF'],['#C9467F','#FFFFFF'],['#9BBF3B','#15212A'],['#3A4A5C','#FFFFFF'],['#5E7A1F','#FFFFFF'],['#0F2A66','#FFFFFF']];
   $('#app').innerHTML=`<header class="top"><div class="brand"><h1>Dreh am Rad</h1><div class="chips"><span>${c.sport==='zz'?'Sportart: Überraschung':c.sport==='zt'?'Theorie-Thema: Überraschung':esc(sportById(c.sport).name)}</span><span>${LEVELS[lv].name}${lv==='e'?' · Einfache Sprache':''}</span><span>${dur} Min.</span></div></div></header>
     <div class="stack" style="align-items:center;text-align:center">
       <div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><canvas id="wh" width="800" height="800" aria-label="Glücksrad mit ${segs.length} Kategorien"></canvas></div>
@@ -6368,6 +6799,453 @@ function renderWheel(c){
     $(`[data-cat="${i}"]`).classList.add('hit');
     $('#out').innerHTML=`<div class="card" style="display:flex;flex-direction:column;gap:10px;align-items:center"><span class="eyebrow">${esc(sp.name)}</span><h2>${esc(tname(t,sp))}</h2><p class="muted">${esc(tdesc(t,sp))}</p><a class="btn primary" href="#${code}">Los geht’s</a></div>`;
   }
+}
+
+
+/* ================= Erweiterungen November 2026 ================= */
+
+/* ---------- Hilfen ---------- */
+const nf=(x,d=1)=>{ if(x===null||x===undefined||!isFinite(x)) return '–'; const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d); return String(r).replace('.',','); };
+const pnum=s=>{ const t=String(s||'').trim().replace(/\s/g,'').replace(/%|m\/s|km\/h|s$|m$|min$/gi,'').replace(',','.'); if(t==='') return null; const x=parseFloat(t); return isFinite(x)?x:null; };
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const ri=(a,b)=>Math.floor(rnd(a,b+1));
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const median=a=>{ const b=a.slice().sort((x,y)=>x-y), n=b.length; return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2; };
+const sdev=a=>{ const m=mean(a); return Math.sqrt(mean(a.map(x=>(x-m)*(x-m)))); };
+const ansF=it=>nf(it.a,it.dd!=null?it.dd:it.tol>=0.9?0:it.tol>=0.05?1:2)+(it.u?' '+it.u:'');
+const roundTo=(x,d)=>Math.round(x*Math.pow(10,d))/Math.pow(10,d);
+
+/* ---------- Mathe im Sport ---------- */
+function mathReal(sp){
+  let o=null; try{ o=JSON.parse(store.get('laststat.'+sp.id,'null')); }catch(e){ o=null; }
+  if(!o||!o.d||Date.now()-o.t>36*3600*1000) return null;
+  const R=ROLES.stat[sp.id], F=MA[sp.id]; if(!R||!F) return null;
+  if(R.kind==='game'&&F.t==='game'&&R.q&&R.q.length&&o.d.c){
+    const sumK=(keys,s)=>[].concat(keys).reduce((a,k)=>{ const i=R.cats.findIndex(c=>c.k===k); return a+(i>=0?o.d.c[i][s]:0); },0);
+    const qa=R.q[0], qb=R.q[1];
+    const A=[0,1].map(s=>({num:sumK(qa[1],s),den:sumK(qa[2],s)}));
+    if(A[0].den+A[1].den===0) return null;
+    const B=qb?[0,1].map(s=>({num:sumK(qb[1],s),den:sumK(qb[2],s)})):null;
+    const ci=R.cats.findIndex(c=>c.k===F.C[2]);
+    return {kind:'game',real:true,names:o.d.names.slice(0,2),A,B:B&&B[0].den+B[1].den>0?B:null,C:ci>=0?[o.d.c[ci][0],o.d.c[ci][1]]:null,
+      An:R.cats.find(c=>[].concat(qa[1])[0]===c.k).n,Ad:qa[3]||'Versuche',Bn:qb?R.cats.find(c=>[].concat(qb[1])[0]===c.k).n:'',Bd:qb?qb[3]:'',Cn:ci>=0?R.cats[ci].n:''};
+  }
+  if(R.kind==='list'&&F.t==='list'&&o.d.rows){
+    const rows=o.d.rows.map(r=>({k:r.k,v:(r.v||[]).map(x=>pnum(x))})).filter(r=>r.v[0]!==null&&r.v[0]!==undefined);
+    if(rows.length<4) return null;
+    const disc=o.d.d<R.disc.length?R.disc[o.d.d]:{n:o.d.cust.n||'Eigene Disziplin',u:o.d.cust.u||'',low:o.d.cust.low};
+    return {kind:'list',real:true,n:disc.n,u:disc.u,low:!!disc.low,dec:rows.some(r=>r.v.some(x=>x!==null&&x%1))?2:0,rows,dist:/(\d+)\s*m\b/.test(disc.n)&&disc.u==='s'?+disc.n.match(/(\d+)\s*m\b/)[1]:null};
+  }
+  return null;
+}
+function mathSample(sp){
+  const F=MA[sp.id];
+  if(F.t==='game'){
+    const g=X=>[0,1].map(()=>{ const den=ri(X[2][0],X[2][1]); return {num:Math.round(den*rnd(X[3][0],X[3][1])),den}; });
+    let A=g(F.A); if(A[0].num===A[1].num) A[1].num=Math.max(0,A[1].num-1);
+    return {kind:'game',names:['Team Rot','Team Blau'],A,B:g(F.B),C:[ri(F.C[1][0],F.C[1][1]),ri(F.C[1][0],F.C[1][1])],An:F.A[0],Ad:F.A[1],Bn:F.B[0],Bd:F.B[1],Cn:F.C[0]};
+  }
+  if(F.t==='list'){
+    const step=Math.pow(10,-F.dec);
+    const rows=Array.from({length:8},(_,i)=>{ const v1=roundTo(rnd(F.r[0],F.r[1]),F.dec); const imp=(F.r[1]-F.r[0])*rnd(-.04,.1); const v2=roundTo(Math.max(F.r[0]*.95,F.low?v1-imp:v1+imp),F.dec); return {k:'S'+(i+1),v:[v1,v2===v1?roundTo(v1+(F.low?-step:step),F.dec):v2]}; });
+    return {kind:'list',n:F.n,u:F.u,low:!!F.low,dec:F.dec,rows,dist:F.dist||null};
+  }
+  const rows=Array.from({length:5},(_,i)=>({k:F.who.split(' ')[0]+' '+(i+1),v:Array.from({length:4},()=>ri(10,20)/2)}));
+  return {kind:'score',n:F.n,who:F.who,rows};
+}
+/* Aufgaben erzeugen: num (Zahl mit Toleranz) oder ch (Auswahl) */
+function mathItems(D,lv,dur){
+  const I=[]; const add=(q,a,tol,how,u)=>I.push({k:'num',q,a,tol,how,u:u||''}); const ch=(q,opts,a,how)=>I.push({k:'ch',q,opts,a,how});
+  if(D.kind==='game'){
+    const [n0,n1]=D.names, A=D.A, B=D.B;
+    const qa=A.map(x=>x.den?x.num/x.den*100:0), qb=B?B.map(x=>x.den?x.num/x.den*100:0):null;
+    const better=qa[0]>=qa[1]?0:1;
+    if(lv==='u'){
+      add(`Wie viele ${D.Ad} gab es im ganzen Spiel (beide Teams zusammen)?`,A[0].den+A[1].den,0,`${A[0].den} + ${A[1].den} = ${A[0].den+A[1].den}`);
+      const hi=A[0].num>=A[1].num?0:1;
+      add(`Wie viele ${D.An} hatte ${D.names[hi]} mehr als ${D.names[1-hi]}?`,Math.abs(A[0].num-A[1].num),0,`${A[hi].num} − ${A[1-hi].num} = ${Math.abs(A[0].num-A[1].num)}`);
+      add(`Wie viele ${D.Ad} von ${n0} waren ohne Erfolg (keine ${D.An})?`,A[0].den-A[0].num,0,`${A[0].den} − ${A[0].num} = ${A[0].den-A[0].num}`);
+      if(D.C) ch(`Welches Team hatte mehr ${D.Cn}?`,[n0,n1,'beide gleich viele'],D.C[0]>D.C[1]?0:D.C[0]<D.C[1]?1:2,`${n0}: ${D.C[0]}, ${n1}: ${D.C[1]}`);
+      if(D.C) add(`Berechne den Durchschnitt (arithmetisches Mittel) der ${D.Cn} beider Teams. Runde auf eine Nachkommastelle.`,(D.C[0]+D.C[1])/2,.06,`(${D.C[0]} + ${D.C[1]}) : 2 = ${nf((D.C[0]+D.C[1])/2)}`);
+      if(B) add(`Wie viele ${D.Bd} hat ${n1} insgesamt gespielt bzw. versucht?`,B[1].den,0,`Wert aus der Tabelle: ${B[1].den}`);
+    } else {
+      add(`Berechne die Quote „${D.An} pro ${D.Ad}“ von ${n0} in Prozent. Runde auf ganze Prozent.`,qa[0],1,`${A[0].num} : ${A[0].den} · 100 % ≈ ${nf(qa[0],0)} %`,'%');
+      add(`Berechne dieselbe Quote für ${n1}. Runde auf ganze Prozent.`,qa[1],1,`${A[1].num} : ${A[1].den} · 100 % ≈ ${nf(qa[1],0)} %`,'%');
+      add(`Um wie viele Prozentpunkte unterscheiden sich die beiden Quoten?`,Math.abs(Math.round(qa[0])-Math.round(qa[1])),1.5,`|${nf(qa[0],0)} − ${nf(qa[1],0)}| ≈ ${Math.abs(Math.round(qa[0])-Math.round(qa[1]))} Prozentpunkte`);
+      if(B){ add(`Berechne die Quote „${D.Bn} pro ${D.Bd}“ von ${n0} in Prozent. Runde auf ganze Prozent.`,qb[0],1,`${B[0].num} : ${B[0].den} · 100 % ≈ ${nf(qb[0],0)} %`,'%');
+        ch(`Welches Team hat bei „${D.Bn}“ die bessere Quote?`,[n0,n1,'beide gleich'],Math.round(qb[0])>Math.round(qb[1])?0:Math.round(qb[0])<Math.round(qb[1])?1:2,`${n0}: ${nf(qb[0],0)} %, ${n1}: ${nf(qb[1],0)} %`); }
+      const extra=10, exp=A[0].num/A[0].den*(A[0].den+extra);
+      add(`Angenommen, ${n0} hätte mit derselben Quote ${A[0].den+extra} ${D.Ad} gehabt. Mit wie vielen ${D.An} wäre dann zu rechnen? Runde auf eine ganze Zahl.`,Math.round(exp),1,`${A[0].num} : ${A[0].den} · ${A[0].den+extra} ≈ ${nf(exp,1)} ≈ ${Math.round(exp)}`);
+      if(lv==='o'){
+        const rel=qa[1]?(qa[0]-qa[1])/qa[1]*100:0;
+        add(`Um wie viel Prozent liegt die Quote von ${n0} über (+) bzw. unter (−) der von ${n1}? Rechne mit den ungerundeten Quoten und runde auf ganze Prozent.`,rel,2,`(${nf(qa[0],1)} − ${nf(qa[1],1)}) : ${nf(qa[1],1)} · 100 % ≈ ${nf(rel,0)} %`,'%');
+      }
+    }
+  }
+  if(D.kind==='list'){
+    const v1=D.rows.map(r=>r.v[0]), has2=D.rows.every(r=>r.v[1]!==null&&r.v[1]!==undefined);
+    const best=D.low?Math.min(...v1):Math.max(...v1), d=D.dec, tol=d?Math.pow(10,-d)*0.6+0.001:0.01, td=Math.max(1,d);
+    const m=mean(v1), md=median(v1), sw=Math.max(...v1)-Math.min(...v1);
+    if(lv==='u'){
+      add(`Welcher Wert ist im 1. Versuch der beste?`,best,tol,`${D.low?'Kleinster':'Größter'} Wert: ${nf(best,d)} ${D.u}`,D.u);
+      add(`Berechne die Spannweite im 1. Versuch (größter minus kleinster Wert).`,sw,tol,`${nf(Math.max(...v1),d)} − ${nf(Math.min(...v1),d)} = ${nf(sw,d)} ${D.u}`,D.u);
+      const r3=D.rows[2]; const rank=v1.filter(x=>D.low?x<r3.v[0]:x>r3.v[0]).length+1;
+      add(`Welchen Platz hat ${r3.k} im 1. Versuch?`,rank,0,`${rank-1} Werte sind besser als ${nf(r3.v[0],d)}, also Platz ${rank}`);
+      if(has2){ const k=D.rows.filter(r=>D.low?r.v[1]<r.v[0]:r.v[1]>r.v[0]).length; add(`Wie viele haben sich im 2. Versuch verbessert?`,k,0,`Vergleich Versuch 1 und 2 je Zeile: ${k}`); }
+      add(`Berechne den Durchschnitt (arithmetisches Mittel) im 1. Versuch. Runde auf ${td===1?'eine Nachkommastelle':td+' Nachkommastellen'}.`,m,Math.pow(10,-td)*0.6,`Summe ${nf(v1.reduce((a,b)=>a+b,0),d)} : ${v1.length} ≈ ${nf(m,td)} ${D.u}`,D.u);
+    } else {
+      add(`Berechne das arithmetische Mittel im 1. Versuch. Runde auf ${td===1?'eine Nachkommastelle':td+' Nachkommastellen'}.`,m,Math.pow(10,-td)*0.6,`Summe ${nf(v1.reduce((a,b)=>a+b,0),d)} : ${v1.length} ≈ ${nf(m,td)} ${D.u}`,D.u);
+      add(`Bestimme den Median im 1. Versuch.`,md,tol,`Sortiert: ${v1.slice().sort((a,b)=>a-b).map(x=>nf(x,d)).join('; ')} → Median ${nf(md,d+1)} ${D.u}`,D.u); I[I.length-1].dd=d+1;
+      add(`Bestimme die Spannweite im 1. Versuch.`,sw,tol,`${nf(Math.max(...v1),d)} − ${nf(Math.min(...v1),d)} = ${nf(sw,d)} ${D.u}`,D.u);
+      const above=v1.filter(x=>D.low?x<m:x>m).length;
+      add(`Wie viele Werte im 1. Versuch sind besser als der Durchschnitt?`,above,0,`${D.low?'Kleiner':'Größer'} als ${nf(m,td)}: ${above}`);
+      if(has2){ const r=D.rows.reduce((b,x)=>{ const g=D.low?(x.v[0]-x.v[1])/x.v[0]:(x.v[1]-x.v[0])/x.v[0]; return g>b.g?{g,x}:b; },{g:-1e9,x:null});
+        add(`${r.x.k} hat sich am stärksten verbessert. Um wie viel Prozent? Runde auf eine Nachkommastelle.`,r.g*100,0.15,`|${nf(r.x.v[1],d)} − ${nf(r.x.v[0],d)}| : ${nf(r.x.v[0],d)} · 100 % ≈ ${nf(r.g*100,1)} %`,'%'); }
+      if(lv==='o'){
+        add(`Berechne die (empirische) Standardabweichung im 1. Versuch. Teile durch die Anzahl der Werte und runde auf ${td===1?'eine Nachkommastelle':td+' Nachkommastellen'}.`,sdev(v1),Math.pow(10,-td)*1.2,`Mittelwert ${nf(m,td+1)}; Wurzel aus dem Mittel der quadrierten Abweichungen ≈ ${nf(sdev(v1),td)} ${D.u}`,D.u);
+        if(D.dist){ const t=D.rows[0].v[0], v=D.dist/t; add(`Berechne die Durchschnittsgeschwindigkeit von ${D.rows[0].k} im 1. Versuch in m/s (Strecke ${D.dist} m). Runde auf eine Nachkommastelle.`,v,.06,`${D.dist} m : ${nf(t,d)} s ≈ ${nf(v,1)} m/s (≈ ${nf(v*3.6,1)} km/h)`,'m/s'); }
+      }
+    }
+  }
+  if(D.kind==='score'){
+    const S=D.rows.map(r=>r.v.reduce((a,b)=>a+b,0)), M=D.rows.map(r=>mean(r.v));
+    const cut=D.rows.map(r=>{ const b=r.v.slice().sort((x,y)=>x-y); return (b[1]+b[2])/2; });
+    const opts=D.rows.map(r=>r.k);
+    if(lv==='u'){
+      add(`Wie viele Punkte hat ${D.rows[1].k} insgesamt von allen vier Kampfrichtern bekommen?`,S[1],.01,D.rows[1].v.map(x=>nf(x)).join(' + ')+' = '+nf(S[1]));
+      add(`Was ist die höchste Einzelwertung in der ganzen Tabelle?`,Math.max(...D.rows.flatMap(r=>r.v)),.01,'Größter Wert in der Tabelle');
+      const w=S.indexOf(Math.max(...S)); ch(`Wer hat die höchste Gesamtpunktzahl?`,opts,w,opts.map((o,i)=>`${o}: ${nf(S[i])}`).join(', '));
+      add(`Berechne den Durchschnitt der Wertungen von ${D.rows[0].k}. Runde auf eine Nachkommastelle.`,M[0],.06,`${nf(S[0])} : 4 ≈ ${nf(M[0],2)}`);
+    } else {
+      add(`Berechne das arithmetische Mittel der Wertungen von ${D.rows[0].k}. Runde auf zwei Nachkommastellen.`,M[0],.006,`${nf(S[0])} : 4 = ${nf(M[0],2)}`);
+      add(`Bei der Streichwertung werden die höchste und die niedrigste Wertung gestrichen. Berechne für ${D.rows[2].k} das Mittel der beiden übrigen Wertungen.`,cut[2],.006,`Sortiert: ${D.rows[2].v.slice().sort((a,b)=>a-b).map(x=>nf(x)).join('; ')} → Mittel der beiden mittleren Werte = ${nf(cut[2],2)}`);
+      const w=cut.indexOf(Math.max(...cut)); ch(`Wer liegt nach der Streichwertung vorn?`,opts,w,opts.map((o,i)=>`${o}: ${nf(cut[i],2)}`).join(', '));
+      add(`Bestimme die Spannweite der Wertungen von ${D.rows[3].k}.`,Math.max(...D.rows[3].v)-Math.min(...D.rows[3].v),.01,`${nf(Math.max(...D.rows[3].v))} − ${nf(Math.min(...D.rows[3].v))}`);
+      if(lv==='o') add(`Berechne die Standardabweichung der vier Wertungen von ${D.rows[4].k} (durch 4 teilen). Runde auf zwei Nachkommastellen.`,sdev(D.rows[4].v),.012,`Mittel ${nf(M[4],2)}; Standardabweichung ≈ ${nf(sdev(D.rows[4].v),2)}`);
+    }
+  }
+  if(lv==='o'){ const hr=ri(55,72), age=17, hm=220-age, t=(hm-hr)*0.7+hr;
+    add(`Trainingssteuerung: Eine 17-jährige Person hat einen Ruhepuls von ${hr}. Berechne die Trainingsherzfrequenz bei 70 % Intensität nach Karvonen (HFmax = 220 − Alter). Runde auf eine ganze Zahl.`,Math.round(t),1.01,`HFmax = 220 − 17 = 203; (203 − ${hr}) · 0,7 + ${hr} ≈ ${Math.round(t)} Schläge/min`); }
+  const n=dur==='45'?(lv==='u'?4:5):dur==='60'?(lv==='u'?5:6):I.length;
+  return I.slice(0,Math.min(n,I.length));
+}
+function mathOpen(D,lv,dur){
+  const O=[];
+  O.push(lv==='u'?'Was fällt dir an den Zahlen auf? Schreibe zwei Sätze.':D.kind==='game'?'Welches Team war erfolgreicher? Begründe mit deinen Ergebnissen.':D.kind==='list'?'Beschreibe die Leistungen der Gruppe mit Mittelwert, Median und Spannweite. Was sagen die Werte aus?':'Wie einig waren sich die Kampfrichter? Begründe mit deinen Ergebnissen.');
+  if(lv!=='u') O.push(D.kind==='score'?'Warum wird bei Wertungen oft die höchste und die niedrigste Wertung gestrichen? Beurteile das Verfahren.':'Beurteile: Reicht diese Zahl allein, um die Leistung zu beschreiben? Was fehlt?');
+  if(lv==='o') O.push('Welche Bezugsnorm (sozial, kriterial, individuell) liegt deiner Auswertung zugrunde? Begründe und nenne eine Alternative.');
+  if(dur==='90') O.push('Formuliere selbst eine Rechenaufgabe zu den Daten und löse sie.');
+  return O;
+}
+function mathTable(D){
+  if(D.kind==='game'){ const rows=[[D.Ad,D.A[0].den,D.A[1].den],[D.An,D.A[0].num,D.A[1].num]]; if(D.B) rows.push([D.Bd,D.B[0].den,D.B[1].den],[D.Bn,D.B[0].num,D.B[1].num]); if(D.C) rows.push([D.Cn,D.C[0],D.C[1]]); return {head:['',D.names[0],D.names[1]],rows}; }
+  if(D.kind==='list'){ const two=D.rows.every(r=>r.v[1]!==null&&r.v[1]!==undefined); return {head:['Kürzel','Versuch 1'+(D.u?' ('+D.u+')':''),...(two?['Versuch 2'+(D.u?' ('+D.u+')':'')]:[])],rows:D.rows.map(r=>[r.k,nf(r.v[0],D.dec),...(two?[nf(r.v[1],D.dec)]:[])])}; }
+  return {head:[D.who,'KR 1','KR 2','KR 3','KR 4'],rows:D.rows.map(r=>[r.k,...r.v.map(x=>nf(x))])};
+}
+const mathChartTask=D=>D.kind==='game'?`Zeichne ein Säulendiagramm: ${D.Ad} und ${D.An} beider Teams nebeneinander. Beschrifte die Achsen.`:D.kind==='list'?'Zeichne ein Säulendiagramm der Werte aus Versuch 1. Beschrifte die Achsen und zeichne den Durchschnitt als waagrechte Linie ein.':'Zeichne ein Säulendiagramm der Gesamtpunkte aller Gruppen. Beschrifte die Achsen.';
+const mathIntro=D=>D.kind==='game'?`Diese Zahlen stammen aus einem Spiel ${D.real?'(deine Statistik)':'(Beispieldaten)'}.`:D.kind==='list'?`Ergebnisliste „${D.n}“ ${D.real?'aus deiner Statistik':'(Beispieldaten)'}. Die Kürzel stehen für Personen.`:`Vier Kampfrichter (KR) haben ${D.n} bewertet, Punkte von 0 bis 10 ${D.real?'':'(Beispieldaten)'}.`;
+function taskMath(sp,lv,type,dur,useReal){
+  const real=mathReal(sp);
+  const D=useReal&&real?real:mathSample(sp);
+  const items=mathItems(D,lv,dur), open=mathOpen(D,lv,dur), chart=dur!=='45'||lv==='u';
+  const Tb=mathTable(D);
+  $('#app').innerHTML=frame(sp,lv,type,dur,`${plan(['Lies die Tabelle genau.','Rechne die Aufgaben. Schreibe Kommazahlen mit Komma oder Punkt.',...(chart?['Zeichne das Diagramm.']:[]),'Prüfe, beantworte die Fragen und speichere das PDF.'])}
+    <div class="card"><span class="eyebrow">Sport trifft Mathe</span><p>Im Sport werden Leistungen gemessen und ausgewertet: Quoten, Mittelwerte und Diagramme helfen beim Vergleichen. Der Kernlehrplan Sport verlangt, Leistungen zu erfassen und grafisch darzustellen.</p>
+    ${real?`<div class="row" style="margin-top:10px"><button class="btn${useReal?' primary':''}" id="mreal">Daten aus meiner Statistik</button><button class="btn${useReal?'':' primary'}" id="msample">Beispieldaten</button></div>`:''}</div>
+    <div class="card"><span class="eyebrow">Daten</span><p class="note">${esc(mathIntro(D))}</p><div class="tablewrap" style="margin-top:8px"><table class="crit"><thead><tr>${Tb.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${Tb.rows.map(r=>`<tr>${r.map((x,i)=>i?`<td>${esc(String(x))}</td>`:`<td><b>${esc(String(x))}</b></td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+    <div class="part"><h2>Rechnen</h2>${items.map((it,i)=>`<div class="q mq"><label class="qt" for="m${i}">${i+1}. ${esc(it.q)}</label>${it.k==='ch'?`<select id="m${i}"><option value="">– bitte wählen –</option>${it.opts.map((o,j)=>`<option value="${j}">${esc(o)}</option>`).join('')}</select>`:`<div class="mrow"><input type="text" inputmode="decimal" id="m${i}" autocomplete="off">${it.u?`<span class="munit">${esc(it.u)}</span>`:''}</div>`}<div class="field" style="margin-top:6px"><label class="note" for="mw${i}">Rechenweg</label><input type="text" id="mw${i}" autocomplete="off"></div></div>`).join('')}</div>
+    ${chart?`<div class="part"><h2>Diagramm</h2><div class="card"><p><b>Aufgabe:</b> ${esc(mathChartTask(D))}</p></div><div id="mcw" class="stack" style="gap:8px"></div></div>`:''}
+    <div class="part"><h2>Deuten</h2>${open.map((q,i)=>ta('mo'+i,q)).join('')}</div>
+    <button class="btn primary big" id="check">Prüfen</button>${doneBlock('Die Lösungswege stehen jetzt unter jeder Aufgabe.')}`);
+  if($('#mreal')) $('#mreal').onclick=()=>{ if(!useReal) taskMath(sp,lv,type,dur,true), addExtras(sp,lv,type,dur), enhance(sp); };
+  if($('#msample')) $('#msample').onclick=()=>{ if(useReal) taskMath(sp,lv,type,dur,false), addExtras(sp,lv,type,dur), enhance(sp); };
+  const cv=chart?makeCanvas($('#mcw'),'grid',false):null;
+  $('#check').onclick=()=>{
+    let ok=0; const res=items.map((it,i)=>{ const e=$('#m'+i); let good=false, v=e.value;
+      if(it.k==='ch'){ good=e.value!==''&&+e.value===it.a; v=e.value===''?'(keine Auswahl)':it.opts[+e.value]; }
+      else { const x=pnum(e.value); good=x!==null&&Math.abs(x-it.a)<=it.tol+1e-9; }
+      if(good) ok++; e.classList.add(good?'ok':'no'); e.disabled=it.k==='ch'; e.readOnly=true; $('#mw'+i).readOnly=true;
+      e.closest('.mq').insertAdjacentHTML('beforeend',`<div class="sol"><b>${good?'Richtig.':'Lösung: '+esc(it.k==='ch'?it.opts[it.a]:ansF(it))}</b> ${esc(it.how)}</div>`);
+      return {v,good,it,w:val('mw'+i)}; });
+    if(cv) cv.dataset.lock='1'; $$('textarea').forEach(t=>t.readOnly=true);
+    $('#check').hidden=true; $('#done').hidden=false; $('#res').textContent=`${ok} von ${items.length} Rechnungen richtig`;
+    $('#pdf').onclick=()=>{
+      const pdf=makePdf(sp.name,'Mathe im Sport').head().p(mathIntro(D),{size:10,color:[90,90,90]});
+      pdf.h('Daten').table(Tb.head.map(h=>h||' '),Tb.rows.map(r=>r.map(String)),Tb.head.map((_,i)=>i?.6/(Tb.head.length-1):.4));
+      pdf.h(`Rechnen (${ok} von ${items.length} richtig)`);
+      res.forEach((r,i)=>pdf.p(`${i+1}. ${r.it.q}`,{bold:true,after:1}).p(`Meine Antwort: ${r.v||'(leer)'}${r.w?' · Rechenweg: '+r.w:''} - ${r.good?'richtig':'falsch'}`,{after:1}).p('Lösung: '+(r.it.k==='ch'?r.it.opts[r.it.a]:ansF(r.it))+' ('+r.it.how+')',{italic:true,color:[34,110,70]}));
+      if(cv){ pdf.page(); pdf.h('Diagramm').p(mathChartTask(D)).img(cv.toDataURL('image/png'),CH/CW); }
+      pdf.h('Deuten'); open.forEach((q,i)=>pdf.p(q,{bold:true,after:1}).p(val('mo'+i)||'(leer)'));
+      pdf.save(fileName(sp,'Mathe im Sport'));
+    };
+  };
+}
+
+/* ---------- QR-Fenster für einen fertigen Code ---------- */
+function qrPanel(code,label,title,printable){
+  const url=baseUrl()+'#'+code;
+  $('#layer').innerHTML=`<div class="overlay" role="dialog" aria-modal="true" aria-label="QR-Code"><div class="panel">
+    <span class="eyebrow">${esc(label)}</span><h2>${esc(title)}</h2><div class="qrbox" id="qr"></div>
+    <div><div class="note">oder Code eingeben</div><div class="code">${esc(code.toUpperCase())}</div></div>
+    <div class="row" style="justify-content:center"><a class="btn" href="#${code}">Als Schüler testen</a>${printable!==false?`<a class="btn" href="#druck-${code}">Kopiervorlage drucken</a>`:''}<button class="btn primary" id="close">Schließen</button></div>
+    <p class="note" style="word-break:break-all">${esc(url)}</p></div></div>`;
+  try{ new QRCode($('#qr'),{text:url,width:300,height:300,colorDark:'#000000',colorLight:'#FFFFFF',correctLevel:QRCode.CorrectLevel.M}); }catch(e){ $('#qr').textContent='QR-Code konnte nicht erzeugt werden.'; }
+  $('#close').onclick=closeLayer;
+}
+
+/* ---------- Unterrichtsvorhaben: passende Aufgaben vorschlagen ---------- */
+const IF_SUGGEST={
+ a:{why:'Bewegungsstruktur und Bewegungslernen: Bewegungen beobachten, analysieren und Rückmeldung geben.',tasks:['va','fa','sk']},
+ b:{why:'Bewegungsgestaltung: Bewegungen variieren, gestalten und präsentieren.',tasks:['ze','va','sp']},
+ c:{why:'Wagnis und Verantwortung: Herausforderungen einschätzen, sichern und helfen.',tasks:['ze','fa','sp']},
+ d:{why:'Leistung: Leistung erfassen, darstellen und Training planen.',tasks:['ma','rl-st','ze','rl-zn']},
+ e:{why:'Kooperation und Konkurrenz: Regeln, Fairness und Wettkampf gestalten.',tasks:['qz','rl-sr','rl-tp']},
+ f:{why:'Gesundheit: Aufwärmen, Sicherheit und Belastung.',tasks:['rl-aw','sp','ze']},
+ x:{why:'Ohne festen Inhaltsfeld-Schwerpunkt: vielseitige Aufgaben zur Reihe.',tasks:['qz','sk','sp']}
+};
+const uvTokens=s=>norm(s).split(' ').filter(w=>w.length>=4);
+function uvMatch(sp,lv,q){
+  const qs=uvTokens(q); if(!qs.length) return -1; let best=-1,bs=0;
+  sp.L[lv].s.forEach((s,i)=>{ const t=norm(s[0]), x=norm(plain(s[1])); let sc=0; qs.forEach(w=>{ if(t.includes(w)) sc+=4; sc+=(x.match(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'))||[]).length; }); if(sc>bs){ bs=sc; best=i; } });
+  return best;
+}
+function uvSuggestions(){
+  const sp=sportById(T.sport), cl=codeLv(sp), V=view(sp,cl), lv=V.lv, sec=V.sp.L[lv].s[T.uvSec||0], f=`-f${(T.uvSec||0)+1}`, d=T.dur;
+  const out=[]; const ok=id=>typesFor(sp,cl).some(t=>t.id===id);
+  const task=(id,why,foc)=>{ if(!ok(id)) return; const t=typeById(id); out.push({code:`${sp.id}-${cl}-${id}-${d}${foc?f:''}`,title:tname(t,sp)+(foc?` mit Schwerpunkt „${sec[0]}“`:''),why,print:true}); };
+  const role=(r,why)=>{ if(!roleSports(r).includes(sp.id)) return; const R=ROLE_DEF.find(x=>x.id===r); out.push({code:`rl-${r}-${sp.id}`,title:'Hilfsrolle: '+R.name,why,print:r!=='tp'}); };
+  task(lv==='o'?'tf':'lt','Fachtext zum inhaltlichen Schwerpunkt der Reihe – der gewählte Abschnitt steht an erster Stelle.',true);
+  if(lv!=='o') task('ld','Laufdiktat mit demselben Schwerpunkt – mit Bewegung, falls die Schülerin bzw. der Schüler gehen darf.',true);
+  else task('ld','Laufdiktat mit demselben Schwerpunkt.',true);
+  const S=IF_SUGGEST[T.uvIf||'x'];
+  S.tasks.forEach(x=>{ if(/^rl-/.test(x)) role(x.slice(3),S.why); else task(x,S.why,false); });
+  if(T.uvIf&&T.uvIf!=='x'){ const th=THEO.filter(t=>t.if===T.uvIf&&t.L[lv]); th.forEach(t=>out.push({code:`${t.id}-${lv}-lt-${d}`,title:'Sporttheorie: '+t.name,why:`Theorie zum Inhaltsfeld ${T.uvIf}: ${IFS[T.uvIf]}.`,print:true})); }
+  return {sp,lv,cl,sec,out};
+}
+function uvBody(modeSeg,settings){
+  if(!sportById(T.sport)||isTheo(sportById(T.sport))) T.sport='fb';
+  const sp=sportById(T.sport), cl=codeLv(sp), V=view(sp,cl), lv=V.lv; if(!(T.uvSec>=0&&T.uvSec<V.sp.L[lv].s.length)) T.uvSec=0;
+  const SHY2=s=>s.name;
+  const sTile=s=>`<button class="tile" style="--tone:${TONE(s.bf)}" data-uvsport="${s.id}" aria-pressed="${T.sport===s.id}"><span class="tname">${sportIcon(s.id)}<b>${esc(SHY2(s))}</b></span><small>${esc(s.bf)}</small></button>`;
+  const R=uvSuggestions();
+  return `${modeSeg}
+   <section class="step"><div class="step-head"><span class="step-no">2</span><h2>Länge und Jahrgangsstufe</h2></div>
+    <div class="seg" role="group" aria-label="Länge der Stunde">${DURS.map(d=>`<button data-dur="${d}" aria-pressed="${T.dur===d}">${d} Minuten</button>`).join('')}</div>
+    <div class="seg" role="group" aria-label="Jahrgangsstufe" style="margin-top:8px">${LV.map(l=>`<button data-lv="${l}" aria-pressed="${T.lv===l}">${LEVELS[l].name}</button>`).join('')}</div>
+    ${T.lv==='u'?`<label class="switch"><input type="checkbox" id="easy" ${T.easy?'checked':''}><span><b>Einfache Sprache</b> – kurze Sätze, schwierige Wörter werden erklärt</span></label>`:''}</section>
+   <section class="step"><div class="step-head"><span class="step-no">3</span><h2>Bewegungsfeld und Sportart der Reihe</h2></div><div class="grid">${SPORTS.map(sTile).join('')}</div></section>
+   <section class="step"><div class="step-head"><span class="step-no">4</span><h2>Inhaltlicher Schwerpunkt</h2></div>
+    <p class="note">Wähle das Thema der laufenden Reihe oder gib ein Stichwort ein, z. B. „Pritschen“, „Abseits“ oder „Startsprung“.</p>
+    <div class="row uvsearch"><input type="text" id="uvq" placeholder="Stichwort zur Reihe" value="${esc(T.uvQ||'')}" autocomplete="off"><button class="btn" id="uvfind">Passenden Abschnitt suchen</button></div>
+    <div class="grid">${V.sp.L[lv].s.map((s,i)=>`<button class="tile" style="--tone:var(--accent)" data-uvsec="${i}" aria-pressed="${T.uvSec===i}"><b>${esc(s[0])}</b><small>Abschnitt ${i+1}</small></button>`).join('')}</div></section>
+   <section class="step"><div class="step-head"><span class="step-no">5</span><h2>Pädagogischer Schwerpunkt (Inhaltsfeld)</h2></div>
+    <p class="note">Nach Kernlehrplan Sport NRW verbindet ein Unterrichtsvorhaben ein Bewegungsfeld mit einem Inhaltsfeld als Schwerpunkt.</p>
+    <div class="grid">${Object.keys(IFS).map(k=>`<button class="tile" style="--tone:var(--accent)" data-uvif="${k}" aria-pressed="${T.uvIf===k}"><b>Inhaltsfeld ${k}</b><small>${esc(IFS[k])}</small></button>`).join('')}<button class="tile rand" data-uvif="x" aria-pressed="${!T.uvIf||T.uvIf==='x'}"><b>Ohne Schwerpunkt</b><small>Vielseitige Aufgaben</small></button></div></section>
+   <section class="step"><div class="step-head"><span class="step-no">6</span><h2>Vorschläge für die Stunde</h2></div>
+    <div class="card"><span class="eyebrow">${esc(sp.name)} · ${LEVELS[T.lv].name}${cl==='e'?' · Einfache Sprache':''} · ${T.dur} Min.</span><p><b>Schwerpunkt:</b> ${esc(R.sec[0])}${T.uvIf&&T.uvIf!=='x'?` · <b>Inhaltsfeld ${T.uvIf}:</b> ${esc(IFS[T.uvIf])}`:''}</p></div>
+    <div class="uvlist">${R.out.map((o,i)=>`<div class="card uvitem"><div><b>${esc(o.title)}</b><small>${esc(o.why)}</small><span class="note">Code ${esc(o.code.toUpperCase())}</span></div><div class="row"><button class="btn primary" data-uvqr="${i}">QR-Code</button>${o.print?`<a class="btn" href="#druck-${o.code}">Kopiervorlage</a>`:''}</div></div>`).join('')}</div></section>
+   ${settings}`;
+}
+function bindUV(){
+  const app=$('#app');
+  app.querySelectorAll('[data-uvsport]').forEach(b=>b.onclick=()=>{ T.sport=b.dataset.uvsport; T.uvSec=0; persist(); renderTeacher(); });
+  app.querySelectorAll('[data-uvsec]').forEach(b=>b.onclick=()=>{ T.uvSec=+b.dataset.uvsec; persist(); renderTeacher(); });
+  app.querySelectorAll('[data-uvif]').forEach(b=>b.onclick=()=>{ T.uvIf=b.dataset.uvif; persist(); renderTeacher(); });
+  const find=()=>{ const q=$('#uvq').value; T.uvQ=q; const sp=sportById(T.sport), V=view(sp,codeLv(sp)); const i=uvMatch(V.sp,V.lv,q); if(i<0){ toast('Kein passender Abschnitt gefunden – wähle einen aus der Liste'); return; } T.uvSec=i; persist(); renderTeacher(); toast('Passender Abschnitt: '+V.sp.L[V.lv].s[i][0]); };
+  $('#uvfind').onclick=find; $('#uvq').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); find(); } };
+  const R=uvSuggestions();
+  app.querySelectorAll('[data-uvqr]').forEach(b=>b.onclick=()=>{ const o=R.out[+b.dataset.uvqr]; qrPanel(o.code,`Unterrichtsvorhaben · ${R.sp.name} · ${LEVELS[T.lv].name} · ${T.dur} Min.`,o.title,o.print); });
+}
+
+/* ---------- Bewerten: Raster und Notenschlüssel ---------- */
+function gradeKey(){ let g=null; try{ g=JSON.parse(store.get('grade','null')); }catch(e){ g=null; } const ok=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(x=>typeof x==='number'&&isFinite(x)); return {sek1:g&&ok(g.sek1,5)?g.sek1:GRADE_DEF.sek1.slice(),sek2:g&&ok(g.sek2,15)?g.sek2:GRADE_DEF.sek2.slice()}; }
+const NOTE_W=['sehr gut','gut','befriedigend','ausreichend','mangelhaft','ungenügend'];
+function gradeOf(p,lv){
+  const K=gradeKey();
+  if(lv==='o'){ let pts=0; for(let i=0;i<15;i++){ if(p>=K.sek2[i]-1e-9){ pts=15-i; break; } } const n=pts===0?6:Math.ceil((16-pts)/3); const tend=pts===0?'':['-','','+'][(pts-1)%3]; return {txt:`${pts} Punkte (Note ${n}${tend}, ${NOTE_W[n-1]})`,pts,n}; }
+  let n=6; for(let i=0;i<5;i++){ if(p>=K.sek1[i]-1e-9){ n=i+1; break; } } return {txt:`Note ${n} (${NOTE_W[n-1]})`,n};
+}
+let BW={sel:{},note:'',who:''};
+const KB={S:'Sachkompetenz',M:'Methodenkompetenz',U:'Urteilskompetenz'};
+const rubCrit=(id,lv)=>RUBRICS[id].c.filter(c=>!c[3]||(c[3]==='mo'?lv!=='u':c[3].includes(lv)));
+function bwCalc(){
+  if(T.bwType==='au'){ const a=pnum(BW.got), b=pnum(BW.max); return a!==null&&b?Math.max(0,Math.min(100,a/b*100)):null; }
+  const C=rubCrit(T.bwType,T.lv); let s=0,m=0,any=false; C.forEach((c,i)=>{ if(BW.sel[i]!==undefined){ m+=3*c[2]; s+=BW.sel[i]*c[2]; any=true; } }); return any?s/m*100:null;
+}
+function bwBody(modeSeg,settings){
+  if(!T.bwType||!(RUBRICS[T.bwType]||T.bwType==='au')) T.bwType='ze';
+  const K=gradeKey(), lvName=LEVELS[T.lv].name;
+  const types=[...Object.keys(RUBRICS).map(k=>[k,RUBRICS[k].n]),['au','Punkte einer ausgewerteten Aufgabe']];
+  let rub='';
+  if(T.bwType==='au') rub=`<div class="card" style="display:grid;gap:10px"><p class="note">Für automatisch ausgewertete Aufgaben (Lückentext, Quiz, Zuordnen, Mathe im Sport …): Ergebnis aus dem Schüler-PDF übernehmen.</p><div class="names2"><div class="field"><label for="bwgot">Erreicht</label><input type="text" inputmode="decimal" id="bwgot" value="${esc(BW.got||'')}"></div><div class="field"><label for="bwmax">Möglich</label><input type="text" inputmode="decimal" id="bwmax" value="${esc(BW.max||'')}"></div></div></div>`;
+  else { const C=rubCrit(T.bwType,T.lv); let last='';
+    rub=`<div class="tablewrap"><table class="crit rub"><thead><tr><th>Kriterium</th>${RUBRIC_LEVELS.map((l,i)=>`<th class="lvh">${i}<small>${esc(l)}</small></th>`).join('')}</tr></thead><tbody>${C.map((c,i)=>{ const g=c[0]!==last?(last=c[0],`<tr class="grp"><td colspan="5">${esc(KB[c[0]])}</td></tr>`):''; return g+`<tr><td>${esc(c[1])}${c[2]>1?` <span class="wt">×${c[2]}</span>`:''}</td>${[0,1,2,3].map(v=>`<td class="rc"><button class="rbtn" data-bw="${i}" data-v="${v}" aria-pressed="${BW.sel[i]===v}" aria-label="${esc(c[1])}: ${v}">${v}</button></td>`).join('')}</tr>`; }).join('')}</tbody></table></div>`; }
+  const p=bwCalc(), g=p===null?null:gradeOf(p,T.lv);
+  const keyTab=`<details class="card" id="gkey"><summary><b>Notenschlüssel anpassen</b></summary>
+    <p class="note" style="margin-top:10px">Für die Sekundarstufe I gibt es in NRW keinen landesweit festgelegten Prozentschlüssel. Die Grundsätze der Leistungsbewertung legt die Fachkonferenz fest (§ 70 SchulG); bewertet wird im Fach Sport im Beurteilungsbereich „Sonstige Leistungen“ (§ 48 SchulG, § 6 APO-SI). Die Voreinstellung ist an die Zuordnung von Prozent und Notenpunkten im Zentralabitur NRW angelehnt. Trage hier die Werte eurer Fachkonferenz ein. Die Werte werden nur auf diesem Gerät gespeichert.</p>
+    <h3 style="margin-top:12px">Klasse 5 bis 10: Mindestprozent je Note</h3>
+    <div class="gkgrid">${[1,2,3,4,5].map((n,i)=>`<label class="gk"><span>Note ${n}</span><input type="text" inputmode="decimal" class="gk1" data-i="${i}" value="${K.sek1[i]}"><span>%</span></label>`).join('')}<label class="gk"><span>Note 6</span><span class="note">darunter</span></label></div>
+    <h3 style="margin-top:12px">Oberstufe: Mindestprozent je Notenpunkt</h3>
+    <div class="gkgrid">${K.sek2.map((v,i)=>`<label class="gk"><span>${15-i} P.</span><input type="text" inputmode="decimal" class="gk2" data-i="${i}" value="${v}"><span>%</span></label>`).join('')}<label class="gk"><span>0 P.</span><span class="note">darunter</span></label></div>
+    <p class="note" id="gkerr" hidden>Die Werte müssen von oben nach unten kleiner werden und zwischen 0 und 100 liegen.</p>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="gksave">Notenschlüssel speichern</button><button class="btn" id="gkreset">Voreinstellung wiederherstellen</button></div></details>`;
+  return `${modeSeg}
+   <section class="step"><div class="step-head"><span class="step-no">2</span><h2>Jahrgangsstufe</h2></div>
+    <div class="seg" role="group" aria-label="Jahrgangsstufe">${LV.map(l=>`<button data-lv="${l}" aria-pressed="${T.lv===l}">${LEVELS[l].name}</button>`).join('')}</div></section>
+   <section class="step"><div class="step-head"><span class="step-no">3</span><h2>Was wird bewertet?</h2></div>
+    <div class="grid">${types.map(t=>`<button class="tile" style="--tone:var(--accent)" data-bwt="${t[0]}" aria-pressed="${T.bwType===t[0]}"><b>${esc(t[1])}</b></button>`).join('')}</div></section>
+   <section class="step"><div class="step-head"><span class="step-no">4</span><h2>Bewertungsraster</h2></div>
+    <p class="note">0 = nicht erkennbar · 1 = ansatzweise · 2 = überwiegend · 3 = vollständig. Kriterien mit ×2 oder ×3 zählen mehrfach. Gegliedert nach den Kompetenzbereichen des Kernlehrplans Sport.</p>
+    <div class="field"><label for="bwwho">Kürzel oder Name (freiwillig, nur im PDF)</label><input type="text" id="bwwho" value="${esc(BW.who||'')}" autocomplete="off"></div>
+    ${rub}
+    <div class="field"><label for="bwnote">Anmerkung</label><textarea id="bwnote" style="min-height:80px">${esc(BW.note||'')}</textarea></div>
+    <div class="clock bwres"><div><span class="eyebrow">Notenvorschlag · ${esc(lvName)}</span><span class="clockt" id="bwp">${p===null?'–':nf(p,0)+' %'}</span></div><div class="score" id="bwg">${g?esc(g.txt):'Noch keine Auswahl'}</div></div>
+    <p class="note" id="bwcnt">${T.bwType==='au'?'':`${Object.keys(BW.sel).length} von ${rubCrit(T.bwType,T.lv).length} Kriterien bewertet – nicht bewertete Kriterien zählen nicht mit.`}</p><p class="note">Der Vorschlag ersetzt nicht die pädagogische Gesamtbewertung der Lehrkraft.</p>
+    <div class="row"><button class="btn primary" id="bwpdf">Bewertung als PDF</button><button class="btn" id="bwclr">Zurücksetzen</button></div></section>
+   ${keyTab}${settings}`;
+}
+function bindBW(){
+  const app=$('#app');
+  const upd=()=>{ const p=bwCalc(), g=p===null?null:gradeOf(p,T.lv); $('#bwp').textContent=p===null?'–':nf(p,0)+' %'; $('#bwg').textContent=g?g.txt:'Noch keine Auswahl'; const c=$('#bwcnt'); if(c&&T.bwType!=='au') c.textContent=`${Object.keys(BW.sel).length} von ${rubCrit(T.bwType,T.lv).length} Kriterien bewertet – nicht bewertete Kriterien zählen nicht mit.`; };
+  app.querySelectorAll('[data-bwt]').forEach(b=>b.onclick=()=>{ T.bwType=b.dataset.bwt; BW.sel={}; persist(); renderTeacher(); });
+  app.querySelectorAll('.rbtn').forEach(b=>b.onclick=()=>{ const i=+b.dataset.bw, v=+b.dataset.v; BW.sel[i]=BW.sel[i]===v?undefined:v; if(BW.sel[i]===undefined) delete BW.sel[i]; app.querySelectorAll(`.rbtn[data-bw="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',BW.sel[i]===+x.dataset.v)); upd(); });
+  if($('#bwgot')){ $('#bwgot').oninput=e=>{ BW.got=e.target.value; upd(); }; $('#bwmax').oninput=e=>{ BW.max=e.target.value; upd(); }; }
+  $('#bwwho').oninput=e=>BW.who=e.target.value; $('#bwnote').oninput=e=>BW.note=e.target.value;
+  $('#bwclr').onclick=()=>{ BW={sel:{},note:'',who:''}; renderTeacher(); };
+  $('#bwpdf').onclick=()=>{
+    const p=bwCalc(); if(p===null){ toast('Bitte zuerst bewerten'); return; } const g=gradeOf(p,T.lv);
+    const pdf=makePdf('Bewertung',(T.bwType==='au'?'Ausgewertete Aufgabe':RUBRICS[T.bwType].n)+(BW.who?' - '+BW.who:'')).head();
+    pdf.p(`${LEVELS[T.lv].name} · ${new Date().toLocaleDateString('de-DE')}`,{size:10,color:[90,90,90]});
+    if(T.bwType==='au') pdf.p(`Erreicht: ${BW.got} von ${BW.max}`);
+    else pdf.table(['Kompetenzbereich','Kriterium','Gewicht','Stufe'],rubCrit(T.bwType,T.lv).map((c,i)=>[KB[c[0]],c[1],'×'+c[2],BW.sel[i]===undefined?'–':BW.sel[i]+' ('+RUBRIC_LEVELS[BW.sel[i]]+')']),[.2,.5,.1,.2]);
+    pdf.h('Ergebnis').p(`${nf(p,0)} % · Notenvorschlag: ${g.txt}`,{bold:true});
+    if(BW.note) pdf.h('Anmerkung').p(BW.note);
+    pdf.p('Notenschlüssel dieses Geräts: '+(T.lv==='o'?gradeKey().sek2.map((v,i)=>`${15-i} P. ab ${v} %`).join(', '):gradeKey().sek1.map((v,i)=>`Note ${i+1} ab ${v} %`).join(', ')),{size:8.5,color:[110,110,110]});
+    pdf.save(('Bewertung '+(BW.who||'')).trim().replace(/[\/\\:*?"<>|]/g,'')+'.pdf',true);
+  };
+  const rd=cls=>[...app.querySelectorAll(cls)].map(x=>pnum(x.value));
+  const valid=a=>a.every(x=>x!==null&&x>=0&&x<=100)&&a.every((x,i)=>i===0||x<a[i-1]);
+  $('#gksave').onclick=()=>{ const a=rd('.gk1'), b=rd('.gk2'); if(!valid(a)||!valid(b)){ $('#gkerr').hidden=false; return; } store.set('grade',JSON.stringify({sek1:a,sek2:b})); toast('Notenschlüssel gespeichert'); renderTeacher(); $('#gkey').open=true; };
+  $('#gkreset').onclick=()=>{ store.set('grade','null'); toast('Voreinstellung wiederhergestellt'); renderTeacher(); $('#gkey').open=true; };
+}
+
+/* ---------- Hilfsrolle Zeitnehmer ---------- */
+let AC=null;
+function beep(f=880,ms=160,vol=.25){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(), g=AC.createGain(); o.frequency.value=f; o.type='square'; g.gain.value=vol; o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+ms/1000); }catch(e){} }
+const ZN_GAME=id=>ROLES.stat[id]&&ROLES.stat[id].kind==='game';
+function roleTimer(R,sp,st,save){
+  const S=st&&st.cfg?st:{mode:ZN_GAME(sp.id)?'spiel':['la','sw','sf','rf','kt'].includes(sp.id)?'stopp':'zirkel',cfg:{work:40,rest:20,st:6,rd:2,rp:60,len:8,per:2,pause:2},log:[],laps:[],done:false};
+  let ph=[], idx=0, left=0, run=false, last=0, tm=null, wl=null, sw0=0, swAcc=0;
+  const QS={zirkel:['Wurden die Zeiten eingehalten? Was hat gestört?','Berechne das Verhältnis von Belastung zu Pause (Belastungsdichte) und beurteile, ob es für die Stunde passte.','Was würdest du beim nächsten Mal anders einstellen? Begründe.'],
+   spiel:['Wurden Spielzeit und Pausen eingehalten? Was hat gestört?','Wie hat sich die Spielzeit auf die Spielerinnen und Spieler ausgewirkt (Ermüdung, Konzentration)?','Was würdest du beim nächsten Mal anders einstellen? Begründe.'],
+   stopp:['Welche Messfehler können beim Stoppen passieren, und wie hast du sie vermieden?','Vergleiche die Zwischenzeiten: Was fällt dir auf?','Was würdest du beim nächsten Mal anders machen?']};
+  const build=()=>{ const c=S.cfg; ph=[];
+    if(S.mode==='zirkel'){ for(let r=1;r<=c.rd;r++){ for(let s=1;s<=c.st;s++){ ph.push({k:'Belastung',d:c.work,lab:`Station ${s} von ${c.st} · Runde ${r} von ${c.rd}`,w:1}); if(s<c.st) ph.push({k:'Pause – Station wechseln',d:c.rest,lab:`Gleich: Station ${s+1}`}); } if(r<c.rd) ph.push({k:'Rundenpause',d:c.rp,lab:`Gleich: Runde ${r+1}`}); } }
+    if(S.mode==='spiel'){ for(let i=1;i<=c.per;i++){ ph.push({k:`Spielzeit ${i}`,d:c.len*60,lab:`Abschnitt ${i} von ${c.per}`,w:1}); if(i<c.per) ph.push({k:'Pause',d:c.pause*60,lab:`Gleich: Abschnitt ${i+1}`}); } } };
+  const total=()=>ph.reduce((a,p)=>a+p.d,0);
+  function draw(){
+    build();
+    const c=S.cfg, num=(id,l,v,u)=>`<div class="field"><label for="${id}">${l}</label><div class="mrow"><input type="text" inputmode="numeric" id="${id}" value="${v}"><span class="munit">${u}</span></div></div>`;
+    $('#app').innerHTML=roleHead(R,sp,'Zeitnehmer')+`<div class="stack">
+    ${plan(['Wähle mit der Lehrkraft die Art der Zeitnahme und stelle die Zeiten ein.','Starte die Uhr auf das Zeichen der Lehrkraft. Rufe Wechsel laut an – das Tablet piept zusätzlich.','Notiere Besonderheiten. Am Ende: Auswertung schreiben und PDF speichern.'])}
+    <div class="seg" role="group" aria-label="Zeitnahme"><button data-zm="zirkel" aria-pressed="${S.mode==='zirkel'}">Zirkel und Stationen</button><button data-zm="spiel" aria-pressed="${S.mode==='spiel'}">Spielzeit</button><button data-zm="stopp" aria-pressed="${S.mode==='stopp'}">Stoppuhr</button></div>
+    ${S.mode==='zirkel'?`<div class="card zgrid">${num('zw','Belastung',c.work,'s')}${num('zr','Pause',c.rest,'s')}${num('zs','Stationen',c.st,'')}${num('zd','Runden',c.rd,'')}${num('zp','Rundenpause',c.rp,'s')}</div><p class="note">Gesamtdauer: ${fmtT(total())} Minuten · Belastung zu Pause = ${c.work} : ${c.rest}</p>`:''}
+    ${S.mode==='spiel'?`<div class="card zgrid">${num('zl','Spielzeit je Abschnitt',c.len,'min')}${num('zn','Abschnitte',c.per,'')}${num('zq','Pause dazwischen',c.pause,'min')}</div><p class="note">Gesamtdauer: ${fmtT(total())} Minuten</p>`:''}
+    <div class="clock zclock" id="zc"><div><span class="eyebrow" id="zk">${S.mode==='stopp'?'Stoppuhr':'Bereit'}</span><span class="clockt big" id="zt">${S.mode==='stopp'?'00:00,0':fmtT(ph.length?ph[0].d:0)}</span><span class="note zl" id="zlab">${S.mode==='stopp'?'Zwischenzeiten mit „Runde“':ph.length?esc(ph[0].lab):''}</span></div>
+      <div class="row"><button class="btn primary" id="zgo" data-act="zgo">Start</button>${S.mode==='stopp'?'<button class="btn" id="zlap" data-act="zlap">Runde</button>':'<button class="btn" id="zskip" data-act="zskip">Weiter</button>'}<button class="btn" id="zrst" data-act="zrst">Zurücksetzen</button></div></div>
+    <label class="chk"><input type="checkbox" id="zsnd" checked> Signalton (3 – 2 – 1 und Wechsel)</label>
+    ${S.mode==='stopp'?`<div class="card"><span class="eyebrow">Zwischenzeiten</span><ol class="evlog" id="zlaps">${S.laps.map((l,i)=>`<li>Runde ${i+1}: <b>${nf(l,1)} s</b></li>`).join('')||'<li class="muted">Noch keine Eingabe</li>'}</ol></div>`:''}
+    <div class="card"><span class="eyebrow">Protokoll</span><ol class="evlog" id="zlog">${S.log.slice(-8).reverse().map(l=>`<li><span class="muted">${esc(l.t)}</span> ${esc(l.e)}</li>`).join('')||'<li class="muted">Noch keine Eingabe</li>'}</ol></div>
+    ${reflect(QS[S.mode])}
+    <button class="btn primary big" id="check">Zeitnahme abschließen</button>${doneBlock('Im PDF stehen die Einstellungen, das Protokoll und deine Auswertung.')}</div>${roleFoot}`;
+    $$('[data-zm]').forEach(b=>b.onclick=()=>{ stop(); S.mode=b.dataset.zm; save(S); draw(); });
+    const bindN=(id,k,min,max)=>{ const e=$('#'+id); if(e) e.onchange=()=>{ const x=Math.round(pnum(e.value)); S.cfg[k]=isFinite(x)?Math.max(min,Math.min(max,x)):S.cfg[k]; stop(); save(S); draw(); }; };
+    bindN('zw','work',5,600); bindN('zr','rest',0,600); bindN('zs','st',1,20); bindN('zd','rd',1,10); bindN('zp','rp',0,900); bindN('zl','len',1,60); bindN('zn','per',1,6); bindN('zq','pause',0,20);
+    idx=0; left=ph.length?ph[0].d:0; paint();
+    $('#zgo').onclick=toggle; $('#zrst').onclick=()=>{ stop(); idx=0; left=ph.length?ph[0].d:0; sw0=0; swAcc=0; if(S.mode==='stopp'){ S.laps=[]; save(S); draw(); } else paint(); logE('Zurückgesetzt'); };
+    if($('#zskip')) $('#zskip').onclick=()=>{ next(true); };
+    if($('#zlap')) $('#zlap').onclick=()=>{ const t=swNow(); S.laps.push(roundTo(t-S.laps.reduce((a,b)=>a+b,0),1)); save(S); $('#zlaps').innerHTML=S.laps.map((l,i)=>`<li>Runde ${i+1}: <b>${nf(l,1)} s</b></li>`).join(''); logE(`Runde ${S.laps.length}: ${nf(S.laps[S.laps.length-1],1)} s`); };
+    $('#check').onclick=()=>{ stop(); finishRole(S.mode==='stopp'?`${S.laps.length} Zwischenzeiten`:`Zeitnahme ${S.mode==='zirkel'?'Zirkel':'Spielzeit'} fertig`,pdfFn); };
+  }
+  const swNow=()=>swAcc+(run&&S.mode==='stopp'?(Date.now()-sw0)/1000:0);
+  const clockStr=()=>{ const d=new Date(); return d.toTimeString().slice(0,8); };
+  function logE(e){ S.log.push({t:clockStr(),e}); save(S); const L=$('#zlog'); if(L) L.innerHTML=S.log.slice(-8).reverse().map(l=>`<li><span class="muted">${esc(l.t)}</span> ${esc(l.e)}</li>`).join(''); }
+  function paint(){
+    if(S.mode==='stopp'){ const t=swNow(); $('#zt').textContent=`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')},${Math.floor((t*10)%10)}`; return; }
+    const p=ph[idx]; $('#zt').textContent=fmtT(Math.max(0,Math.ceil(left))); $('#zk').textContent=p?p.k:'Fertig'; $('#zlab').textContent=p?p.lab:'Alle Abschnitte beendet';
+    const zc=$('#zc'); zc.classList.toggle('rest',!!p&&!p.w); zc.classList.toggle('fin',!p);
+  }
+  function next(manual){ if(idx<ph.length){ logE(`${ph[idx].k} beendet${manual?' (manuell)':''}`); } idx++; if(idx>=ph.length){ stop(); if($('#zsnd').checked){ beep(660,500); } logE('Zeitnahme beendet'); paint(); return; } left=ph[idx].d; if($('#zsnd').checked) beep(ph[idx].w?1040:520,420); logE(`${ph[idx].k} beginnt`); paint(); }
+  function tick(){ if(!document.body.contains($('#zt'))){ stop(); return; } const now=Date.now(), dt=(now-last)/1000; last=now;
+    if(S.mode==='stopp'){ paint(); return; }
+    const before=Math.ceil(left); left-=dt; const after=Math.ceil(left);
+    if(after!==before&&after<=3&&after>=1&&$('#zsnd').checked) beep(880,120);
+    if(left<=0) next(false); else paint(); }
+  function toggle(){ if(run){ stop(); logE(S.mode==='stopp'?`Gestoppt bei ${nf(swNow(),1)} s`:'Angehalten'); return; }
+    if(S.mode!=='stopp'&&idx>=ph.length){ idx=0; left=ph[0].d; }
+    run=true; last=Date.now(); if(S.mode==='stopp') sw0=Date.now(); tm=setInterval(tick,100); $('#zgo').textContent='Anhalten';
+    try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.resume) AC.resume(); }catch(e){}
+    try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{}); }catch(e){}
+    logE(S.mode==='stopp'?'Stoppuhr gestartet':`${ph[idx].k} läuft`); }
+  function stop(){ if(run&&S.mode==='stopp') swAcc+=(Date.now()-sw0)/1000; run=false; clearInterval(tm); const b=$('#zgo'); if(b) b.textContent='Start'; try{ if(wl) wl.release(); }catch(e){} wl=null; }
+  const pdfFn=draft=>{
+    const pdf=makePdf(sp.name,(draft?'Entwurf: ':'')+'Zeitnehmer').head();
+    if(draft) pdf.p('Entwurf - die Zeitnahme ist noch nicht abgeschlossen.',{size:9.5,color:[120,60,40]});
+    const c=S.cfg;
+    if(S.mode==='zirkel') pdf.p(`Zirkel: ${c.st} Stationen, ${c.rd} Runden, Belastung ${c.work} s, Pause ${c.rest} s, Rundenpause ${c.rp} s · Gesamtdauer ${fmtT(total())} min · Belastung : Pause = ${c.work} : ${c.rest}`,{bold:true});
+    if(S.mode==='spiel') pdf.p(`Spielzeit: ${c.per} Abschnitte à ${c.len} min, Pause ${c.pause} min · Gesamtdauer ${fmtT(total())} min`,{bold:true});
+    if(S.mode==='stopp'&&S.laps.length) pdf.h('Zwischenzeiten').table(['Runde','Zeit (s)'],S.laps.map((l,i)=>[String(i+1),nf(l,1)]),[.4,.6]);
+    reflectPdf(pdf,QS[S.mode]);
+    if(S.log.length){ pdf.h('Protokoll'); pdf.p(S.log.map(l=>`${l.t} ${l.e}`).join(' · '),{size:9}); }
+    return pdf.save(fileName(sp,draft?'Zeitnehmer - Entwurf':'Zeitnehmer'),true);
+  };
+  CUR.rolePdf=pdfFn; draw();
+}
+
+/* ---------- Hilfsrolle Aufwärmleiter ---------- */
+function warmSet(id){
+  const P=WARM_GEN, sp=WARM_SP[id]||[];
+  return [...shuffle(P.puls).slice(0,2).map(c=>Object.assign({ph:'Allgemein: Puls hoch'},c)),...shuffle(P.mob).slice(0,2).map(c=>Object.assign({ph:'Allgemein: Mobilisation'},c)),...sp.slice(0,3).map(c=>Object.assign({ph:'Speziell: '+(SPORTS.find(s=>s.id===id)||{name:''}).name},c)),...shuffle(P.end).slice(0,1).map(c=>Object.assign({ph:'Abschluss: Steigerung'},c))];
+}
+function roleWarm(R,sp,st,save){
+  const S=st&&st.cards?st:{cards:warmSet(sp.id),i:0,done:[],pre:[]};
+  let tm=null,left=0,run=false,last=0;
+  const PRE=['Der Platz in der Halle ist frei, Bälle und Geräte sind weggeräumt.','Ich stehe so, dass mich alle sehen und hören.','Ich spreche laut, deutlich und freundlich.','Ich mache jede Übung zuerst einmal vor.','Ich achte darauf, dass alle mitmachen können.'];
+  const QS=['Woran hast du erkannt, dass die Klasse aufgewärmt war? Nenne Körperreaktionen (z. B. Atmung, Gesichtsfarbe).','Welche Übung hat gut geklappt, welche nicht? Woran lag das?','Warum beginnt ein Aufwärmen allgemein und wird dann speziell? Erkläre.','Was würdest du beim nächsten Mal anders machen?'];
+  const tot=()=>S.cards.reduce((a,c)=>a+c.d,0);
+  function draw(){
+    const c=S.cards[S.i];
+    $('#app').innerHTML=roleHead(R,sp,'Aufwärmleiter')+`<div class="stack">
+    ${plan(['Lies alle Karten und prüfe die Liste „Vor dem Start“.','Leite die Karten nacheinander an: ansagen, vormachen, mitzählen. Der Timer hilft dir.','Beobachte die Klasse: Werden alle warm? Schreibe danach die Auswertung und speichere das PDF.'])}
+    <div class="card"><span class="eyebrow">So ist ein gutes Aufwärmen aufgebaut</span><p>Erst allgemein (Puls hoch, Gelenke beweglich machen), dann speziell für die Sportart, zum Schluss eine Steigerung. Langsam beginnen und das Tempo steigern. Gesamtdauer dieses Plans: <b>${fmtT(tot())} Minuten</b>.</p></div>
+    <div class="pcheck card"><b>Vor dem Start</b>${PRE.map((p,i)=>`<label class="chk"><input type="checkbox" class="wpre" data-i="${i}" ${S.pre[i]?'checked':''}> ${esc(p)}</label>`).join('')}</div>
+    <div class="wlist">${S.cards.map((x,i)=>`<button class="wstep${i===S.i?' cur':''}${S.done.includes(i)?' ok':''}" data-wi="${i}"><small>${esc(x.ph)}</small><b>${esc(x.n)}</b><span>${fmtT(x.d)}</span></button>`).join('')}</div>
+    <div class="card wcard"><span class="eyebrow">Karte ${S.i+1} von ${S.cards.length} · ${esc(c.ph)}</span><h2>${esc(c.n)}</h2>
+      <p class="wsay"><b>Ansage:</b> ${esc(c.a)}</p><p><b>Sicherheit:</b> ${esc(c.s)}</p><p><b>Variation:</b> ${esc(c.v)}</p>
+      <div class="clock"><div><span class="eyebrow">Dauer</span><span class="clockt" id="wt">${fmtT(c.d)}</span></div><div class="row"><button class="btn primary" id="wgo" data-act="wgo">Timer starten</button><button class="btn" id="wswap" data-act="wswap">Karte tauschen</button></div></div>
+      <div class="row"><button class="btn" id="wprev" ${S.i===0?'disabled':''}>← Vorherige Karte</button><button class="btn primary" id="wnext">${S.i===S.cards.length-1?'Letzte Karte erledigt':'Erledigt, nächste Karte →'}</button></div></div>
+    ${reflect(QS)}
+    <button class="btn primary big" id="check">Aufwärmen abschließen</button>${doneBlock('Im PDF stehen dein Aufwärmplan und deine Auswertung.')}</div>${roleFoot}`;
+    $$('.wpre').forEach(x=>x.onchange=()=>{ S.pre[+x.dataset.i]=x.checked; save(S); });
+    $$('[data-wi]').forEach(b=>b.onclick=()=>{ stopT(); S.i=+b.dataset.wi; save(S); draw(); });
+    $('#wprev').onclick=()=>{ stopT(); if(S.i>0){ S.i--; save(S); draw(); } };
+    $('#wnext').onclick=()=>{ stopT(); if(!S.done.includes(S.i)) S.done.push(S.i); if(S.i<S.cards.length-1) S.i++; save(S); draw(); if(S.done.length===S.cards.length) toast('Alle Karten erledigt – jetzt die Auswertung schreiben'); };
+    $('#wswap').onclick=()=>{ stopT(); const cur=S.cards[S.i]; const pool=/Speziell/.test(cur.ph)?(WARM_SP[sp.id]||[]):/Mobil/.test(cur.ph)?WARM_GEN.mob:/Abschluss/.test(cur.ph)?WARM_GEN.end:WARM_GEN.puls; const used=S.cards.map(x=>x.n); const alt=pool.filter(x=>!used.includes(x.n)); if(!alt.length){ toast('Keine weitere Karte in diesem Teil'); return; } S.cards[S.i]=Object.assign({ph:cur.ph},pick(alt)); save(S); draw(); };
+    left=c.d; $('#wgo').onclick=()=>{ if(run){ stopT(); return; } run=true; last=Date.now(); $('#wgo').textContent='Timer anhalten'; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.resume) AC.resume(); }catch(e){}
+      tm=setInterval(()=>{ if(!document.body.contains($('#wt'))){ stopT(); return; } const now=Date.now(); const b=Math.ceil(left); left-=(now-last)/1000; last=now; const a=Math.ceil(left); if(a!==b&&a<=3&&a>=1) beep(880,110); if(left<=0){ stopT(); beep(1040,450); $('#wt').textContent='00:00'; toast('Zeit um – nächste Karte'); return; } $('#wt').textContent=fmtT(Math.ceil(left)); },150); };
+    $('#check').onclick=()=>{ stopT(); finishRole(`${S.done.length} von ${S.cards.length} Karten angeleitet`,pdfFn); };
+  }
+  function stopT(){ run=false; clearInterval(tm); const b=$('#wgo'); if(b) b.textContent='Timer starten'; }
+  const pdfFn=draft=>{
+    const pdf=makePdf(sp.name,(draft?'Entwurf: ':'')+'Aufwärmleiter').head();
+    if(draft) pdf.p('Entwurf - das Aufwärmen ist noch nicht abgeschlossen.',{size:9.5,color:[120,60,40]});
+    pdf.p(`Aufwärmplan, Gesamtdauer ${fmtT(tot())} min · ${S.done.length} von ${S.cards.length} Karten angeleitet`,{bold:true});
+    pdf.table(['Teil','Übung','Dauer','Erledigt'],S.cards.map((c,i)=>[c.ph,c.n,fmtT(c.d),S.done.includes(i)?'ja':'nein']),[.3,.4,.15,.15]);
+    pdf.h('Vor dem Start'); PRE.forEach((p,i)=>pdf.p((S.pre[i]?'[x] ':'[ ] ')+p,{after:1,size:10}));
+    reflectPdf(pdf,QS);
+    return pdf.save(fileName(sp,draft?'Aufwärmleiter - Entwurf':'Aufwärmleiter'),true);
+  };
+  CUR.rolePdf=pdfFn; draw();
 }
 
 initLang(); route();
