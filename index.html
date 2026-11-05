@@ -438,34 +438,139 @@ header.top.tinted .hrow .sicon{color:#FFFFFF}
 .wh-ey .sicon{width:26px;height:26px;color:inherit}
 .wh-lbl{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;opacity:.8;font-weight:700}
 .wheelhit .btn{margin-top:8px;background:#FFFFFF;color:#15212A;border-color:#FFFFFF;min-width:220px}
-/* Animierte Sport-Symbole in den Kacheln */
-.sicon .ig{transform-box:view-box;transform-origin:50% 50%}
-.tile .sicon .ig{animation:var(--ani,icTilt) 5s ease-in-out infinite;animation-delay:var(--d,0s)}
-.grid>.tile:nth-child(6n+2){--d:.8s}.grid>.tile:nth-child(6n+3){--d:1.6s}.grid>.tile:nth-child(6n+4){--d:2.4s}.grid>.tile:nth-child(6n+5){--d:3.2s}.grid>.tile:nth-child(6n){--d:4s}
-.tile[aria-pressed="true"] .sicon .ig{animation-duration:2.5s}
-.tile:active .sicon .ig{animation-duration:1s}
-[data-ic=fb],[data-ic=bb],[data-ic=vb]{--ani:icSpin}
-[data-ic=hb],[data-ic=kb],[data-ic=tc],[data-ic=ks]{--ani:icBounce}
-[data-ic=bm],[data-ic=tt],[data-ic=tn],[data-ic=fl],[data-ic=hk],[data-ic=bs],[data-ic=rsr]{--ani:icSwing}
-[data-ic=la],[data-ic=sf],[data-ic=rf]{--ani:icRun}
-[data-ic=sw]{--ani:icWave}
-[data-ic=uf]{--ani:icFly}
-[data-ic=fi],[data-ic=tu],[data-ic=kt]{--ani:icLift}
-[data-ic=au],[data-ic=raw]{--ani:icPulse}
-[data-ic=rk],[data-ic=zz]{--ani:icShake}
-[data-ic=ta],[data-ic=bt]{--ani:icSway}
-@keyframes icSpin{0%{transform:none}22%{transform:rotate(360deg)}100%{transform:rotate(360deg)}}
-@keyframes icBounce{0%,30%,100%{transform:none}8%{transform:translateY(-6px)}16%{transform:translateY(0) scale(1.05,.95)}22%{transform:translateY(-3px)}}
-@keyframes icSwing{0%,30%,100%{transform:none}8%{transform:rotate(-16deg)}18%{transform:rotate(12deg)}25%{transform:rotate(-4deg)}}
-@keyframes icRun{0%,32%,100%{transform:none}10%{transform:translateX(5px) skewX(-6deg)}20%{transform:translateX(-3px)}}
-@keyframes icWave{0%,36%,100%{transform:none}9%{transform:translate(3px,-2px)}18%{transform:translate(-2px,2px)}27%{transform:translate(2px,-1px)}}
-@keyframes icFly{0%,34%,100%{transform:none}12%{transform:translate(6px,-5px) rotate(-12deg)}24%{transform:translate(-2px,1px) rotate(4deg)}}
-@keyframes icLift{0%,30%,100%{transform:none}10%{transform:translateY(-5px)}20%{transform:translateY(0)}}
-@keyframes icPulse{0%,30%,100%{transform:none}6%{transform:scale(1.14)}12%{transform:scale(.98)}18%{transform:scale(1.1)}24%{transform:none}}
-@keyframes icShake{0%,28%,100%{transform:none}5%{transform:translateX(-3px) rotate(-5deg)}10%{transform:translateX(3px) rotate(5deg)}15%{transform:translateX(-2px)}20%{transform:translateX(2px)}}
-@keyframes icSway{0%,34%,100%{transform:none}10%{transform:rotate(-9deg)}22%{transform:rotate(7deg)}}
-@keyframes icTilt{0%,30%,100%{transform:none}10%{transform:rotate(-8deg) scale(1.06)}20%{transform:rotate(5deg)}}
-@media (prefers-reduced-motion:reduce){.sicon .ig,.hello-icons span{animation:none!important}}
+/* Animierte Sport-Symbole in den Kacheln: bewegte Teile (05.11.2026, Symbole in x_anim.js) */
+.sicon g,.sicon path,.sicon circle{transform-box:view-box}
+.sicon .sl{opacity:0}
+.grid>.tile:nth-child(6n+2){--d:.7s}.grid>.tile:nth-child(6n+3){--d:1.4s}.grid>.tile:nth-child(6n+4){--d:2.1s}.grid>.tile:nth-child(6n+5){--d:2.8s}.grid>.tile:nth-child(6n){--d:3.5s}
+.tile[aria-pressed="true"]{--sp:.6}
+.hello-icons span:nth-child(odd){--d:.9s}
+:is(.tile,.hello-icons) .sicon{--A:calc(4s*var(--sp,1)) ease-in-out var(--d,0s) infinite;--L:linear var(--d,0s) infinite}
+/* Ballspiele */
+:is(.tile,.hello-icons) [data-ic=fb] .a1{transform-origin:24px 24px;animation:fbRoll var(--A)}
+@keyframes fbRoll{0%,55%,100%{transform:none}15%{transform:translateX(-5px) rotate(-110deg)}35%{transform:translateX(4px) rotate(90deg)}}
+:is(.tile,.hello-icons) [data-ic=bb] .a1{transform-origin:24px 41px;animation:bbDrib var(--A)}
+@keyframes bbDrib{0%,60%,100%{transform:none}10%,40%{transform:translateY(4px) scale(1.07,.9)}25%,52%{transform:translateY(-5px)}}
+:is(.tile,.hello-icons) [data-ic=vb] .a1{transform-origin:24px 24px;animation:vbUp var(--A)}
+@keyframes vbUp{0%,55%,100%{transform:none}25%{transform:translateY(-6px) rotate(140deg)}45%{transform:translateY(1px) rotate(200deg) scale(1.03,.97)}}
+:is(.tile,.hello-icons) [data-ic=hb] .a1{transform-origin:28px 18px;animation:hbBall var(--A)}
+:is(.tile,.hello-icons) [data-ic=hb] .a2{transform-origin:10px 40px;animation:hbArm var(--A)}
+@keyframes hbBall{0%,20%{transform:none;opacity:1}38%{transform:translate(-3px,3px)}52%{transform:translate(9px,-9px) scale(.6);opacity:0}62%{transform:translate(-2px,5px) scale(.8);opacity:0}74%,100%{transform:none;opacity:1}}
+@keyframes hbArm{0%,20%,60%,100%{transform:none}36%{transform:rotate(-10deg)}46%{transform:rotate(8deg)}}
+:is(.tile,.hello-icons) [data-ic=kb] .a1{animation:kbShot var(--A)}
+@keyframes kbShot{0%,10%{transform:none;opacity:1}30%{transform:translate(10px,-22px)}45%{transform:translate(21px,-19px)}58%{transform:translate(21px,-11px);opacity:1}66%{transform:translate(21px,-8px);opacity:0}80%{transform:none;opacity:0}100%{opacity:1}}
+:is(.tile,.hello-icons) [data-ic=tc] .a1{animation:tcBall var(--A)}
+:is(.tile,.hello-icons) [data-ic=tc] .a2{transform-origin:23px 24px;animation:tcFrame var(--A)}
+@keyframes tcBall{0%,10%,90%,100%{transform:none}38%{transform:translate(-13px,-9px)}62%{transform:translate(-3px,-14px)}}
+@keyframes tcFrame{0%,34%,50%,100%{transform:none}40%{transform:scale(.95)}}
+:is(.tile,.hello-icons) [data-ic=ks] .a1{transform-origin:36px 37px;animation:ksBall var(--A)}
+:is(.tile,.hello-icons) [data-ic=ks] .a2{transform-origin:14px 17px;animation:ksArm var(--A)}
+@keyframes ksBall{0%,15%,75%,100%{transform:none}30%,55%{transform:translateY(-7px) rotate(60deg)}42%,66%{transform:translateY(0) scale(1.05,.93)}}
+@keyframes ksArm{0%,15%,75%,100%{transform:none}30%,55%{transform:rotate(-14deg)}}
+:is(.tile,.hello-icons) [data-ic=uf] .a1{transform-origin:24px 24px;animation:ufFly var(--A)}
+:is(.tile,.hello-icons) [data-ic=uf] .a2{animation:ufTrail calc(1.2s*var(--sp,1)) var(--L)}
+@keyframes ufFly{0%,100%{transform:translate(-3px,4px) rotate(5deg)}50%{transform:translate(3px,-3px) rotate(-5deg)}}
+@keyframes ufTrail{to{stroke-dashoffset:-12}}
+/* Schlägersportarten: Ball zum Schläger und zurück */
+:is(.tile,.hello-icons) [data-ic=bm] .a1{transform-origin:17px 30px;animation:bmShut var(--A)}
+:is(.tile,.hello-icons) [data-ic=bm] .a2{transform-origin:40px 40px;animation:bmRack var(--A)}
+@keyframes bmShut{0%,100%{transform:none}22%{transform:translate(3px,-9px) rotate(10deg)}42%{transform:translate(7px,-13px) rotate(18deg)}64%{transform:translate(2px,-7px) rotate(6deg)}}
+@keyframes bmRack{0%,30%,62%,100%{transform:none}38%{transform:rotate(9deg)}46%{transform:rotate(-12deg)}}
+:is(.tile,.hello-icons) [data-ic=tt] .a1{animation:ttBall var(--A)}
+:is(.tile,.hello-icons) [data-ic=tt] .a2{transform-origin:32px 32px;animation:ttBat var(--A)}
+@keyframes ttBall{0%,100%{transform:none}20%{transform:translate(-5px,-6px)}42%{transform:translate(-10px,3px)}64%{transform:translate(-5px,-5px)}}
+@keyframes ttBat{0%,34%,58%,100%{transform:none}40%{transform:rotate(-8deg)}48%{transform:rotate(9deg)}}
+:is(.tile,.hello-icons) [data-ic=tn] .a1{transform-origin:38px 12px;animation:tnBall var(--A)}
+:is(.tile,.hello-icons) [data-ic=tn] .a2{transform-origin:36px 40px;animation:tnRack var(--A)}
+@keyframes tnBall{0%,100%{transform:none}20%{transform:translate(-5px,-6px) rotate(-90deg)}42%{transform:translate(-9px,3px) rotate(-180deg)}64%{transform:translate(-4px,-5px) rotate(-270deg)}}
+@keyframes tnRack{0%,34%,58%,100%{transform:none}40%{transform:rotate(-7deg)}48%{transform:rotate(9deg)}}
+/* Stocksportarten */
+:is(.tile,.hello-icons) [data-ic=fl] .a1{transform-origin:36px 37px;animation:flBall var(--A)}
+:is(.tile,.hello-icons) [data-ic=fl] .a2{transform-origin:31px 4px;animation:flStick var(--A)}
+@keyframes flBall{0%,100%{transform:none}25%{transform:translateX(-7px) rotate(-120deg)}50%{transform:none}75%{transform:translateX(3px) rotate(60deg)}}
+@keyframes flStick{0%,100%{transform:none}25%{transform:rotate(8deg)}50%{transform:none}75%{transform:rotate(-4deg)}}
+:is(.tile,.hello-icons) [data-ic=hk] .a1{animation:hkBall var(--A)}
+:is(.tile,.hello-icons) [data-ic=hk] .a2{transform-origin:14px 6px;animation:hkStick var(--A)}
+@keyframes hkStick{0%,20%,60%,100%{transform:none}34%{transform:rotate(-16deg)}44%{transform:rotate(7deg)}}
+@keyframes hkBall{0%,42%{transform:none;opacity:1}62%{transform:translateX(13px);opacity:0}80%{transform:translateX(-4px);opacity:0}100%{transform:none;opacity:1}}
+:is(.tile,.hello-icons) [data-ic=bs] .a1{animation:bsBall var(--A)}
+:is(.tile,.hello-icons) [data-ic=bs] .a2{transform-origin:8px 41px;animation:bsBat var(--A)}
+@keyframes bsBall{0%{transform:translate(9px,-2px);opacity:0}15%{opacity:1}40%{transform:translate(0,0)}46%{transform:translate(-3px,-3px);opacity:1}66%{transform:translate(-6px,-26px);opacity:0}100%{transform:translate(9px,-2px);opacity:0}}
+@keyframes bsBat{0%,30%,70%,100%{transform:none}38%{transform:rotate(-14deg)}48%{transform:rotate(16deg)}}
+/* Laufen, Fahren, Gleiten, Wasser */
+:is(.tile,.hello-icons) [data-ic=la] .a1{animation:laBob calc(.5s*var(--sp,1)) ease-in-out var(--d,0s) infinite alternate}
+:is(.tile,.hello-icons) [data-ic=la] .sl{animation:laLines calc(1s*var(--sp,1)) var(--L)}
+@keyframes laBob{to{transform:translate(1px,-2px)}}
+@keyframes laLines{0%{opacity:0;transform:translateX(4px)}40%{opacity:.8}100%{opacity:0;transform:translateX(-3px)}}
+:is(.tile,.hello-icons) [data-ic=rf] .a1{transform-origin:12px 33px;animation:spin calc(1.6s*var(--sp,1)) var(--L)}
+:is(.tile,.hello-icons) [data-ic=rf] .a2{transform-origin:36px 33px;animation:spin calc(1.6s*var(--sp,1)) var(--L)}
+:is(.tile,.hello-icons) [data-ic=rf] .a3{animation:laBob calc(.8s*var(--sp,1)) ease-in-out var(--d,0s) infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+:is(.tile,.hello-icons) [data-ic=sf] .a1{transform-origin:24px 40px;animation:sfSlide var(--A)}
+@keyframes sfSlide{0%,100%{transform:translate(-3px,-.7px) rotate(-2deg)}50%{transform:translate(3px,.7px) rotate(3deg)}}
+:is(.tile,.hello-icons) [data-ic=sw] .a1{transform-origin:17px 20px;animation:swArm calc(2s*var(--sp,1)) ease-in-out var(--d,0s) infinite}
+:is(.tile,.hello-icons) [data-ic=sw] .a2{animation:swWave calc(2s*var(--sp,1)) ease-in-out var(--d,0s) infinite alternate}
+:is(.tile,.hello-icons) [data-ic=sw] .a3{animation:swWave calc(2s*var(--sp,1)) ease-in-out var(--d,0s) infinite alternate-reverse}
+@keyframes swArm{0%,100%{transform:none}50%{transform:rotate(-38deg) scale(.9)}}
+@keyframes swWave{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+/* Turnen, Klettern, Fitness, Ausdauer, Kämpfen */
+:is(.tile,.hello-icons) [data-ic=tu] .a1{transform-origin:24px 0;animation:tuSwing var(--A)}
+@keyframes tuSwing{0%,100%{transform:none}25%{transform:rotate(8deg)}75%{transform:rotate(-8deg)}}
+:is(.tile,.hello-icons) [data-ic=kt] .a1{transform-origin:24px 42px;animation:ktClimb var(--A)}
+@keyframes ktClimb{0%,100%{transform:none}35%,60%{transform:translateY(-4px) rotate(-3deg)}}
+:is(.tile,.hello-icons) [data-ic=fi] .a1{transform-origin:20px 24px;animation:fiCurl var(--A)}
+@keyframes fiCurl{0%,100%{transform:rotate(40deg)}40%,55%{transform:rotate(-65deg)}}
+:is(.tile,.hello-icons) [data-ic=au] .a1{stroke-dasharray:46;animation:auPulse calc(2.4s*var(--sp,1)) ease-in-out var(--d,0s) infinite}
+@keyframes auPulse{0%{stroke-dashoffset:46;opacity:1}55%{stroke-dashoffset:0;opacity:1}80%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:46;opacity:0}}
+:is(.tile,.hello-icons) [data-ic=rk] .a1{transform-origin:14px 40px;animation:rkL var(--A)}
+:is(.tile,.hello-icons) [data-ic=rk] .a2{transform-origin:34px 40px;animation:rkR var(--A)}
+@keyframes rkL{0%,100%{transform:none}25%{transform:translateX(2.5px) rotate(4deg)}60%{transform:translateX(-2px) rotate(-3deg)}}
+@keyframes rkR{0%,100%{transform:none}25%{transform:translateX(2.5px) rotate(3deg)}60%{transform:translateX(-2px) rotate(-4deg)}}
+/* Gestalten */
+:is(.tile,.hello-icons) [data-ic=ta] .a1{transform-origin:22px 40px;animation:taSway var(--A)}
+:is(.tile,.hello-icons) [data-ic=ta] .a2{animation:taNote var(--A)}
+@keyframes taSway{0%,100%{transform:none}25%{transform:rotate(-7deg)}75%{transform:rotate(6deg)}}
+@keyframes taNote{0%{transform:none;opacity:1}60%{transform:translate(2px,-6px);opacity:0}61%{transform:translateY(4px);opacity:0}100%{transform:none;opacity:1}}
+:is(.tile,.hello-icons) [data-ic=bt] .a1{transform-origin:24px 19px;animation:btBlink var(--A)}
+:is(.tile,.hello-icons) [data-ic=bt] .a2{transform-origin:24px 29px;animation:btSmile var(--A)}
+@keyframes btBlink{0%,40%,46%,100%{transform:none}43%{transform:scaleY(.15)}}
+@keyframes btSmile{0%,55%,100%{transform:none}65%,85%{transform:scale(1.2,1.6)}}
+/* Theorie: Seite umblättern */
+:is(.tile,.hello-icons) .sicon .a1.sl{transform-origin:24px 24px}
+:is(.tile,.hello-icons) [data-ic^=i] .a1,:is(.tile,.hello-icons) [data-ic=th] .a1{animation:thPage var(--A)}
+@keyframes thPage{0%,45%{transform:none;opacity:0}50%{opacity:1;transform:none}75%{transform:scaleX(-1);opacity:1}80%,100%{transform:scaleX(-1);opacity:0}}
+/* Hilfsrollen und Zufall */
+:is(.tile,.hello-icons) [data-ic=rst] :is(.a1,.a2,.a3,.a4){transform-origin:0 34px;animation:rstBar var(--A)}
+:is(.tile,.hello-icons) [data-ic=rst] .a2{animation-delay:calc(var(--d,0s) + .2s)}
+:is(.tile,.hello-icons) [data-ic=rst] .a3{animation-delay:calc(var(--d,0s) + .4s)}
+:is(.tile,.hello-icons) [data-ic=rst] .a4{animation-delay:calc(var(--d,0s) + .6s)}
+@keyframes rstBar{0%,100%{transform:none}25%{transform:scaleY(.35)}50%{transform:none}}
+:is(.tile,.hello-icons) [data-ic=rsr] .a1{transform-origin:18px 28px;animation:rsrWh var(--A)}
+:is(.tile,.hello-icons) [data-ic=rsr] :is(.a2,.a3){animation:rsrSnd var(--A)}
+:is(.tile,.hello-icons) [data-ic=rsr] .a3{animation-delay:calc(var(--d,0s) + .15s)}
+@keyframes rsrWh{0%,10%,40%,100%{transform:none}15%,25%,35%{transform:rotate(-5deg)}20%,30%{transform:rotate(4deg)}}
+@keyframes rsrSnd{0%,10%{opacity:0}18%,36%{opacity:1}48%,100%{opacity:0}}
+:is(.tile,.hello-icons) [data-ic=rtp] .a1{transform-origin:37px 35px;animation:rtpCup var(--A)}
+:is(.tile,.hello-icons) [data-ic=rtp] .a2{animation:rsrSnd var(--A)}
+@keyframes rtpCup{0%,10%,40%,100%{transform:none}20%{transform:translateY(-3px) rotate(-6deg)}30%{transform:translateY(0) rotate(5deg)}}
+:is(.tile,.hello-icons) [data-ic=zz] .a1{transform-origin:24px 24px;animation:zzRoll var(--A)}
+@keyframes zzRoll{0%,45%,100%{transform:none}15%{transform:translate(-3px,-4px) rotate(-90deg) scale(.9)}30%{transform:translate(2px,0) rotate(-180deg)}}
+:is(.tile,.hello-icons) [data-ic=rzn] .a1{transform-origin:24px 27px;animation:spin calc(4s*var(--sp,1)) var(--L)}
+:is(.tile,.hello-icons) [data-ic=rzn] .a2{animation:rznBtn calc(4s*var(--sp,1)) var(--L)}
+@keyframes rznBtn{0%,6%,100%{transform:none}3%{transform:translateY(1.5px)}}
+:is(.tile,.hello-icons) [data-ic=raw] .a0{animation:rawHop calc(1.4s*var(--sp,1)) ease-in-out var(--d,0s) infinite}
+:is(.tile,.hello-icons) [data-ic=raw] :is(.a1,.a2){transform-origin:14px 19px}
+:is(.tile,.hello-icons) [data-ic=raw] :is(.a3,.a4){transform-origin:14px 28px}
+:is(.tile,.hello-icons) [data-ic=raw] .a1{animation:rawAL calc(1.4s*var(--sp,1)) ease-in-out var(--d,0s) infinite}
+:is(.tile,.hello-icons) [data-ic=raw] .a2{animation:rawAR calc(1.4s*var(--sp,1)) ease-in-out var(--d,0s) infinite}
+:is(.tile,.hello-icons) [data-ic=raw] .a3{animation:rawLL calc(1.4s*var(--sp,1)) ease-in-out var(--d,0s) infinite}
+:is(.tile,.hello-icons) [data-ic=raw] .a4{animation:rawLR calc(1.4s*var(--sp,1)) ease-in-out var(--d,0s) infinite}
+:is(.tile,.hello-icons) [data-ic=raw] .a5{animation:rsrSnd calc(1.4s*var(--sp,1)) var(--L)}
+@keyframes rawHop{0%,100%{transform:none}50%{transform:translateY(-2px)}}
+@keyframes rawAL{0%,100%{transform:none}50%{transform:rotate(-95deg)}}
+@keyframes rawAR{0%,100%{transform:none}50%{transform:rotate(95deg)}}
+@keyframes rawLL{0%,100%{transform:none}50%{transform:rotate(-18deg)}}
+@keyframes rawLR{0%,100%{transform:none}50%{transform:rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){.sicon *,.hello-icons span{animation:none!important}.sicon .sl{opacity:0!important}}
 .codecard input::placeholder{text-transform:none}
 </style>
 </head>
@@ -5371,6 +5476,45 @@ EN_RX.unshift([/^(\d+) von (\d+) Rechnungen richtig$/,(m,a,b)=>`${a} of ${b} cal
 
 /* App-Logo (aus App/icon.svg) */
 const LOGO_SRC='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxtZXRhZGF0YT48YzJwYTptYW5pZmVzdD5BQUFXZ21wMWJXSUFBQUFlYW5WdFpHTXljR0VBRVFBUWdBQUFxZ0E0bTNFRFl6SndZUUFBQUJaY2FuVnRZZ0FBQUVkcWRXMWtZekp0WVFBUkFCQ0FBQUNxQURpYmNRTjFjbTQ2WXpKd1lUbzFOalJpTXpKbE5pMDJaamcyTFRSak5tWXRZVEV6WXkxalpHWmlPR1l5WkRKa01XUUFBQUFEbDJwMWJXSUFBQUFwYW5WdFpHTXlZWE1BRVFBUWdBQUFxZ0E0bTNFRFl6SndZUzVoYzNObGNuUnBiMjV6QUFBQUFMeHFkVzFpQUFBQVJHcDFiV1JqWW05eUFCRUFFSUFBQUtvQU9KdHhFMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNd0FBQUFBWVl6SnphQ0tBMW5TV3VOUTZHZnJaeVRxL1hVOEFBQUJ3WTJKdmNxTnBaR002Wm05eWJXRjBiV2x0WVdkbEwzTjJaeXQ0Yld4cWFXNXpkR0Z1WTJWSlJIZ3NlRzF3T21scFpEcG1OV0V6TVRsa09DMWtaREJpTFRReVkyRXRPVFl5WWkxalpUaGhPRGxpTlRWaVlUTnNjbVZzWVhScGIyNXphR2x3YUhCaGNtVnVkRTltQUFBQjRtcDFiV0lBQUFCQmFuVnRaR05pYjNJQUVRQVFnQUFBcWdBNG0zRVRZekp3WVM1aFkzUnBiMjV6TG5ZeUFBQUFBQmhqTW5Ob3hmQ08vNk5SdDVubURjZWZSd3lFUUFBQUFabGpZbTl5b21kaFkzUnBiMjV6Z3FKbVlXTjBhVzl1YTJNeWNHRXViM0JsYm1Wa2FuQmhjbUZ0WlhSbGNuT2hhMmx1WjNKbFpHbGxiblJ6Z2FKamRYSnNlQzF6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtbHVaM0psWkdsbGJuUXVkak5rYUdGemFGZ2drRm4yNWpYaHVKQ2dhTzlicVdkVWZ2WTV6NHBpWG11U1lWbEdsM2x3UC9Ha1ptRmpkR2x2Ym5nZFkyOXRMbUZ1ZEdoeWIzQnBZeTVqYkdGMVpHVXVjSEp2ZG1sa1pXUnFjR0Z5WVcxbGRHVnljNkY0SDJOdmJTNWhiblJvY205d2FXTXViM0pwWjJsdUxXTnZibVpwWkdWdVkyVm5kVzVyYm05M2JtdGtaWE5qY21sd2RHbHZibmhtUTJ4aGRXUmxJSEJ5YjNacFpHVmtJSFJvYVhNZ1ptbHNaU0JoZENCMGFHVWdjbVZ4ZFdWemRDQnZaaUJoSUhWelpYSWdZVzVrSUcxaGVTQm9ZWFpsSUdOeVpXRjBaV1FnYjNJZ2JXOWthV1pwWldRZ2RHaGxJR1pwYkdVZ1kyOXVkR1Z1ZEhNdWJYTnZablIzWVhKbFFXZGxiblNoWkc1aGJXVm1RMnhoZFdSbGNtRnNiRUZqZEdsdmJuTkpibU5zZFdSbFpQVUFBQURJYW5WdFlnQUFBRUJxZFcxa1kySnZjZ0FSQUJDQUFBQ3FBRGliY1JOak1uQmhMbWhoYzJndVpHRjBZUUFBQUFBWVl6SnphTzBUTmpPQ2drdG8yKzFWN3VtWFAwSUFBQUNBWTJKdmNxVmpZV3huWm5Ob1lUSTFObU53WVdSTkFBQUFBQUFBQUFBQUFBQUFBR1JvWVhOb1dDQllxcU5RVWxici92Z2t6dFVhK21IOVhnN0w1a1lYdGFVWE1wc2FVRXkxWldSdVlXMWxibXAxYldKbUlHMWhibWxtWlhOMGFtVjRZMngxYzJsdmJuT0JvbVZ6ZEdGeWRCaDlabXhsYm1kMGFCa2VCQUFBQWo1cWRXMWlBQUFBSjJwMWJXUmpNbU5zQUJFQUVJQUFBS29BT0p0eEEyTXljR0V1WTJ4aGFXMHVkaklBQUFBQ0QyTmliM0tsWTJGc1oyWnphR0V5TlRacGMybG5ibUYwZFhKbGVFMXpaV3htSTJwMWJXSm1QUzlqTW5CaEwzVnlianBqTW5CaE9qVTJOR0l6TW1VMkxUWm1PRFl0TkdNMlppMWhNVE5qTFdOa1ptSTRaakprTW1ReFpDOWpNbkJoTG5OcFoyNWhkSFZ5WldwcGJuTjBZVzVqWlVsRWVDeDRiWEE2YVdsa09qZ3lZbUl6TWpFM0xXVmxZek10TkRjek5DMWhOekJoTFRRNU5UZzBOemxpWVRrNE5YSmpjbVZoZEdWa1gyRnpjMlZ5ZEdsdmJuT0RvbU4xY214NExYTmxiR1lqYW5WdFltWTlZekp3WVM1aGMzTmxjblJwYjI1ekwyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk0yUm9ZWE5vV0NDUVdmYm1OZUc0a0tCbzcxdXBaMVIrOWpuUGltSmVhNUpoV1VhWGVYQS84YUpqZFhKc2VDcHpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1GamRHbHZibk11ZGpKa2FHRnphRmdnN3B0U0RqN3NNcDUvUE9QRmNBUWZ3SDRZVlBXTVRDTHBReTVBN2c0RUtTNmlZM1Z5YkhncGMyVnNaaU5xZFcxaVpqMWpNbkJoTG1GemMyVnlkR2x2Ym5Ndll6SndZUzVvWVhOb0xtUmhkR0ZrYUdGemFGZ2dZekhDMHQrc1QwSkpodU8yK1dWcTg3cEZqWXppT28wUEh2bTdUS2laRzdOMFkyeGhhVzFmWjJWdVpYSmhkRzl5WDJsdVptK2paRzVoYldWdlFXNTBhSEp2Y0dsaklFWnBiR1Z6WjNabGNuTnBiMjVsTVM0d0xqQnJjM0JsWTFabGNuTnBiMjVsTWk0MExqQUFBQkE0YW5WdFlnQUFBQ2hxZFcxa1l6Smpjd0FSQUJDQUFBQ3FBRGliY1FOak1uQmhMbk5wWjI1aGRIVnlaUUFBQUJBSVkySnZjdEtFV1FJU29nRW1HQ0ZaQWdvd2dnSUdNSUlCamFBREFnRUNBaFJBNWFBSzdzSTUwTDY0Zy9vR1FnVTlaMVVUQURBS0JnZ3Foa2pPUFFRREF6QkpNUmN3RlFZRFZRUUtFdzVCYm5Sb2NtOXdhV01zSUZCQ1F6RXVNQ3dHQTFVRUF4TWxRVzUwYUhKdmNHbGpJRU52Ym5SbGJuUWdRM0psWkdWdWRHbGhiSE1nVW05dmRDQkRRVEFlRncweU5qQTRNRGN4T0RRek5UWmFGdzB5T0RBNE1EWXhPVFF6TlRaYU1FUXhGekFWQmdOVkJBb1REa0Z1ZEdoeWIzQnBZeXdnVUVKRE1Ta3dKd1lEVlFRREV5QkJiblJvY205d2FXTWdRMnhoZFdSbElFTnZiblJsYm5RZ1UybG5ibWx1WnpCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkpoNkNtdkxVQmdGRk5VMHZVS2xPVnRFNmRqZDE3TDVTdXdYMExlbUZpc0JNM2RrZC8zY3lqeEZBM1FvNVM0NmZYMC9paFkwVlo3bWZiOUtGNzAzdDVPaldEQldNQTRHQTFVZER3RUIvd1FFQXdJSGdEQVZCZ05WSFNVRURqQU1CZ29yQmdFRUFZUG9YZ0lCTUF3R0ExVWRFd0VCL3dRQ01BQXdId1lEVlIwakJCZ3dGb0FVemxIaUJJRk9aRnNqK09QRXo1bytuTUhYWE1Jd0NnWUlLb1pJemowRUF3TURad0F3WkFJd01YTWRGSjRCZXRMTFZZN09SdUU5bm9xYmJBWk9abi9hQXJYeVR3RkFaZktyUHp4RjJ2UG9KTmYxK1VDZGcxWEdBakJ3WDF6ZDlXR3FZa3FtTDVTRnF3MVF5U2pyMXpKZnBKTTkrMXJkRHdTUExNT1BPakt1aVhqb1UvcFVVZUc5UndtaFkzQmhaRmtObmdBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFQWllRRmVaQjJjenBqcjdQVDkycHFUODBOeDJ0eDJUd0t5RklKekthdmRmMGI4clNoSG9Hem5uNENrUDk0Ry9SejZLeElnMkpwNlBjTlZrSHJ5d2RRR0IxYzA9PC9jMnBhOm1hbmlmZXN0PjwvbWV0YWRhdGE+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMkI1QkQwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMEYyQTY2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZykiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAgMC4wKSBzY2FsZSgxLjApIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cmVjdCB4PSIxNTAiIHk9Ijk2IiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjMyMCIgcng9IjgiLz48cGF0aCBkPSJNMTUwIDI1Nkg0MDAiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNTYiIHI9IjQ0Ii8+CjxyZWN0IHg9IjIxNSIgeT0iOTYiIHdpZHRoPSIxMjAiIGhlaWdodD0iNTgiLz48cmVjdCB4PSIyMTUiIHk9IjM1OCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI1OCIvPjwvZz4KPHJlY3QgeD0iOTYiIHk9Ijk2IiB3aWR0aD0iMjIiIGhlaWdodD0iMzIwIiByeD0iMTEiIGZpbGw9IiNGMkI3MDUiLz48L2c+PC9zdmc+';
+
+/* Animierte Symbole (05.11.2026): Die Symbole sind in Teile gegliedert (g.a1, g.a2 …),
+   die in den Kacheln einzeln bewegt werden (CSS in x_css.css, Abschnitt "Bewegte Teile").
+   Ohne Animation (Druck, Kopfzeile, Glücksrad) sehen sie aus wie bisher.
+   Elemente mit class="sl" sind Hilfslinien, die nur während der Animation sichtbar werden. */
+Object.assign(ICONS,{
+ fb:'<g class="a1"><circle cx="24" cy="24" r="17"/><path d="M24 16l6.6 4.8-2.5 7.8h-8.2l-2.5-7.8z" fill="currentColor" stroke="none"/><path d="M24 16V7.5M30.6 20.8l7.8-2.7M28.1 28.6l4.8 6.8M19.9 28.6l-4.8 6.8M17.4 20.8l-7.8-2.7"/></g>',
+ bb:'<g class="a1"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7v34M12 12c5.5 5.5 5.5 18.5 0 24M36 12c-5.5 5.5-5.5 18.5 0 24"/></g>',
+ vb:'<g class="a1"><circle cx="24" cy="24" r="17"/><path d="M24 7c-3 7-3 14 0 17M24 24c7 2 13 6 15 11M24 24c-6 4-13 5-17 3M14 10c6 2 10 7 10 14M39 18c-6-1-11 1-15 6M15 38c1-5 4-10 9-14"/></g>',
+ hb:'<g class="a1"><circle cx="28" cy="18" r="10"/><path d="M22 12c3 2.5 9 2.5 12 0M20.5 22c4 2.5 11 2.5 15 0"/></g><g class="a2"><path d="M8 40c2-6 5-9 9-10l3-6c.8-1.6 3-1.2 3 .6V30l5-1.5c1.6-.4 2.6 1.6 1.3 2.6L23 36c-2.6 2.2-6 4-9.5 4.4"/></g>',
+ bm:'<g class="a1"><path d="M17 40l-6-15 5-2 6 15M11 25l-3-14 6 9M16 23l1-15 3 14M22 38l3-16 2 13"/><circle cx="19" cy="40.5" r="3.5" fill="currentColor" stroke="none"/></g><g class="a2"><path d="M28 6c7 0 12 4.5 12 10s-5 9-12 9-11-4-11-9 4-10 11-10zM34 24l6 16"/><path d="M21 13h17M20 18h20M24 8v15M29 6.5v18M34 7.5v16" stroke-width="1.4"/></g>',
+ la:'<path class="sl" d="M3 17h7M2 23h6M4 29h6" stroke-width="1.8"/><g class="a1"><circle cx="30" cy="9" r="4"/><path d="M27 15l-6 10 7 5-3 11M21 25l-9 3M27 15l7 6 6-1M28 30l9 1 2 7"/></g><path d="M4 41h40" stroke-width="2"/>',
+ sw:'<circle cx="35" cy="17" r="4"/><path d="M8 26l9-6 9 4 6-3"/><g class="a1"><path d="M17 20l7-7 7 1"/></g><g class="a2"><path d="M4 33c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3"/></g><g class="a3"><path d="M4 40c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3"/></g>',
+ tu:'<g class="a1"><path d="M12 4v10M36 4v10"/><circle cx="12" cy="17" r="3.5"/><circle cx="36" cy="17" r="3.5"/><path d="M15.5 17H20l4 4 4-4h4.5"/><circle cx="24" cy="26" r="3.6"/><path d="M24 21v-4M24 29.6v5.4l-5 7M24 35l5 7"/></g>',
+ ta:'<g class="a1"><circle cx="22" cy="8" r="4"/><path d="M22 12v13l-8 15M22 25l10 7 5-3M22 15l-10-5M22 15l12-6"/></g><g class="a2"><path d="M38 6v12"/><circle cx="35.5" cy="18.5" r="2.6" fill="currentColor" stroke="none"/><path d="M38 6l5 2v4l-5-2"/></g>',
+ fi:'<circle cx="13" cy="8" r="4"/><path d="M13 12v16M13 28l-5 13M13 28l5 13M13 15l7 9"/><g class="a1"><path d="M20 24h9"/><path d="M30 17.5v13" stroke-width="2.6"/><rect x="27.5" y="14" width="5" height="5" rx="1.2"/><rect x="27.5" y="29" width="5" height="5" rx="1.2"/></g>',
+ au:'<path d="M24 41S7 31 7 18.5C7 12 11.5 8 16.5 8c3.5 0 6 2 7.5 4.5C25.5 10 28 8 31.5 8 36.5 8 41 12 41 18.5 41 31 24 41 24 41z"/><path class="a1" d="M10 24h8l3-6 4 11 3-5h10"/>',
+ rk:'<g class="a1"><circle cx="14" cy="9" r="4"/><path d="M14 13l3 12-4 15M17 25l5 15M14 16l10 4"/></g><g class="a2"><circle cx="34" cy="9" r="4"/><path d="M34 13l-3 12 4 15M31 25l-5 15M34 16l-10 4"/></g><path d="M19 27h10" stroke-width="3"/>',
+ uf:'<g class="a1"><ellipse cx="24" cy="22" rx="18" ry="8"/><ellipse cx="24" cy="21" rx="10" ry="3.6"/><path d="M6 22v3c0 4.4 8 8 18 8s18-3.6 18-8v-3"/></g><path class="a2" d="M4 40c6-3 12-3 18 0" stroke-dasharray="3 3"/>',
+ ks:'<circle cx="16" cy="12" r="4"/><path d="M14 17l-4 9 6 4-3 10M10 26l-5 3"/><g class="a2"><path d="M14 17l8 5 6-3"/></g><g class="a1"><circle cx="36" cy="30" r="7"/><path d="M30 26c4 2 8 2 12 0M30 34c4-2 8-2 12 0"/></g>',
+ sf:'<g class="a1"><circle cx="30" cy="8" r="4"/><path d="M28 13l-6 10 6 6-4 9M22 23l-8 2M28 14l8 5 4 8"/><path d="M14 25l-4 16M40 27l2 14" stroke-width="1.6"/></g><path d="M6 36l36 8" stroke-width="2.6"/>',
+ rf:'<g class="a1"><circle cx="12" cy="33" r="8"/><path d="M12 26v14M5 33h14" stroke-width="1.3"/></g><g class="a2"><circle cx="36" cy="33" r="8"/><path d="M36 26v14M29 33h14" stroke-width="1.3"/></g><g class="a3"><path d="M12 33l9-14h12l3 14M21 19l-3-6h-4M33 19l2-6h5M21 19l6 14"/></g>',
+ fl:'<g class="a2"><path d="M31 4L17 36c-1.5 3.5 1 6 4.5 5L29 39"/></g><g class="a1"><circle cx="36" cy="37" r="5.5"/><circle cx="34.5" cy="35.5" r="1" fill="currentColor" stroke="none"/><circle cx="37.5" cy="38.5" r="1" fill="currentColor" stroke="none"/><circle cx="37.5" cy="35" r="1" fill="currentColor" stroke="none"/></g>',
+ kb:'<path d="M20 44V6M20 11h4"/><path d="M24 7h14v10H24z"/><path d="M28 7v10M33 7v10" stroke-width="1.4"/><circle class="a1" cx="10" cy="31" r="6"/>',
+ tc:'<g class="a2"><path d="M12 38l7-28h15l-7 28z"/><path d="M15.5 24h15M22.5 10l-3 28M28.5 10l-3 28" stroke-width="1.4"/></g><path d="M12 38l-3 6M27 38l3 6"/><circle class="a1" cx="39" cy="34" r="5"/>',
+ bs:'<g class="a2"><path d="M9 42l-2-2 25-27c2-2 6-2 7.5 0s1.5 5-.5 7z"/><path d="M6 43l4-4"/></g><g class="a1"><circle cx="38" cy="38" r="5.5"/><path d="M35 34.5c1.5 2 1.5 5 0 7M41 34.5c-1.5 2-1.5 5 0 7" stroke-width="1.3"/></g>',
+ bt:'<path d="M10 9c8 3 20 3 28 0v15c0 9-6 16-14 16S10 33 10 24z"/><g class="a1"><path d="M16 20c2-2 5-2 7 0M25 20c2-2 5-2 7 0"/></g><g class="a2"><path d="M18 29c4 3 8 3 12 0"/></g>',
+ hk:'<g class="a2"><path d="M14 6l14 28c2 5 9 6 12 2"/><path d="M12 6h6" stroke-width="3"/></g><circle class="a1" cx="30" cy="42" r="3.5" fill="currentColor" stroke="none"/><path d="M4 42h12"/>',
+ tt:'<g class="a2"><circle cx="17" cy="17" r="10"/><path d="M24 24l8 8" stroke-width="5"/></g><path d="M6 40h36M24 40v-6"/><circle class="a1" cx="38" cy="12" r="3" fill="currentColor" stroke="none"/>',
+ tn:'<g class="a2"><ellipse cx="18" cy="16" rx="10" ry="12" transform="rotate(-30 18 16)"/><path d="M12 8l12 16M10 16l14-6M14 22l12-6" stroke-width="1.3"/><path d="M24 26l12 14" stroke-width="4"/></g><g class="a1"><circle cx="38" cy="12" r="4"/><path d="M35 9c2 2 3 4 2 7" stroke-width="1.4"/></g>',
+ kt:'<rect x="30" y="4" width="14" height="40" rx="2"/><circle cx="33" cy="9" r="1.6" fill="currentColor" stroke="none"/><circle cx="33" cy="24" r="1.6" fill="currentColor" stroke="none"/><circle cx="33" cy="40" r="1.6" fill="currentColor" stroke="none"/><g class="a1"><circle cx="18" cy="12" r="4"/><path d="M19 17l5 10-4 8 4 7M24 27l6-3M19 17l11-9M22 24l8 4"/></g>',
+ th:'<path d="M24 12c-4-3-10-4-16-3v27c6-1 12 0 16 3 4-3 10-4 16-3V9c-6-1-12 0-16 3z"/><path d="M24 12v27"/><path d="M12 17c3-.4 6 0 8 1M12 23c3-.4 6 0 8 1M28 18c2-1 5-1.4 8-1M28 24c2-1 5-1.4 8-1" stroke-width="1.8"/><path class="sl a1" d="M24 12c4-3 10-4 16-3v27c-6-1-12 0-16 3z" fill="var(--surface,#fff)"/>',
+ rst:'<rect x="8" y="6" width="32" height="36" rx="5"/><path class="a1" d="M15 34V26" stroke-width="3.2"/><path class="a2" d="M22 34V18" stroke-width="3.2"/><path class="a3" d="M29 34v-11" stroke-width="3.2"/><path class="a4" d="M36 34V14" stroke-width="3.2"/><path d="M14 12h12" stroke-width="2"/>',
+ rsr:'<g class="a1"><circle cx="18" cy="28" r="11"/><circle cx="18" cy="28" r="4" fill="currentColor" stroke="none"/><path d="M26 20l12-6 3 6-12 6"/></g><path class="a2" d="M33 8c2 1 3 3 3 5"/><path class="sl a3" d="M38 4c3 1.5 4.5 4.5 4.5 8"/>',
+ rtp:'<path d="M4 8h10v12H4M14 14h7M4 28h10v12H4M14 34h7M21 14v20M21 24h7"/><g class="a1"><path d="M31 16h12v6a6 6 0 0 1-12 0z"/><path d="M37 28v5M33 35h8"/></g><path class="sl a2" d="M37 7v4M30 10l2 2M44 10l-2 2" stroke-width="1.6"/>',
+ zz:'<g class="a1"><rect x="8" y="8" width="32" height="32" rx="7"/><circle cx="17" cy="17" r="2.6" fill="currentColor" stroke="none"/><circle cx="31" cy="17" r="2.6" fill="currentColor" stroke="none"/><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"/><circle cx="17" cy="31" r="2.6" fill="currentColor" stroke="none"/><circle cx="31" cy="31" r="2.6" fill="currentColor" stroke="none"/></g>',
+ rzn:'<circle cx="24" cy="27" r="15"/><path class="a1" d="M24 27V17"/><path d="M24 27l6 4"/><g class="a2"><path d="M20 6h8M24 6v6"/></g><path d="M37 13l3-3"/>',
+ raw:'<g class="a0"><circle cx="14" cy="10" r="4"/><path d="M14 15v13"/><path class="a1" d="M14 19l-7-5"/><path class="a2" d="M14 19l7-5"/><path class="a3" d="M14 28l-5 12"/><path class="a4" d="M14 28l5 12"/></g><path class="a5" d="M30 16c4 0 7 3 7 7M30 10c7 0 13 6 13 13M30 22c1 0 1 1 1 1"/>'
+});
 </script>
 <script>
 (function(){
