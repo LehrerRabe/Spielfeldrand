@@ -372,6 +372,101 @@ table.rub tr.grp td{background:var(--accent-soft);font-weight:800;color:var(--ac
 .pcards{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
 .pcard{border:1px solid #9AA8AE;border-radius:3mm;padding:3mm;break-inside:avoid;font-size:9.5pt}.pcard small{color:#55637A}.pcard b{display:block;font-size:11pt;margin:1mm 0}.pcard p{margin:1mm 0}
 @media (max-width:560px){.seg.modes{grid-template-columns:1fr 1fr}.zclock .clockt.big{font-size:3.4rem}table.rub td.rc,table.rub th.lvh{width:40px}.rbtn{width:34px;height:34px}}
+
+.tile.th b{hyphens:auto;-webkit-hyphens:auto}
+.meldrow{margin-top:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.meldkat{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;width:100%;text-align:left}
+.meldkat label{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;font-weight:700}
+.meldkat label:has(input:checked){border-color:var(--court);background:var(--accent-soft)}
+.meldkat input{width:20px;height:20px;accent-color:var(--court);flex:none}
+.meldlist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.meldlist li{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px}
+.meldlist li>div:first-child{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}
+.meldcard{display:grid;gap:8px}
+/* ===== Gestaltung 04.11.2026 ===== */
+.logoh{display:flex;align-items:center;gap:14px}
+.logoh .logo{width:56px;height:56px;border-radius:14px;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 8px 18px -8px rgba(0,0,0,.5)}
+@media (max-width:560px){.logoh .logo{width:42px;height:42px;border-radius:11px}}
+header.top.tinted .hrow .sicon{color:#FFFFFF}
+/* Kacheln: Farbrand wie im Glücksrad */
+.tile{box-shadow:inset 6px 0 0 var(--tone,transparent);padding-left:18px}
+.tile:hover{transform:translateY(-1px)}
+/* Fortschritt */
+.prog{position:sticky;top:0;z-index:6;margin:-14px 0 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding:10px 0 8px}
+.prog-in{padding-right:58px;display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.9rem;color:var(--muted);margin-bottom:6px}
+.prog-track{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.prog-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--court-green),#5BC48A);transition:width .4s ease}
+.prog.full .prog-txt{color:var(--court-green)}
+/* Geschafft */
+.yay{--yay:var(--court);display:flex;gap:16px;align-items:center;background:var(--yay);color:#FFFFFF;border-radius:18px;padding:18px 20px;animation:yayIn .6s cubic-bezier(.2,1.4,.4,1) both}
+.yay-ic{width:58px;height:58px;flex:none;color:var(--signal);animation:yayIc 1.2s ease .3s both}
+.yay-t{display:block;font-family:var(--display);font-weight:900;font-size:2.1rem;line-height:1}
+.yay-s{display:block;margin-top:4px;opacity:.9}
+.result.pop{animation:yayIn .5s ease .25s both}
+@keyframes yayIn{from{opacity:0;transform:scale(.85) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes yayIc{0%{transform:rotate(0) scale(.6)}40%{transform:rotate(-14deg) scale(1.15)}70%{transform:rotate(10deg)}100%{transform:none}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+/* Startseite */
+.hello{max-width:620px;margin:10px auto 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hello-icons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:4px}
+.hello-icons span{display:inline-flex;width:48px;height:48px;border-radius:14px;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);animation:hop 3.6s ease-in-out calc(var(--i)*.18s) infinite}
+.hello-icons span:nth-child(5n+1){--c:var(--bf-spiel)}.hello-icons span:nth-child(5n+2){--c:var(--bf-wasser)}.hello-icons span:nth-child(5n+3){--c:var(--bf-la)}.hello-icons span:nth-child(5n+4){--c:var(--bf-turnen)}.hello-icons span:nth-child(5n){--c:var(--bf-tanz)}
+.hello-icons .sicon{width:30px;height:30px;color:inherit}
+@keyframes hop{0%,60%,100%{transform:none}20%{transform:translateY(-9px)}35%{transform:translateY(0) scaleY(.92)}45%{transform:none}}
+.hello-h{font-size:2.2rem;line-height:1.05}
+.hello-p{color:var(--muted);font-size:1.08rem;max-width:520px}
+.codecard{width:100%;display:flex;flex-direction:column;gap:12px;text-align:left;padding:22px;margin-top:6px}
+.codecard label{font-weight:800}
+.codecard input{font-family:var(--display);font-size:2rem;font-weight:800;letter-spacing:.06em;text-align:center;padding:14px;text-transform:uppercase}
+.codecard input::placeholder{letter-spacing:.02em;font-size:1.4rem;font-weight:600;opacity:.55}
+.codecard input.ok{border-color:var(--court-green);box-shadow:0 0 0 3px color-mix(in srgb,var(--court-green) 25%,transparent)}
+.codehint{font-size:.92rem;color:var(--muted);text-align:center;min-height:1.4em}
+.codehint.ok{color:var(--court-green)}
+.note.bad{color:var(--bad);text-align:center}
+/* Glücksrad */
+.spinrow{display:flex;gap:10px;width:100%;max-width:520px;justify-content:center}
+.spinrow #spin{flex:1}
+.sndbtn{flex:none}
+#out{width:100%;max-width:560px}
+.wheelhit{background:var(--wc);color:var(--wt);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;align-items:center;gap:8px;animation:yayIn .6s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
+.wheelhit h2{color:inherit;font-size:2.6rem;line-height:1}
+.wheelhit p{opacity:.92}
+.wh-ey{display:inline-flex;align-items:center;gap:8px;font-weight:800;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px 4px 6px}
+.wh-ey .sicon{width:26px;height:26px;color:inherit}
+.wh-lbl{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;opacity:.8;font-weight:700}
+.wheelhit .btn{margin-top:8px;background:#FFFFFF;color:#15212A;border-color:#FFFFFF;min-width:220px}
+/* Animierte Sport-Symbole in den Kacheln */
+.sicon .ig{transform-box:view-box;transform-origin:50% 50%}
+.tile .sicon .ig{animation:var(--ani,icTilt) 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.grid>.tile:nth-child(6n+2){--d:.8s}.grid>.tile:nth-child(6n+3){--d:1.6s}.grid>.tile:nth-child(6n+4){--d:2.4s}.grid>.tile:nth-child(6n+5){--d:3.2s}.grid>.tile:nth-child(6n){--d:4s}
+.tile[aria-pressed="true"] .sicon .ig{animation-duration:2.5s}
+.tile:active .sicon .ig{animation-duration:1s}
+[data-ic=fb],[data-ic=bb],[data-ic=vb]{--ani:icSpin}
+[data-ic=hb],[data-ic=kb],[data-ic=tc],[data-ic=ks]{--ani:icBounce}
+[data-ic=bm],[data-ic=tt],[data-ic=tn],[data-ic=fl],[data-ic=hk],[data-ic=bs],[data-ic=rsr]{--ani:icSwing}
+[data-ic=la],[data-ic=sf],[data-ic=rf]{--ani:icRun}
+[data-ic=sw]{--ani:icWave}
+[data-ic=uf]{--ani:icFly}
+[data-ic=fi],[data-ic=tu],[data-ic=kt]{--ani:icLift}
+[data-ic=au],[data-ic=raw]{--ani:icPulse}
+[data-ic=rk],[data-ic=zz]{--ani:icShake}
+[data-ic=ta],[data-ic=bt]{--ani:icSway}
+@keyframes icSpin{0%{transform:none}22%{transform:rotate(360deg)}100%{transform:rotate(360deg)}}
+@keyframes icBounce{0%,30%,100%{transform:none}8%{transform:translateY(-6px)}16%{transform:translateY(0) scale(1.05,.95)}22%{transform:translateY(-3px)}}
+@keyframes icSwing{0%,30%,100%{transform:none}8%{transform:rotate(-16deg)}18%{transform:rotate(12deg)}25%{transform:rotate(-4deg)}}
+@keyframes icRun{0%,32%,100%{transform:none}10%{transform:translateX(5px) skewX(-6deg)}20%{transform:translateX(-3px)}}
+@keyframes icWave{0%,36%,100%{transform:none}9%{transform:translate(3px,-2px)}18%{transform:translate(-2px,2px)}27%{transform:translate(2px,-1px)}}
+@keyframes icFly{0%,34%,100%{transform:none}12%{transform:translate(6px,-5px) rotate(-12deg)}24%{transform:translate(-2px,1px) rotate(4deg)}}
+@keyframes icLift{0%,30%,100%{transform:none}10%{transform:translateY(-5px)}20%{transform:translateY(0)}}
+@keyframes icPulse{0%,30%,100%{transform:none}6%{transform:scale(1.14)}12%{transform:scale(.98)}18%{transform:scale(1.1)}24%{transform:none}}
+@keyframes icShake{0%,28%,100%{transform:none}5%{transform:translateX(-3px) rotate(-5deg)}10%{transform:translateX(3px) rotate(5deg)}15%{transform:translateX(-2px)}20%{transform:translateX(2px)}}
+@keyframes icSway{0%,34%,100%{transform:none}10%{transform:rotate(-9deg)}22%{transform:rotate(7deg)}}
+@keyframes icTilt{0%,30%,100%{transform:none}10%{transform:rotate(-8deg) scale(1.06)}20%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.sicon .ig,.hello-icons span{animation:none!important}}
+.codecard input::placeholder{text-transform:none}
 </style>
 </head>
 <body>
@@ -4903,7 +4998,7 @@ rsr:'<circle cx="18" cy="28" r="11"/><circle cx="18" cy="28" r="4" fill="current
 rtp:'<path d="M4 8h10v12H4M14 14h7M4 28h10v12H4M14 34h7M21 14v20M21 24h7"/><path d="M31 16h12v6a6 6 0 0 1-12 0z"/><path d="M37 28v5M33 35h8"/>',
 zz:'<rect x="8" y="8" width="32" height="32" rx="7"/><circle cx="17" cy="17" r="2.6" fill="currentColor" stroke="none"/><circle cx="31" cy="17" r="2.6" fill="currentColor" stroke="none"/><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"/><circle cx="17" cy="31" r="2.6" fill="currentColor" stroke="none"/><circle cx="31" cy="31" r="2.6" fill="currentColor" stroke="none"/>'
 };
-const sportIcon=(id,cls='sicon')=>`<svg class="${cls}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id]||(/^i[a-f]\d$/.test(id)?ICONS.th:'')}</svg>`;
+const sportIcon=(id,cls='sicon')=>`<svg class="${cls}" data-ic="${id}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ig">${ICONS[id]||(/^i[a-f]\d$/.test(id)?ICONS.th:'')}</g></svg>`;
 
 
 
@@ -5273,6 +5368,9 @@ Object.assign(EN,{
 'Die Lösungswege stehen jetzt unter jeder Aufgabe.':'The worked solutions are now shown below each task.'
 });
 EN_RX.unshift([/^(\d+) von (\d+) Rechnungen richtig$/,(m,a,b)=>`${a} of ${b} calculations correct`],[/^(\d+) von (\d+) Kriterien bewertet – nicht bewertete Kriterien zählen nicht mit\.$/,(m,a,b)=>`${a} of ${b} criteria rated – unrated criteria are not counted.`],[/^Inhaltsfeld ([a-f])$/,(m,a)=>`Content area ${a}`],[/^Abschnitt (\d+)$/,(m,a)=>`Section ${a}`]);
+
+/* App-Logo (aus App/icon.svg) */
+const LOGO_SRC='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxtZXRhZGF0YT48YzJwYTptYW5pZmVzdD5BQUFXZ21wMWJXSUFBQUFlYW5WdFpHTXljR0VBRVFBUWdBQUFxZ0E0bTNFRFl6SndZUUFBQUJaY2FuVnRZZ0FBQUVkcWRXMWtZekp0WVFBUkFCQ0FBQUNxQURpYmNRTjFjbTQ2WXpKd1lUbzFOalJpTXpKbE5pMDJaamcyTFRSak5tWXRZVEV6WXkxalpHWmlPR1l5WkRKa01XUUFBQUFEbDJwMWJXSUFBQUFwYW5WdFpHTXlZWE1BRVFBUWdBQUFxZ0E0bTNFRFl6SndZUzVoYzNObGNuUnBiMjV6QUFBQUFMeHFkVzFpQUFBQVJHcDFiV1JqWW05eUFCRUFFSUFBQUtvQU9KdHhFMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNd0FBQUFBWVl6SnphQ0tBMW5TV3VOUTZHZnJaeVRxL1hVOEFBQUJ3WTJKdmNxTnBaR002Wm05eWJXRjBiV2x0WVdkbEwzTjJaeXQ0Yld4cWFXNXpkR0Z1WTJWSlJIZ3NlRzF3T21scFpEcG1OV0V6TVRsa09DMWtaREJpTFRReVkyRXRPVFl5WWkxalpUaGhPRGxpTlRWaVlUTnNjbVZzWVhScGIyNXphR2x3YUhCaGNtVnVkRTltQUFBQjRtcDFiV0lBQUFCQmFuVnRaR05pYjNJQUVRQVFnQUFBcWdBNG0zRVRZekp3WVM1aFkzUnBiMjV6TG5ZeUFBQUFBQmhqTW5Ob3hmQ08vNk5SdDVubURjZWZSd3lFUUFBQUFabGpZbTl5b21kaFkzUnBiMjV6Z3FKbVlXTjBhVzl1YTJNeWNHRXViM0JsYm1Wa2FuQmhjbUZ0WlhSbGNuT2hhMmx1WjNKbFpHbGxiblJ6Z2FKamRYSnNlQzF6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtbHVaM0psWkdsbGJuUXVkak5rYUdGemFGZ2drRm4yNWpYaHVKQ2dhTzlicVdkVWZ2WTV6NHBpWG11U1lWbEdsM2x3UC9Ha1ptRmpkR2x2Ym5nZFkyOXRMbUZ1ZEdoeWIzQnBZeTVqYkdGMVpHVXVjSEp2ZG1sa1pXUnFjR0Z5WVcxbGRHVnljNkY0SDJOdmJTNWhiblJvY205d2FXTXViM0pwWjJsdUxXTnZibVpwWkdWdVkyVm5kVzVyYm05M2JtdGtaWE5qY21sd2RHbHZibmhtUTJ4aGRXUmxJSEJ5YjNacFpHVmtJSFJvYVhNZ1ptbHNaU0JoZENCMGFHVWdjbVZ4ZFdWemRDQnZaaUJoSUhWelpYSWdZVzVrSUcxaGVTQm9ZWFpsSUdOeVpXRjBaV1FnYjNJZ2JXOWthV1pwWldRZ2RHaGxJR1pwYkdVZ1kyOXVkR1Z1ZEhNdWJYTnZablIzWVhKbFFXZGxiblNoWkc1aGJXVm1RMnhoZFdSbGNtRnNiRUZqZEdsdmJuTkpibU5zZFdSbFpQVUFBQURJYW5WdFlnQUFBRUJxZFcxa1kySnZjZ0FSQUJDQUFBQ3FBRGliY1JOak1uQmhMbWhoYzJndVpHRjBZUUFBQUFBWVl6SnphTzBUTmpPQ2drdG8yKzFWN3VtWFAwSUFBQUNBWTJKdmNxVmpZV3huWm5Ob1lUSTFObU53WVdSTkFBQUFBQUFBQUFBQUFBQUFBR1JvWVhOb1dDQllxcU5RVWxici92Z2t6dFVhK21IOVhnN0w1a1lYdGFVWE1wc2FVRXkxWldSdVlXMWxibXAxYldKbUlHMWhibWxtWlhOMGFtVjRZMngxYzJsdmJuT0JvbVZ6ZEdGeWRCaDlabXhsYm1kMGFCa2VCQUFBQWo1cWRXMWlBQUFBSjJwMWJXUmpNbU5zQUJFQUVJQUFBS29BT0p0eEEyTXljR0V1WTJ4aGFXMHVkaklBQUFBQ0QyTmliM0tsWTJGc1oyWnphR0V5TlRacGMybG5ibUYwZFhKbGVFMXpaV3htSTJwMWJXSm1QUzlqTW5CaEwzVnlianBqTW5CaE9qVTJOR0l6TW1VMkxUWm1PRFl0TkdNMlppMWhNVE5qTFdOa1ptSTRaakprTW1ReFpDOWpNbkJoTG5OcFoyNWhkSFZ5WldwcGJuTjBZVzVqWlVsRWVDeDRiWEE2YVdsa09qZ3lZbUl6TWpFM0xXVmxZek10TkRjek5DMWhOekJoTFRRNU5UZzBOemxpWVRrNE5YSmpjbVZoZEdWa1gyRnpjMlZ5ZEdsdmJuT0RvbU4xY214NExYTmxiR1lqYW5WdFltWTlZekp3WVM1aGMzTmxjblJwYjI1ekwyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk0yUm9ZWE5vV0NDUVdmYm1OZUc0a0tCbzcxdXBaMVIrOWpuUGltSmVhNUpoV1VhWGVYQS84YUpqZFhKc2VDcHpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1GamRHbHZibk11ZGpKa2FHRnphRmdnN3B0U0RqN3NNcDUvUE9QRmNBUWZ3SDRZVlBXTVRDTHBReTVBN2c0RUtTNmlZM1Z5YkhncGMyVnNaaU5xZFcxaVpqMWpNbkJoTG1GemMyVnlkR2x2Ym5Ndll6SndZUzVvWVhOb0xtUmhkR0ZrYUdGemFGZ2dZekhDMHQrc1QwSkpodU8yK1dWcTg3cEZqWXppT28wUEh2bTdUS2laRzdOMFkyeGhhVzFmWjJWdVpYSmhkRzl5WDJsdVptK2paRzVoYldWdlFXNTBhSEp2Y0dsaklFWnBiR1Z6WjNabGNuTnBiMjVsTVM0d0xqQnJjM0JsWTFabGNuTnBiMjVsTWk0MExqQUFBQkE0YW5WdFlnQUFBQ2hxZFcxa1l6Smpjd0FSQUJDQUFBQ3FBRGliY1FOak1uQmhMbk5wWjI1aGRIVnlaUUFBQUJBSVkySnZjdEtFV1FJU29nRW1HQ0ZaQWdvd2dnSUdNSUlCamFBREFnRUNBaFJBNWFBSzdzSTUwTDY0Zy9vR1FnVTlaMVVUQURBS0JnZ3Foa2pPUFFRREF6QkpNUmN3RlFZRFZRUUtFdzVCYm5Sb2NtOXdhV01zSUZCQ1F6RXVNQ3dHQTFVRUF4TWxRVzUwYUhKdmNHbGpJRU52Ym5SbGJuUWdRM0psWkdWdWRHbGhiSE1nVW05dmRDQkRRVEFlRncweU5qQTRNRGN4T0RRek5UWmFGdzB5T0RBNE1EWXhPVFF6TlRaYU1FUXhGekFWQmdOVkJBb1REa0Z1ZEdoeWIzQnBZeXdnVUVKRE1Ta3dKd1lEVlFRREV5QkJiblJvY205d2FXTWdRMnhoZFdSbElFTnZiblJsYm5RZ1UybG5ibWx1WnpCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkpoNkNtdkxVQmdGRk5VMHZVS2xPVnRFNmRqZDE3TDVTdXdYMExlbUZpc0JNM2RrZC8zY3lqeEZBM1FvNVM0NmZYMC9paFkwVlo3bWZiOUtGNzAzdDVPaldEQldNQTRHQTFVZER3RUIvd1FFQXdJSGdEQVZCZ05WSFNVRURqQU1CZ29yQmdFRUFZUG9YZ0lCTUF3R0ExVWRFd0VCL3dRQ01BQXdId1lEVlIwakJCZ3dGb0FVemxIaUJJRk9aRnNqK09QRXo1bytuTUhYWE1Jd0NnWUlLb1pJemowRUF3TURad0F3WkFJd01YTWRGSjRCZXRMTFZZN09SdUU5bm9xYmJBWk9abi9hQXJYeVR3RkFaZktyUHp4RjJ2UG9KTmYxK1VDZGcxWEdBakJ3WDF6ZDlXR3FZa3FtTDVTRnF3MVF5U2pyMXpKZnBKTTkrMXJkRHdTUExNT1BPakt1aVhqb1UvcFVVZUc5UndtaFkzQmhaRmtObmdBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFQWllRRmVaQjJjenBqcjdQVDkycHFUODBOeDJ0eDJUd0t5RklKekthdmRmMGI4clNoSG9Hem5uNENrUDk0Ry9SejZLeElnMkpwNlBjTlZrSHJ5d2RRR0IxYzA9PC9jMnBhOm1hbmlmZXN0PjwvbWV0YWRhdGE+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMkI1QkQwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMEYyQTY2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZykiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAgMC4wKSBzY2FsZSgxLjApIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cmVjdCB4PSIxNTAiIHk9Ijk2IiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjMyMCIgcng9IjgiLz48cGF0aCBkPSJNMTUwIDI1Nkg0MDAiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSIyNTYiIHI9IjQ0Ii8+CjxyZWN0IHg9IjIxNSIgeT0iOTYiIHdpZHRoPSIxMjAiIGhlaWdodD0iNTgiLz48cmVjdCB4PSIyMTUiIHk9IjM1OCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI1OCIvPjwvZz4KPHJlY3QgeD0iOTYiIHk9Ijk2IiB3aWR0aD0iMjIiIGhlaWdodD0iMzIwIiByeD0iMTEiIGZpbGw9IiNGMkI3MDUiLz48L2c+PC9zdmc+';
 </script>
 <script>
 (function(){
@@ -5433,14 +5531,15 @@ function route(){
   if(h==='start'){ renderCodeEntry(); return; }
   try{ speechSynthesis.cancel(); }catch(e){}
   const raw=location.hash.slice(1);
+  if(/^m=/.test(raw)){ renderMeldEmpfang(raw.slice(2)); return; }
   if(/^a=/.test(raw)){ renderCustom(raw.slice(2)); return; }
   if(/^pa=/.test(raw)){ renderCustom(raw.slice(3),true); return; }
   const c=parseCode(h); FOCUS=c&&c.focus!=null?c.focus:null;
   if(c&&c.print){ renderPrint(c); return; }
-  if(c&&c.wheel){ renderWheel(c); return; }
-  if(c&&c.txt){ renderStation(c); enhance(sportById(c.sport)); return; }
-  if(c&&c.role){ renderRole(c); return; }
-  if(c){ renderTask(c); enhance(sportById(c.sport)); return; }
+  if(c&&c.wheel){ renderWheel(c); studentDecor(); return; }
+  if(c&&c.txt){ renderStation(c); enhance(sportById(c.sport)); studentDecor(); return; }
+  if(c&&c.role){ renderRole(c); studentDecor(); return; }
+  if(c){ renderTask(c); enhance(sportById(c.sport)); studentDecor(); return; }
   if(sess.get('ok')==='1') renderTeacher(); else renderLock();
 }
 window.addEventListener('hashchange',()=>{
@@ -5452,7 +5551,7 @@ const linesHtml=()=>'';
 /* ---------- Passwort ---------- */
 function renderLock(){
  
-  $('#app').innerHTML=`<header class="top"><div class="brand"><h1>Spielfeldrand</h1><p class="sub">Aufgaben für alle, die heute nicht mitmachen können</p></div></header>
+  $('#app').innerHTML=`<header class="top"><div class="brand">${brandH1()}<p class="sub">Aufgaben für alle, die heute nicht mitmachen können</p></div></header>
    <form class="card lock" id="lf"><label for="pw">Passwort für die Lehrkraft-Ansicht</label>
     <input type="password" id="pw" autocomplete="current-password">
     <p class="note" id="pwerr" hidden>Das Passwort stimmt nicht. Prüfe Groß- und Kleinschreibung.</p>
@@ -5473,15 +5572,15 @@ function renderTeacher(){
   if(T.type!=='zz'&&!typesFor(selSp,T.lv).some(t=>t.id===T.type)) T.type='lt';
   const SHY={'Leichtathletik':'Leicht\u00ADathletik','Schwimmen':'Schwim\u00ADmen','Tischtennis':'Tisch\u00ADtennis','Bewegungstheater':'Bewegungs\u00ADtheater','Skifahren':'Ski\u00ADfahren','Radfahren':'Rad\u00ADfahren','Tchoukball':'Tchouk\u00ADball'};
   const sTile=s=>`<button class="tile" style="--tone:${TONE(s.bf)}" data-sport="${s.id}" aria-pressed="${T.sport===s.id}"><span class="tname">${sportIcon(s.id)}<b>${esc(SHY[s.name]||s.name)}</b></span><small>${esc(s.bf)}</small></button>`;
-  const thTile=t=>`<button class="tile" style="--tone:var(--accent)" data-sport="${t.id}" aria-pressed="${T.sport===t.id}"><span class="tname">${sportIcon(t.id)}<b>${esc(t.name)}</b></span><small>${t.lk?'<span class="lk">LK</span> ':''}${esc(t.sub)}</small></button>`;
+  const thTile=t=>`<button class="tile th" style="--tone:var(--accent)" data-sport="${t.id}" aria-pressed="${T.sport===t.id}"><span class="tname">${sportIcon(t.id)}<b>${esc(t.name)}</b></span><small>${t.lk?'<span class="lk">LK</span> ':''}IF ${esc(t.if)} · ${esc(t.sub)}</small></button>`;
   const randS=`<button class="tile rand" data-sport="zz" aria-pressed="${T.sport==='zz'}"><span class="tname">${sportIcon('zz')}<b>Zufall</b></span><small>Die Seite wählt eine Sportart</small></button>`;
   const theoHtml=T.mode!=='rl'&&THEO.some(t=>t.L[T.lv])?`<div class="subhead"><h3>Sporttheorie nach Kernlehrplan</h3><p class="note">${T.lv==='o'?'Themen aus den sechs Inhaltsfeldern, Grundlage ist der Grundkurs. <span class="lk">LK</span> kennzeichnet Schwerpunkte, die nur im Leistungskurs verbindlich sind.':T.lv==='u'?'Themen aus den sechs Inhaltsfeldern des Kernlehrplans für die Sekundarstufe I, passend für Klasse 5 und 6 (Erprobungsstufe).':'Themen aus den sechs Inhaltsfeldern des Kernlehrplans für die Sekundarstufe I, passend für Klasse 7 bis 10.'}</p></div>
-    ${Object.keys(IFS).map(k=>{ const L=THEO.filter(t=>t.if===k&&t.L[T.lv]); return L.length?`<div class="ifgroup"><span class="eyebrow">Inhaltsfeld ${k}: ${IFS[k]}</span><div class="grid">${L.map(thTile).join('')}</div></div>`:''; }).join('')}
-    <div class="grid"><button class="tile rand" data-sport="zt" aria-pressed="${T.sport==='zt'}"><span class="tname">${sportIcon('zz')}<b>Zufall Theorie</b></span><small>Die Seite wählt ein Theorie-Thema</small></button></div>`:'';
+    <div class="grid">${Object.keys(IFS).flatMap(k=>THEO.filter(t=>t.if===k&&t.L[T.lv])).map(thTile).join('')}<button class="tile rand" data-sport="zt" aria-pressed="${T.sport==='zt'}"><span class="tname">${sportIcon('zz')}<b>Zufall Theorie</b></span><small>Die Seite wählt ein Theorie-Thema</small></button></div>
+    <p class="note">IF = Inhaltsfeld: ${Object.keys(IFS).map(k=>`${k} ${esc(IFS[k])}`).join(' · ')}</p>`:'';
   const allowed=typesFor(selSp,T.lv).map(t=>t.id);
   const typeTiles=TYPES.map((t,i)=>{ const ok=allowed.includes(t.id); return `<button class="tile" style="--tone:${TCOL[i]}" data-type="${t.id}" aria-pressed="${T.type===t.id}" ${ok?'':'disabled'}><b><span class="tdot"></span>${esc(tname(t,selSp))}</b><small>${ok?esc(tdesc(t,selSp)):(t.id==='ka'?'Nur bei Theorie-Themen der Oberstufe':'Passt nicht zu Theorie-Themen')}</small></button>`; }).join('')
     +`<button class="tile rand" data-type="zz" aria-pressed="${T.type==='zz'}"><span class="tname">${sportIcon('zz')}<b>Zufall</b></span><small>Die Seite wählt einen Aufgabentyp</small></button>`;
-  const head=`<header class="top"><div class="brand"><h1>Spielfeldrand</h1><p class="sub">Aufgaben für alle, die heute nicht mitmachen können</p></div>
+  const head=`<header class="top"><div class="brand">${brandH1()}<p class="sub">Aufgaben für alle, die heute nicht mitmachen können</p></div>
    <a class="toplink" href="#start">Code eingeben</a></header>`;
   const modeSeg=`<section class="step"><div class="step-head"><span class="step-no">1</span><h2>Modus</h2></div>
     <div class="seg modes" role="group" aria-label="Modus"><button data-mode="fix" aria-pressed="${T.mode==='fix'}">Aufgabe festlegen</button><button data-mode="rad" aria-pressed="${T.mode==='rad'}">Glücksrad</button><button data-mode="rl" aria-pressed="${T.mode==='rl'}">Hilfsrolle</button><button data-mode="my" aria-pressed="${T.mode==='my'}">Eigene Aufgabe</button><button data-mode="uv" aria-pressed="${T.mode==='uv'}">Unterrichtsvorhaben</button><button data-mode="bw" aria-pressed="${T.mode==='bw'}">Bewerten</button></div></section>`;
@@ -5490,7 +5589,7 @@ function renderTeacher(){
      <input type="url" id="base" placeholder="https://…" value="${esc(store.get('base',''))}">
      <p class="note">Trage den Link ein, über den die Schüler-iPads die Seite öffnen (z. B. den geteilten Link oder später die GitHub-Adresse). Leer lassen = aktuelle Adresse.</p></div>
     <div class="row" style="margin-top:12px"><button class="btn" id="logout">Lehrkraft-Ansicht sperren</button></div>
-   </details>`;
+   </details>${meldTeacherHtml()}`;
   let body;
   if(T.mode==='uv'){ body=uvBody(modeSeg,settings); }
   else if(T.mode==='bw'){ body=bwBody(modeSeg,settings); }
@@ -5527,6 +5626,7 @@ function renderTeacher(){
   if($('#easy')) $('#easy').onchange=e=>{T.easy=e.target.checked;persist();renderTeacher();};
   $('#base').onchange=e=>store.set('base',e.target.value.trim());
   $('#logout').onclick=()=>{ sess.set('ok','0'); renderLock(); };
+  bindMeldTeacher();
   if($('#go')) $('#go').onclick=showQr;
   if(T.mode==='my') bindMy();
   if(T.mode==='uv') bindUV();
@@ -5573,14 +5673,25 @@ function renderStation(c){
 
 /* ---------- Code-Eingabe ---------- */
 function renderCodeEntry(){
-  $('#app').innerHTML=`<header class="top"><div class="brand"><h1>Spielfeldrand</h1><p class="sub">Gib den Code ein, den du von deiner Lehrkraft bekommen hast.</p></div></header>
-   <form id="cf" class="card" style="display:flex;flex-direction:column;gap:12px;max-width:480px">
-    <label for="codein">Aufgabencode von der Lehrkraft</label>
-    <input type="text" id="codein" autocomplete="off" autocapitalize="characters" placeholder="z. B. FB-U-LT-45">
-    <p class="note" id="cerr" hidden>Diesen Code gibt es nicht. Prüfe Bindestriche, Buchstaben und die Minutenzahl am Ende.</p>
-    <button class="btn primary" type="submit">Aufgabe öffnen</button></form>
-   <p class="note" style="margin-top:20px"><a href="#">Zur Lehrkraft-Ansicht</a></p>`;
-  $('#cf').onsubmit=e=>{ e.preventDefault(); const v=$('#codein').value.trim().toLowerCase(); if(parseCode(v)) location.hash=v; else $('#cerr').hidden=false; };
+  $('#app').innerHTML=`<header class="top"><div class="brand">${brandH1()}<p class="sub">Aufgaben für alle, die heute nicht mitmachen können</p></div></header>
+   <section class="hello">
+    <div class="hello-icons" aria-hidden="true">${START_ICONS.map((id,i)=>`<span style="--i:${i}">${sportIcon(id)}</span>`).join('')}</div>
+    <h2 class="hello-h">Hallo! Schön, dass du dabei bist.</h2>
+    <p class="hello-p">Heute machst du nicht mit – aber du bist trotzdem Teil der Stunde. Gib den Code ein, den du von deiner Lehrkraft bekommen hast, oder scanne den QR-Code.</p>
+    <form id="cf" class="card codecard">
+     <label for="codein">Dein Aufgabencode</label>
+     <input type="text" id="codein" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="z. B. FB-U-LT-45">
+     <p class="codehint" id="chint" aria-live="polite">Groß- und Kleinschreibung ist egal, Bindestriche darfst du weglassen.</p>
+     <p class="note bad" id="cerr" hidden>Diesen Code gibt es nicht. Prüfe Buchstaben und die Minutenzahl am Ende.</p>
+     <button class="btn primary big" type="submit">Aufgabe öffnen</button></form>
+    <p class="note" style="margin-top:22px"><a href="#">Zur Lehrkraft-Ansicht</a></p>
+   </section>`;
+  const inp=$('#codein');
+  inp.oninput=()=>{ const raw=inp.value; const up=raw.toUpperCase().replace(/\s/g,'-'); if(up!==raw){ const p=inp.selectionStart; inp.value=up; try{ inp.setSelectionRange(p,p); }catch(e){} }
+    $('#cerr').hidden=true; const c=smartCode(inp.value); const h=$('#chint');
+    if(c){ h.innerHTML=`<b>Gefunden:</b> ${esc(c.toUpperCase())} · ${esc(codeInfo(c))}`; h.classList.add('ok'); inp.classList.add('ok'); }
+    else { h.textContent='Groß- und Kleinschreibung ist egal, Bindestriche darfst du weglassen.'; h.classList.remove('ok'); inp.classList.remove('ok'); } };
+  $('#cf').onsubmit=e=>{ e.preventDefault(); const v=smartCode(inp.value); if(v) location.hash=v; else { $('#cerr').hidden=false; inp.focus(); } };
 }
 
 /* ---------- Schüler: Rahmen ---------- */
@@ -6579,13 +6690,14 @@ async function showQrCustom(o){
   $('#share').onclick=async()=>{ try{ if(navigator.share){ await navigator.share({title:o.ti,url}); return; } await navigator.clipboard.writeText(url); toast('Link kopiert'); }catch(e){} };
 }
 async function renderCustom(payload,print){
-  let o; try{ o=await unpackTask(payload); }catch(e){ $('#app').innerHTML=`<header class="top"><div class="brand"><h1>Spielfeldrand</h1></div></header><div class="card"><p>Diese Aufgabe konnte nicht geöffnet werden. Bitte den QR-Code erneut scannen.</p><p style="margin-top:12px"><a class="btn" href="#start">Zur Code-Eingabe</a></p></div>`; return; }
+  let o; try{ o=await unpackTask(payload); }catch(e){ $('#app').innerHTML=`<header class="top"><div class="brand">${brandH1()}</div></header><div class="card"><p>Diese Aufgabe konnte nicht geöffnet werden. Bitte den QR-Code erneut scannen.</p><p style="margin-top:12px"><a class="btn" href="#start">Zur Code-Eingabe</a></p></div>`; return; }
   const C=customSp(o); const type=typeById(o.ty); const dur=DURS.includes(o.du)?o.du:'45';
   if(print){ renderPrint({cust:{sp:C.sp,lv:C.lv,dur,type}}); return; }
   CUR={sp:C.sp,type,lv:C.lv,dur,dirty:false,saved:false}; CUR_HASH=location.hash; PDF_HOOK=null;
   TASKFN[o.ty](C.sp,C.lv,type,dur);
   if(o.x&&C.base) addExtras(C.base,C.lv,type,dur);
   enhance(C.base||C.sp);
+  studentDecor();
 }
 
 /* ---------- Kopiervorlage (Druckansicht) ---------- */
@@ -6772,7 +6884,7 @@ function renderWheel(c){
   $('#app').innerHTML=`<header class="top"><div class="brand"><h1>Dreh am Rad</h1><div class="chips"><span>${c.sport==='zz'?'Sportart: Überraschung':c.sport==='zt'?'Theorie-Thema: Überraschung':esc(sportById(c.sport).name)}</span><span>${LEVELS[lv].name}${lv==='e'?' · Einfache Sprache':''}</span><span>${dur} Min.</span></div></div></header>
     <div class="stack" style="align-items:center;text-align:center">
       <div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><canvas id="wh" width="800" height="800" aria-label="Glücksrad mit ${segs.length} Kategorien"></canvas></div>
-      <button class="btn primary big" id="spin" style="max-width:440px">Drehen</button>
+      <div class="spinrow"><button class="btn primary big" id="spin">Drehen</button><button class="btn sndbtn" id="snd" type="button" aria-pressed="${store.get('snd','1')==='1'}">${store.get('snd','1')==='1'?'🔊 Ton an':'🔇 Ton aus'}</button></div>
       <div id="out" aria-live="polite"></div>
       <h2 style="align-self:flex-start">Alle Kategorien</h2>
       <div class="catlist">${segs.map((t,i)=>`<div data-cat="${i}" style="border-left:8px solid ${WC[TYPES.indexOf(t)][0]}"><b>${esc(tname(t,pseudo))}</b><small>${esc(tdesc(t,pseudo))}</small></div>`).join('')}</div></div>
@@ -6786,18 +6898,24 @@ function renderWheel(c){
       ctx.save(); ctx.translate(cx,cy); ctx.rotate((a0+a1)/2); ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.fillStyle=wc[1]; ctx.font='800 38px "Big Shoulders Display", "Arial Narrow", sans-serif'; ctx.fillText(tname(segs[i],pseudo),R-22,0); ctx.restore(); }
     ctx.beginPath(); ctx.arc(cx,cy,46,0,7); ctx.fillStyle=cs.getPropertyValue('--surface').trim()||'#fff'; ctx.fill(); ctx.lineWidth=6; ctx.strokeStyle=cs.getPropertyValue('--ink').trim()||'#000'; ctx.stroke(); }
   draw(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
+  $('#snd').onclick=()=>{ const on=store.get('snd','1')!=='1'; store.set('snd',on?'1':'0'); $('#snd').setAttribute('aria-pressed',on); $('#snd').textContent=on?'🔊 Ton an':'🔇 Ton aus'; };
+  let lastSeg=-1;
+  const tick=()=>{ const seg=2*Math.PI/N; const k=Math.floor((((-ang)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/seg); if(k!==lastSeg){ lastSeg=k; if(store.get('snd','1')==='1') beep(1500,22,.07); } };
   $('#spin').onclick=()=>{
     $('#spin').disabled=true; $('#out').innerHTML=''; $$('[data-cat]').forEach(d=>d.classList.remove('hit'));
     const target=Math.floor(Math.random()*N), seg=2*Math.PI/N, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const final=-(target*seg+seg/2)-2*Math.PI*(reduce?1:6)-(Math.random()-.5)*seg*0.6;
     const start=ang%(2*Math.PI), D=reduce?400:4200, t0=performance.now();
-    const step=now=>{ const t=Math.min(1,(now-t0)/D), e=1-Math.pow(1-t,4); ang=start+(final-start)*e; draw(); if(t<1) requestAnimationFrame(step); else finish(target); };
+    const step=now=>{ const t=Math.min(1,(now-t0)/D), e=1-Math.pow(1-t,4); ang=start+(final-start)*e; draw(); tick(); if(t<1) requestAnimationFrame(step); else finish(target); };
     requestAnimationFrame(step);
   };
   function finish(i){
     const sp=c.sport==='zz'?pick(SPORTS):c.sport==='zt'?pick(THEO.filter(x=>x.L[lv]&&(t0=>t0.id!=='ka'||x.ka)(segs[i]))):sportById(c.sport); const t=segs[i]; const code=`${sp.id}-${lv}-${t.id}-${dur}`;
     $(`[data-cat="${i}"]`).classList.add('hit');
-    $('#out').innerHTML=`<div class="card" style="display:flex;flex-direction:column;gap:10px;align-items:center"><span class="eyebrow">${esc(sp.name)}</span><h2>${esc(tname(t,sp))}</h2><p class="muted">${esc(tdesc(t,sp))}</p><a class="btn primary" href="#${code}">Los geht’s</a></div>`;
+    const wc=WC[TYPES.indexOf(t)]||['#173C8C','#FFFFFF'];
+    $('#out').innerHTML=`<div class="wheelhit" style="--wc:${wc[0]};--wt:${wc[1]}"><span class="wh-ey">${sportIcon(sp.id)} ${esc(sp.name)}</span><span class="wh-lbl">Dein Aufgabentyp</span><h2>${esc(tname(t,sp))}</h2><p>${esc(tdesc(t,sp))}</p><a class="btn big" href="#${code}">Los geht’s</a></div>`;
+    beepSeq(); confetti(50);
+    setTimeout(()=>{ try{ $('#out').scrollIntoView({behavior:REDUCE()?'auto':'smooth',block:'center'}); }catch(e){} },80);
   }
 }
 
@@ -7247,6 +7365,246 @@ function roleWarm(R,sp,st,save){
   };
   CUR.rolePdf=pdfFn; draw();
 }
+
+/* ---------- Fehlermeldungen (übernommen aus Mathe-Escape) ----------
+   Ohne Server, ohne Konto:
+   1. Schülergerät -> Lehrkraft: Die Meldung steckt in einem QR-Code. Die Lehrkraft scannt ihn;
+      die Adresse #m=<daten> öffnet Spielfeldrand und übernimmt die Meldung auf dem Lehrkraft-Gerät.
+   2. Lehrkraft -> Entwicklung: aus der Lehrkraft-Ansicht als vorausgefüllte E-Mail an MELDUNG_EMAIL
+      oder als kopierbarer Text.
+   Gespeichert wird immer zuerst im Gerät (localStorage). In der Meldung stehen Aufgabencode, Titel,
+   Kategorie, Zeitpunkt und ein kurzer Freitext - keine Namen, keine Geräte- oder Nutzerkennungen. */
+const MELDUNG_EMAIL='lehrerrabe@gmail.com';
+const MELD_MAX=200;
+const MELD_KAT=[
+ {id:'loesung',text:'Lösung stimmt nicht'},
+ {id:'unklar',text:'Aufgabe ist unklar'},
+ {id:'schreib',text:'Schreibfehler'},
+ {id:'laenge',text:'Passt nicht zur Stundenlänge'},
+ {id:'technik',text:'Technik hakt'},
+ {id:'sonst',text:'Etwas anderes'}];
+const meldKatText=id=>(MELD_KAT.find(k=>k.id===id)||MELD_KAT[MELD_KAT.length-1]).text;
+const meldHash=s=>{ let h=2166136261; for(const ch of String(s)){ h^=ch.codePointAt(0); h=Math.imul(h,16777619); } return (h>>>0).toString(36); };
+const meldListe=()=>{ try{ const a=JSON.parse(store.get('meldungen','[]')); return Array.isArray(a)?a.slice().sort((x,y)=>(y.zeit||0)-(x.zeit||0)):[]; }catch(e){ return []; } };
+const meldSichern=a=>store.set('meldungen',JSON.stringify(a.slice(-300)));
+function meldNeu({code,titel,kat,text='',zeit=null}){
+  const m={code:String(code||'').slice(0,40),titel:String(titel||'').replace(/\s+/g,' ').trim().slice(0,80),
+    kat:MELD_KAT.some(k=>k.id===kat)?kat:'sonst',text:String(text||'').replace(/\s+/g,' ').trim().slice(0,MELD_MAX),zeit:zeit||Math.floor(Date.now()/1000)};
+  m.id=meldHash(`${m.code}|${m.titel}|${m.kat}|${m.text}|${m.zeit}`); return m;
+}
+function meldAufnehmen(m){ const a=meldListe(); if(a.some(x=>x.id===m.id)) return false; a.push(m); meldSichern(a); return true; }
+const meldB64=t=>{ let r=''; new TextEncoder().encode(t).forEach(b=>{ r+=String.fromCharCode(b); }); return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const meldVonB64=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const meldKodiere=m=>meldB64(JSON.stringify([1,m.code,m.titel,m.kat,m.text,m.zeit]));
+function meldDekodiere(s){ try{ const a=JSON.parse(meldVonB64(s)); if(!Array.isArray(a)||a[0]!==1) return null; return meldNeu({code:a[1],titel:a[2],kat:a[3],text:a[4]||'',zeit:a[5]}); }catch(e){ return null; } }
+const meldDatum=s=>{ const d=new Date((s||0)*1000), z=n=>String(n).padStart(2,'0'); return `${z(d.getDate())}.${z(d.getMonth()+1)}.${d.getFullYear()}, ${z(d.getHours())}:${z(d.getMinutes())}`; };
+function meldBeschreibung(m){
+  const c=m.code&&!/^eigen/.test(m.code)?parseCode(m.code):null; const bits=[];
+  if(c){ const sp=c.sport&&sportById(c.sport); if(sp) bits.push(sp.name); if(c.role){ const R=ROLE_DEF.find(r=>r.id===c.role); if(R) bits.push('Hilfsrolle '+R.name); }
+    else if(c.wheel) bits.push('Glücksrad'); else if(c.txt) bits.push('Laufdiktat-Stationstext'); else if(c.type){ const t=typeById(c.type); if(t) bits.push(tname(t,sp)); }
+    if(c.lv&&LEVELS[c.lv]) bits.push(LEVELS[c.lv].name+(c.lv==='e'?' · Einfache Sprache':'')); if(c.dur) bits.push(c.dur+' Min.'); }
+  return bits.join(' · ');
+}
+function meldText(m){
+  const z=[`Aufgabe: ${m.titel||'(ohne Titel)'}`,`Code: ${m.code?m.code.toUpperCase():'-'}${meldBeschreibung(m)?' ('+meldBeschreibung(m)+')':''}`,`Art: ${meldKatText(m.kat)}`,`Gemeldet: ${meldDatum(m.zeit)}`];
+  if(m.text) z.push(`Beschreibung: ${m.text}`); return z.join('\n');
+}
+const meldAlleText=a=>`Fehlermeldungen aus Spielfeldrand\n\n${a.map((m,i)=>`--- Meldung ${i+1} von ${a.length} ---\n${meldText(m)}`).join('\n\n')}\n`;
+function meldMail(a){ const betreff=a.length===1?`Spielfeldrand-Meldung: ${a[0].code?a[0].code.toUpperCase():a[0].titel}`:`Spielfeldrand-Meldungen: ${a.length} Stück`;
+  return `mailto:${MELDUNG_EMAIL}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(meldAlleText(a))}`; }
+async function meldKopieren(t){ try{ await navigator.clipboard.writeText(t); toast('Text kopiert'); }catch(e){ const x=document.createElement('textarea'); x.value=t; document.body.append(x); x.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} x.remove(); toast(ok?'Text kopiert':'Kopieren hat nicht geklappt'); } }
+
+/* Schüleransicht: Knopf am Seitenende */
+function meldBtn(){
+  const a=$('#app'); if(!a||a.querySelector('#meldbtn')) return;
+  const p=document.createElement('p'); p.className='meldrow'; p.innerHTML='<button class="menubtn" id="meldbtn" type="button"><span aria-hidden="true">⚑</span> Fehler melden</button>';
+  a.append(p); $('#meldbtn').onclick=meldDialog;
+}
+function meldKontext(){
+  const raw=location.hash.slice(1); const h1=document.querySelector('#app header h1');
+  const titel=h1?h1.textContent:''; if(/^p?a=/.test(raw)) return {code:'eigene',titel};
+  return {code:parseCode(raw)?raw:'',titel};
+}
+function meldDialog(){
+  const K=meldKontext();
+  $('#layer').innerHTML=`<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="mdh"><div class="panel meldpanel">
+    <h2 id="mdh">Fehler melden</h2>
+    <p class="muted">Ist dir in dieser Aufgabe etwas aufgefallen? Wähle aus, was nicht stimmt.</p>
+    <fieldset class="meldkat"><legend class="sr">Art des Fehlers</legend>${MELD_KAT.map((k,i)=>`<label><input type="radio" name="mkat" value="${k.id}" ${i===0?'checked':''}><span>${esc(k.text)}</span></label>`).join('')}</fieldset>
+    <div class="field" style="width:100%;text-align:left"><label for="mtext">Kurz beschreiben (freiwillig)</label>
+     <textarea id="mtext" maxlength="${MELD_MAX}" placeholder="z. B. In Frage 3 ist die Lösung falsch."></textarea>
+     <p class="note"><span id="mcount">0</span> von ${MELD_MAX} Zeichen. Bitte keine Namen hineinschreiben.</p></div>
+    <div style="display:grid;gap:8px;width:100%"><button class="btn primary" id="mok">Meldung erstellen</button><button class="btn" id="mcancel">Abbrechen</button></div>
+  </div></div>`;
+  $('#mtext').oninput=()=>{ $('#mcount').textContent=$('#mtext').value.length; };
+  $('#mcancel').onclick=closeLayer;
+  $('#mok').onclick=()=>{
+    const m=meldNeu({code:K.code,titel:K.titel,kat:(document.querySelector('input[name=mkat]:checked')||{}).value,text:$('#mtext').value});
+    meldAufnehmen(m);
+    const url=baseUrl()+'#m='+meldKodiere(m);
+    $('#layer').innerHTML=`<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="mqh"><div class="panel">
+      <h2 id="mqh">Danke für deine Meldung!</h2>
+      <p class="muted">Zeig diesen QR-Code deiner Lehrkraft. Sie scannt ihn mit ihrem Gerät, dann kommt die Meldung bei ihr an.</p>
+      <div class="qrbox" id="qr"></div>
+      <p class="note">${esc(meldKatText(m.kat))}${m.text?' · „'+esc(m.text)+'“':''}</p>
+      <button class="btn primary" id="mclose">Schließen und weiterarbeiten</button></div></div>`;
+    try{ new QRCode($('#qr'),{text:url,width:300,height:300,colorDark:'#000000',colorLight:'#FFFFFF',correctLevel:url.length>600?QRCode.CorrectLevel.L:QRCode.CorrectLevel.M}); }catch(e){ $('#qr').textContent='QR-Code konnte nicht erzeugt werden.'; }
+    $('#mclose').onclick=closeLayer;
+  };
+}
+
+/* Lehrkraft scannt den QR-Code: #m=<daten> */
+function renderMeldEmpfang(s){
+  const m=meldDekodiere(s);
+  if(!m){ $('#app').innerHTML=`<header class="top"><div class="brand">${brandH1()}</div></header><div class="card"><p>Diese Meldung konnte nicht gelesen werden. Bitte den QR-Code noch einmal scannen.</p><p style="margin-top:12px"><a class="btn" href="#">Zur Lehrkraft-Ansicht</a></p></div>`; return; }
+  const neu=meldAufnehmen(m);
+  $('#app').innerHTML=`<header class="top"><div class="brand"><h1>Fehlermeldung</h1><p class="sub">${neu?'Die Meldung wurde auf diesem Gerät gespeichert.':'Diese Meldung war auf diesem Gerät schon gespeichert.'}</p></div></header>
+   <div class="card meldcard"><span class="eyebrow">${esc(meldKatText(m.kat))}</span><h2>${esc(m.titel||'(ohne Titel)')}</h2>
+    <p class="muted">${m.code?`Code ${esc(m.code.toUpperCase())}`:''}${meldBeschreibung(m)?' · '+esc(meldBeschreibung(m)):''}</p>
+    ${m.text?`<p>„${esc(m.text)}“</p>`:''}<p class="note">Gemeldet am ${meldDatum(m.zeit)}</p>
+    <div class="row" style="margin-top:12px"><a class="btn primary" href="${esc(meldMail([m]))}">Per E-Mail an ${esc(MELDUNG_EMAIL)}</a>${m.code&&m.code!=='eigene'?`<a class="btn" href="#${esc(m.code)}">Aufgabe ansehen</a>`:''}<a class="btn" href="#">Alle Meldungen in der Lehrkraft-Ansicht</a></div></div>`;
+}
+
+/* Lehrkraft-Ansicht: Liste der Meldungen */
+function meldTeacherHtml(){
+  const a=meldListe();
+  return `<details class="card" id="meldbox"${sess.get('meldopen')==='1'?' open':''}><summary><b>Fehlermeldungen${a.length?` (${a.length})`:''}</b></summary>
+   ${a.length?`<p class="note" style="margin-top:10px">Meldungen, die auf diesem Gerät angekommen sind (per QR-Code gescannt oder hier erstellt).</p>
+   <ul class="meldlist">${a.map(m=>`<li><div><b>${esc(meldKatText(m.kat))}</b> · ${esc(m.titel||'(ohne Titel)')}<br><span class="muted">${m.code?esc(m.code.toUpperCase())+' · ':''}${meldDatum(m.zeit)}</span>${m.text?`<br>„${esc(m.text)}“`:''}</div>
+     <div class="row"><a class="btn" href="${esc(meldMail([m]))}">E-Mail</a><button class="btn danger" data-mdel="${esc(m.id)}" type="button">Löschen</button></div></li>`).join('')}</ul>
+   <div class="row" style="margin-top:12px"><a class="btn primary" href="${esc(meldMail(a))}">Alle per E-Mail an ${esc(MELDUNG_EMAIL)}</a><button class="btn" id="mcopy" type="button">Als Text kopieren</button><button class="btn danger" id="mdelall" type="button">Alle löschen</button></div>
+   <p class="note">Falls sich beim Tippen auf „E-Mail“ kein Mailprogramm öffnet: „Als Text kopieren“ und selbst an ${esc(MELDUNG_EMAIL)} schicken.</p>`
+   :`<p class="note" style="margin-top:10px">Noch keine Meldungen auf diesem Gerät. Schüler finden in jeder Aufgabe ganz unten den Knopf „Fehler melden“ und zeigen dir danach einen QR-Code, den du mit diesem Gerät scannst.</p>`}
+  </details>`;
+}
+function bindMeldTeacher(){
+  const box=$('#meldbox'); if(!box) return;
+  box.addEventListener('toggle',()=>sess.set('meldopen',box.open?'1':'0'));
+  box.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=()=>{ meldSichern(meldListe().filter(m=>m.id!==b.dataset.mdel)); renderTeacher(); });
+  if($('#mcopy')) $('#mcopy').onclick=()=>meldKopieren(meldAlleText(meldListe()));
+  if($('#mdelall')) $('#mdelall').onclick=()=>{ const b=$('#mdelall'); if(b.dataset.sure){ meldSichern([]); toast('Alle Meldungen gelöscht'); renderTeacher(); } else { b.dataset.sure='1'; b.textContent='Wirklich alle löschen?'; } };
+}
+Object.assign(EN,{'Fehler melden':'Report a mistake','Fehlermeldungen':'Error reports','Lösung stimmt nicht':'Solution is wrong','Aufgabe ist unklar':'Task is unclear','Schreibfehler':'Typo','Passt nicht zur Stundenlänge':'Does not fit the lesson length','Technik hakt':'Technical problem','Etwas anderes':'Something else','Meldung erstellen':'Create report','Abbrechen':'Cancel','Kurz beschreiben (freiwillig)':'Short description (optional)','Danke für deine Meldung!':'Thanks for your report!','Schließen und weiterarbeiten':'Close and continue','Als Text kopieren':'Copy as text','Alle löschen':'Delete all','Löschen':'Delete'});
+
+/* ================= Gestaltung (04.11.2026) ================= */
+function brandH1(){ return `<h1 class="logoh"><img class="logo" src="${LOGO_SRC}" alt="" width="56" height="56">Spielfeldrand</h1>`; }
+const REDUCE=()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+
+/* Kopffarbe je Bewegungsfeld (dunkle Töne, damit weiße Schrift gut lesbar bleibt) */
+const HEAD_TONE=bf=>/Inhaltsfeld/.test(bf||'')?null:/BF 7/.test(bf)?'#A8301D':/BF 3/.test(bf)?'#8F5D00':/BF 4/.test(bf)?'#0C6A82':/BF 5/.test(bf)?'#1A6B46':/BF 6/.test(bf)?'#5B3AA0':/BF 1/.test(bf)?'#A9530F':/BF 9/.test(bf)?'#3A4759':/BF 2/.test(bf)?'#86481A':/BF 8/.test(bf)?'#0A636C':null;
+function tintHeader(sp){
+  const h=document.querySelector('#app header.top'); if(!h||!sp) return;
+  const c=HEAD_TONE(sp.bf); if(!c) return;
+  h.style.setProperty('--court',c); h.classList.add('tinted');
+}
+
+/* Fortschrittsanzeige für Aufgaben */
+let PROG_OBS=null;
+function progFields(){
+  const st=$('#app .stack'); if(!st) return [];
+  const f=[];
+  st.querySelectorAll('input.gap').forEach(e=>f.push(()=>e.value.trim()!==''));
+  st.querySelectorAll('textarea').forEach(e=>f.push(()=>e.value.trim()!==''));
+  st.querySelectorAll('fieldset.q').forEach(e=>f.push(()=>!!e.querySelector('input:checked')));
+  st.querySelectorAll('.match [data-l]').forEach(e=>f.push(()=>e.dataset.pair!==undefined&&e.dataset.pair!==''));
+  st.querySelectorAll('select').forEach(e=>f.push(()=>e.selectedIndex>0));
+  return f;
+}
+function progressBar(){
+  if(!CUR||CUR.role||(CUR.type&&CUR.type.id==='rl')) return;
+  const head=$('#app header.top'); if(!head||$('#prog')) return;
+  const secsEl=[...document.querySelectorAll('#app .stack h2')];
+  const bar=document.createElement('div'); bar.id='prog'; bar.className='prog'; bar.setAttribute('role','status');
+  bar.innerHTML='<div class="prog-in"><span class="prog-sec" id="progsec"></span><span class="prog-txt" id="progtxt"></span></div><div class="prog-track"><div class="prog-fill" id="progfill"></div></div>';
+  head.after(bar);
+  let cur=0;
+  const upd=()=>{
+    if(!document.body.contains(bar)) return;
+    const F=progFields(); const fin=isFinished();
+    const n=F.filter(x=>x()).length, N=F.length;
+    const pct=fin?100:N?Math.round(n/N*100):0;
+    $('#progfill').style.width=pct+'%';
+    $('#progtxt').textContent=fin?'Fertig!':N?`${n} von ${N} ${N===1?'Feld':'Feldern'} ausgefüllt`:'';
+    $('#progsec').textContent=secsEl.length>1?`Abschnitt ${cur+1} von ${secsEl.length}`:'';
+    bar.classList.toggle('full',pct===100);
+  };
+  if(PROG_OBS) PROG_OBS.disconnect();
+  if(secsEl.length>1&&'IntersectionObserver' in window){
+    PROG_OBS=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ const i=secsEl.indexOf(e.target); if(i>=0){ cur=i; upd(); } } }); },{rootMargin:'-20% 0px -60% 0px'});
+    secsEl.forEach(e=>PROG_OBS.observe(e));
+  }
+  const a=$('#app'); a.addEventListener('input',upd); a.addEventListener('change',upd); a.addEventListener('click',()=>setTimeout(upd,30));
+  upd(); CUR.progUpd=upd;
+}
+
+/* Abschluss: Geschafft-Karte mit Konfetti */
+function confetti(n=90){
+  if(REDUCE()) return;
+  const box=document.createElement('div'); box.className='confetti'; box.setAttribute('aria-hidden','true');
+  const cols=['#F2B705','#D2412A','#22875A','#1D5BB8','#7A4FC4','#E07A1F','#1A8BA6'];
+  for(let i=0;i<n;i++){ const s=document.createElement('i'); s.style.left=Math.random()*100+'%'; s.style.background=cols[i%cols.length];
+    s.style.animationDelay=(Math.random()*.6)+'s'; s.style.animationDuration=(2.2+Math.random()*1.6)+'s';
+    s.style.setProperty('--dx',(Math.random()*160-80)+'px'); s.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    if(i%3===0){ s.style.borderRadius='50%'; } box.append(s); }
+  document.body.append(box); setTimeout(()=>box.remove(),4500);
+}
+function cheer(){
+  const t=($('#res')&&$('#res').textContent)||''; const m=[...t.matchAll(/(\d+)\s*(?:von|\/)\s*(\d+)/g)];
+  let a=0,b=0; m.forEach(x=>{ a+=+x[1]; b+=+x[2]; });
+  if(!b) return [pick(['Geschafft!','Super, fertig!','Stark gemacht!']),'Du hast die Aufgabe abgeschlossen. Speichere jetzt deine Lösung als PDF.'];
+  const q=a/b;
+  if(q>=.85) return [pick(['Richtig stark!','Klasse Arbeit!','Super gemacht!']),'Fast alles richtig – speichere jetzt deine Lösung als PDF.'];
+  if(q>=.5) return [pick(['Gut gemacht!','Geschafft!']),'Schau dir die markierten Stellen noch einmal an und speichere dann deine Lösung als PDF.'];
+  return ['Geschafft!','Vergleiche deine Antworten mit den Lösungen – daraus lernst du am meisten. Danach speicherst du alles als PDF.'];
+}
+function celebrate(d){
+  if(d.querySelector('.yay')) return;
+  const sp=CUR&&CUR.sp; const res=$('#res');
+  const C=cheer(); const card=document.createElement('div'); card.className='yay';
+  if(sp){ const c=HEAD_TONE(sp.bf); if(c) card.style.setProperty('--yay',c); }
+  card.innerHTML=`<svg class="yay-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6h18v10a9 9 0 0 1-18 0z"/><path d="M15 9H8c0 6 3 9 7 9M33 9h7c0 6-3 9-7 9M24 25v8M17 41h14M19 33h10v8H19z"/></svg>
+    <div><b class="yay-t">${esc(C[0])}</b><span class="yay-s">${esc(C[1])}</span></div>`;
+  d.prepend(card);
+  if(res) res.classList.add('pop');
+  confetti(); beepSeq();
+  setTimeout(()=>{ try{ d.scrollIntoView({behavior:REDUCE()?'auto':'smooth',block:'start'}); }catch(e){} },60);
+  if(CUR&&CUR.progUpd) CUR.progUpd();
+}
+function beepSeq(){ if(store.get('snd','1')!=='1') return; try{ [660,880,1175].forEach((f,i)=>setTimeout(()=>beep(f,130,.12),i*120)); }catch(e){} }
+const DONE_OBS=new MutationObserver(ms=>{ for(const m of ms){ const t=m.target; if(t.id==='done'&&!t.hidden) celebrate(t); } });
+DONE_OBS.observe(document.getElementById('app'),{subtree:true,attributes:true,attributeFilter:['hidden']});
+
+/* Alles, was nach dem Aufbau einer Schülerseite dazukommt */
+function studentDecor(){
+  const raw=location.hash.slice(1), c=parseCode(raw);
+  let sp=null; if(c&&c.sport&&c.sport!=='zz'&&c.sport!=='zt') sp=sportById(c.sport); else if(CUR&&CUR.sp&&CUR.sp.bf) sp=CUR.sp;
+  if(sp&&!c?.wheel) tintHeader(sp);
+  if(!(c&&(c.role||c.txt||c.wheel))) progressBar();
+  meldBtn();
+}
+
+/* Code-Eingabe: Bindestriche dürfen fehlen */
+function smartCode(v){
+  v=String(v||'').trim().toLowerCase().replace(/\s+/g,'-').replace(/-+/g,'-');
+  if(!v) return null; if(parseCode(v)) return v;
+  const s=v.replace(/-/g,''); if(s.length<3||s.length>16) return null;
+  const hits=new Set(); const L=s.length;
+  for(let mask=0;mask<(1<<(L-1));mask++){ let o=s[0]; for(let i=1;i<L;i++){ if(mask&(1<<(i-1))) o+='-'; o+=s[i]; } if(parseCode(o)) hits.add(o); if(hits.size>1) return null; }
+  return hits.size===1?[...hits][0]:null;
+}
+function codeInfo(code){
+  const c=parseCode(code); if(!c) return '';
+  const sp=c.sport&&sportById(c.sport); const bits=[];
+  if(c.wheel) bits.push('Glücksrad'); if(c.role){ const R=ROLE_DEF.find(r=>r.id===c.role); if(R) bits.push(R.name); }
+  if(sp) bits.push(sp.name); else if(c.sport==='zz') bits.push('Sportart zufällig'); else if(c.sport==='zt') bits.push('Theorie-Thema zufällig');
+  if(c.type&&!c.wheel){ const t=typeById(c.type); if(t) bits.push(tname(t,sp)); }
+  if(c.txt) bits.push('Laufdiktat-Text'); if(c.dur) bits.push(c.dur+' Min.');
+  return bits.join(' · ');
+}
+const START_ICONS=['fb','bb','sw','la','vb','tu','ta','au','uf','tn'];
+Object.assign(EN,{'Hallo! Schön, dass du dabei bist.':'Hi! Great to have you here.','Dein Aufgabencode':'Your task code','Aufgabe öffnen':'Open task','Groß- und Kleinschreibung ist egal, Bindestriche darfst du weglassen.':'Upper or lower case does not matter, you can leave out the dashes.','Dein Aufgabentyp':'Your task type','Los geht’s':'Let’s go','Geschafft!':'Done!','Gut gemacht!':'Well done!','Richtig stark!':'Really strong!','Klasse Arbeit!':'Great work!','Super gemacht!':'Super job!','Super, fertig!':'Great, finished!','Stark gemacht!':'Nicely done!','Fertig!':'Finished!'});
+EN_RX.push([/^(\d+) von (\d+) (Feld|Feldern) ausgefüllt$/,(m,a,b)=>`${a} of ${b} fields filled in`],[/^Abschnitt (\d+) von (\d+)$/,(m,a,b)=>`Section ${a} of ${b}`]);
+
 
 initLang(); route();
 })();
