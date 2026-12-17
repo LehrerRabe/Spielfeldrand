@@ -707,8 +707,29 @@ input.rpsubin{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line
 .camtag select{background:rgba(21,33,42,.75);color:#fff;border-color:rgba(255,255,255,.4)}
 .camstat{font-weight:700;color:var(--muted);margin-left:auto}
 .tkbtn.camlive{background:var(--court);border-color:var(--court);color:#fff}
-#camteach:fullscreen{background:#0B1218;padding:12px;overflow:auto}
-#camteach:fullscreen .camnote{display:none}
+.camstage{position:relative}
+.campip{position:absolute;width:22%;max-width:240px;min-width:120px;border:2px solid #fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.45);background:#000;cursor:pointer;z-index:3}
+.campip[hidden]{display:none}
+.campip[data-pos="br"]{right:10px;bottom:10px}.campip[data-pos="bl"]{left:10px;bottom:10px}.campip[data-pos="tl"]{left:10px;top:10px}.campip[data-pos="tr"]{right:10px;top:10px}
+.campipv{display:block;width:100%;height:auto}
+.campipv.mir{transform:scaleX(-1)}
+.campipl{position:absolute;left:6px;top:4px;font-size:.75rem;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
+.campipl::first-letter{color:#ff4d4d}
+.camdl{display:none;background:rgba(21,33,42,.75);color:#fff;font-weight:700;border-radius:999px;padding:5px 12px;border:1.5px solid rgba(255,255,255,.4)}
+.camfsx{display:none}
+html.camfsroot,html.camfsroot body{overflow:hidden}
+.cam.camfs{position:fixed;inset:0;z-index:2147483000;background:#0B1218;padding:8px;display:flex;flex-direction:column;gap:0}
+.cam.camfs>.camnote,.cam.camfs>.camerr,.cam.camfs>.cambar{display:none}
+.cam.camfs .camstage{flex:1;min-height:0}
+.cam.camfs .camviews{height:100%;grid-auto-rows:1fr;gap:6px}
+.cam.camfs .camviews[data-n="2"]{grid-template-columns:1fr 1fr}
+.cam.camfs .camviews[data-n="3"],.cam.camfs .camviews[data-n="4"]{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.cam.camfs .camview{min-height:0;border-radius:8px;background:#000}
+.cam.camfs .camview canvas{width:100%;height:100%;object-fit:contain}
+.cam.camfs .camtag select{display:none}
+.cam.camfs .camdl{display:inline-block}
+.cam.camfs .camfsx{display:block;position:absolute;right:10px;top:10px;z-index:4;font:inherit;font-weight:800;background:rgba(21,33,42,.85);color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;cursor:pointer}
+.cam.camfs .campip[data-pos="tr"]{top:58px}
 @media (max-width:640px){.camviews[data-n="2"],.camviews[data-n="3"],.camviews[data-n="4"]{grid-template-columns:1fr}}
 </style>
 </head>
@@ -8750,7 +8771,8 @@ window.addEventListener('hashchange',camStop);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&CAM_ACTIVE) CAM_ACTIVE.sleep(); });
 function camStation(wrap,opts={}){
   camStop();
-  const P=Object.assign({views:1,delays:[5,10,15,20],grid:'0',mirror:false,facing:'environment',rate:.5},opts.prefs||{});
+  const P=Object.assign({views:1,delays:[5,10,15,20],grid:'0',mirror:false,facing:'environment',rate:.5,pip:true,pipPos:'br'},opts.prefs||{});
+  const PIPS=['br','bl','tl','tr'];
   const savePrefs=()=>{ if(opts.onPrefs) opts.onPrefs(P); };
   const ok=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&window.isSecureContext!==false;
   wrap.innerHTML=`<div class="cam">
@@ -8758,21 +8780,37 @@ function camStation(wrap,opts={}){
     ${ok?'':`<div class="camerr"><b>Die Kamera ist hier nicht verfügbar.</b> Sie funktioniert nur, wenn Spielfeldrand über die Internetadresse (https, z. B. GitHub) geöffnet wird – nicht als heruntergeladene Datei.</div>`}
     <div class="cambar"><button type="button" class="btn primary" id="camgo"${ok?'':' disabled'}>Kamera starten</button><button type="button" class="tkbtn" id="camflip">Kamera wechseln</button><button type="button" class="tkbtn" id="cammir" aria-pressed="${P.mirror}">Spiegeln</button>
       <label class="camsel">Ansichten <select id="camviews">${[1,2,3,4].map(n=>`<option value="${n}"${P.views===n?' selected':''}>${n}</option>`).join('')}</select></label>
-      <label class="camsel">Gitter <select id="camgrid">${CAM_GRIDS.map(g=>`<option value="${g[0]}"${P.grid===g[0]?' selected':''}>${g[1]}</option>`).join('')}</select></label></div>
-    <div class="camviews" id="camv"></div>
+      <label class="camsel">Gitter <select id="camgrid">${CAM_GRIDS.map(g=>`<option value="${g[0]}"${P.grid===g[0]?' selected':''}>${g[1]}</option>`).join('')}</select></label>
+      <button type="button" class="tkbtn" id="campip" aria-pressed="${P.pip}" title="Zeigt klein das aktuelle Kamerabild – so lässt sich das iPad leichter ausrichten">Livebild klein</button>
+      <button type="button" class="tkbtn" id="camfs" title="Große Bilder, Einstellungen sind dann gesperrt">⛶ Vollbild</button></div>
+    <div class="camstage"><div class="camviews" id="camv"></div>
+      <div class="campip" id="campipw" data-pos="${P.pipPos}" hidden title="Tippen: Livebild in eine andere Ecke schieben"><span class="campipl">● Live</span></div>
+      <button type="button" class="camfsx" id="camfsx">✕ Vollbild beenden</button></div>
     <div class="cambar camctl"><button type="button" class="tkbtn camlive" id="campause" disabled>⏸ Standbild</button><button type="button" class="tkbtn" id="camback" disabled>◀ Bild</button><button type="button" class="tkbtn" id="camfwd" disabled>Bild ▶</button>
       <button type="button" class="tkbtn" id="camslow" disabled>Zeitlupe ▶</button><label class="camsel">Tempo <select id="camrate"><option value=".5"${P.rate==.5?' selected':''}>½</option><option value=".25"${P.rate==.25?' selected':''}>¼</option></select></label>
       <span class="camstat" id="camstat">Kamera aus</span></div>
   </div>`;
   const V=document.createElement('video'); V.muted=true; V.playsInline=true; V.setAttribute('playsinline',''); V.autoplay=true;
+  V.className='campipv'+(P.mirror?' mir':''); wrap.querySelector('#campipw').prepend(V);
+  const camEl=wrap.querySelector('.cam'), pipW=wrap.querySelector('#campipw');
+  const pipShow=()=>{ pipW.hidden=!(stream&&P.pip); };
+  let fs=false;
+  function enterFs(){ if(fs) return; fs=true; camEl.classList.add('camfs'); document.documentElement.classList.add('camfsroot');
+    if(mode==='pause'||mode==='slow'){ mode='live'; lastTick=0; startCap(); upd(); }
+    try{ const r=camEl.requestFullscreen||camEl.webkitRequestFullscreen; if(r){ const q=r.call(camEl); if(q&&q.catch) q.catch(()=>{}); } }catch(e){} }
+  function exitFs(){ if(!fs) return; fs=false; camEl.classList.remove('camfs'); document.documentElement.classList.remove('camfsroot');
+    try{ const fe=document.fullscreenElement||document.webkitFullscreenElement; if(fe){ const x=document.exitFullscreen||document.webkitExitFullscreen; if(x){ const q=x.call(document); if(q&&q.catch) q.catch(()=>{}); } } }catch(e){} }
+  const onFsChange=()=>{ if(fs&&!(document.fullscreenElement||document.webkitFullscreenElement)) exitFs(); };
+  document.addEventListener('fullscreenchange',onFsChange); document.addEventListener('webkitfullscreenchange',onFsChange);
+  const onKey=e=>{ if(e.key==='Escape') exitFs(); }; document.addEventListener('keydown',onKey);
   const grab=document.createElement('canvas'); const gx=grab.getContext('2d');
   let stream=null, buf=[], cap=null, raf=null, wl=null, mode='off', tPause=0, lastTick=0, cache=new Map(), sleeping=false;
   const views=()=>[...wrap.querySelectorAll('.camview')];
   function layout(){
     const n=P.views; const box=wrap.querySelector('#camv'); box.dataset.n=n;
     box.innerHTML=Array.from({length:n},(_,i)=>`<div class="camview"><canvas width="${CAM_W}" height="${Math.round(CAM_W*9/16)}"${P.mirror?' class="mir"':''}></canvas><canvas class="camgridc" width="${CAM_W}" height="${Math.round(CAM_W*9/16)}"></canvas>
-      <div class="camtag"><select data-vd="${i}" aria-label="Verzögerung Ansicht ${i+1}">${CAM_DELAYS.map(d=>`<option value="${d}"${P.delays[i]===d?' selected':''}>${d} s später</option>`).join('')}</select></div></div>`).join('');
-    box.querySelectorAll('[data-vd]').forEach(s=>s.onchange=()=>{ P.delays[+s.dataset.vd]=+s.value; savePrefs(); });
+      <div class="camtag"><select data-vd="${i}" aria-label="Verzögerung Ansicht ${i+1}">${CAM_DELAYS.map(d=>`<option value="${d}"${P.delays[i]===d?' selected':''}>${d} s später</option>`).join('')}</select><span class="camdl">${P.delays[i]} s später</span></div></div>`).join('');
+    box.querySelectorAll('[data-vd]').forEach(s=>s.onchange=()=>{ P.delays[+s.dataset.vd]=+s.value; s.nextElementSibling.textContent=s.value+' s später'; savePrefs(); });
     drawGrids();
   }
   function drawGrids(){
@@ -8790,7 +8828,7 @@ function camStation(wrap,opts={}){
       V.srcObject=stream; await V.play().catch(()=>{});
       mode='live'; sleeping=false; ctl(true); wrap.querySelector('#camgo').textContent='Kamera beenden';
       try{ if(navigator.wakeLock) wl=await navigator.wakeLock.request('screen'); }catch(e){}
-      startCap(); loop(); stat('Live – Puffer füllt sich …');
+      startCap(); loop(); pipShow(); stat('Live – Puffer füllt sich …');
     }catch(e){ stat('Kein Zugriff auf die Kamera'); toast(e&&e.name==='NotAllowedError'?'Der Kamerazugriff wurde nicht erlaubt. Erlaube ihn in Safari und versuche es noch einmal.':'Die Kamera konnte nicht gestartet werden.'); }
   }
   function startCap(){
@@ -8826,10 +8864,13 @@ function camStation(wrap,opts={}){
     pb.textContent=mode==='live'?'⏸ Standbild':'● Live'; pb.classList.toggle('camlive',mode==='live');
     sb.textContent=mode==='slow'?'⏸ Zeitlupe anhalten':'Zeitlupe ▶';
     if(mode==='pause') stat('Standbild – mit ◀ ▶ Bild für Bild, oder Zeitlupe'); if(mode==='slow') stat(`Zeitlupe ${P.rate==.5?'½':'¼'}`); }
-  function stopAll(){ mode='off'; clearInterval(cap); cancelAnimationFrame(raf); if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; buf=[]; cache.clear(); try{ wl&&wl.release(); }catch(e){} wl=null; ctl(false); const g=wrap.querySelector('#camgo'); if(g) g.textContent='Kamera starten'; stat('Kamera aus – Puffer gelöscht'); }
+  function stopAll(){ exitFs(); mode='off'; clearInterval(cap); cancelAnimationFrame(raf); if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; buf=[]; cache.clear(); try{ wl&&wl.release(); }catch(e){} wl=null; ctl(false); const g=wrap.querySelector('#camgo'); if(g) g.textContent='Kamera starten'; V.srcObject=null; pipShow(); stat('Kamera aus – Puffer gelöscht'); }
   wrap.querySelector('#camgo').onclick=()=>{ if(mode==='off') start(); else stopAll(); };
   wrap.querySelector('#camflip').onclick=()=>{ P.facing=P.facing==='environment'?'user':'environment'; savePrefs(); if(mode!=='off'){ buf=[]; cache.clear(); start(); } else toast(P.facing==='user'?'Frontkamera gewählt':'Rückkamera gewählt'); };
-  wrap.querySelector('#cammir').onclick=e=>{ P.mirror=!P.mirror; e.currentTarget.setAttribute('aria-pressed',P.mirror); savePrefs(); views().forEach(v=>v.querySelector('canvas').classList.toggle('mir',P.mirror)); };
+  wrap.querySelector('#cammir').onclick=e=>{ P.mirror=!P.mirror; e.currentTarget.setAttribute('aria-pressed',P.mirror); savePrefs(); views().forEach(v=>v.querySelector('canvas').classList.toggle('mir',P.mirror)); V.classList.toggle('mir',P.mirror); };
+  wrap.querySelector('#campip').onclick=e=>{ P.pip=!P.pip; e.currentTarget.setAttribute('aria-pressed',P.pip); savePrefs(); pipShow(); };
+  pipW.onclick=()=>{ P.pipPos=PIPS[(PIPS.indexOf(P.pipPos)+1)%PIPS.length]; pipW.dataset.pos=P.pipPos; savePrefs(); };
+  wrap.querySelector('#camfs').onclick=enterFs; wrap.querySelector('#camfsx').onclick=exitFs;
   wrap.querySelector('#camviews').onchange=e=>{ P.views=+e.target.value; savePrefs(); layout(); };
   wrap.querySelector('#camgrid').onchange=e=>{ P.grid=e.target.value; savePrefs(); drawGrids(); };
   wrap.querySelector('#camrate').onchange=e=>{ P.rate=+e.target.value; savePrefs(); upd(); };
@@ -8837,7 +8878,7 @@ function camStation(wrap,opts={}){
   const step=s=>{ if(mode==='live'){ mode='pause'; tPause=performance.now(); } else if(mode==='slow') mode='pause'; tPause+=s*1000/CAM_FPS; upd(); };
   wrap.querySelector('#camback').onclick=()=>step(-1); wrap.querySelector('#camfwd').onclick=()=>step(1);
   wrap.querySelector('#camslow').onclick=()=>{ if(mode==='slow'){ mode='pause'; } else { if(mode==='live'){ tPause=performance.now()-3000; } mode='slow'; } lastTick=0; upd(); };
-  CAM_ACTIVE={ stop:stopAll, sleep(){ if(mode!=='off'){ stopAll(); stat('Kamera wurde beim Verlassen der Seite beendet'); } } };
+  CAM_ACTIVE={ stop(){ stopAll(); document.removeEventListener('fullscreenchange',onFsChange); document.removeEventListener('webkitfullscreenchange',onFsChange); document.removeEventListener('keydown',onKey); }, sleep(){ if(mode!=='off'){ stopAll(); stat('Kamera wurde beim Verlassen der Seite beendet'); } } };
   return CAM_ACTIVE;
 }
 /* ---------- Hilfsrolle Kamerastation ---------- */
@@ -8875,15 +8916,14 @@ function roleCam(R,sp,st,save){
 /* ---------- Lehrkraft-Modus „Kamera“ ---------- */
 function camTeacherBody(modeSeg,settings){
   return modeSeg+`<section class="step"><div class="step-head"><span class="step-no">2</span><h2>Kamera mit Verzögerung</h2></div>
-    <p class="note">Zum Beispiel am Beamer oder auf einem iPad am Rand: Die Klasse sieht ihre Bewegung zeitversetzt. Bis zu vier Ansichten mit eigener Verzögerung, Standbild, Bild für Bild, Zeitlupe und Gitter. Bitte vorher klären, ob Kamerabilder an der Schule erlaubt sind.</p>
-    <div id="camteach"></div><div class="row" style="margin-top:10px"><button class="btn" id="camfull" type="button">Vollbild</button></div></section>${settings}`;
+    <p class="note">Zum Beispiel am Beamer oder auf einem iPad am Rand: Die Klasse sieht ihre Bewegung zeitversetzt. Bis zu vier Ansichten mit eigener Verzögerung, Standbild, Bild für Bild, Zeitlupe und Gitter. Das kleine Livebild hilft beim Ausrichten; im Vollbild sind die Bilder groß und die Einstellungen gesperrt. Bitte vorher klären, ob Kamerabilder an der Schule erlaubt sind.</p>
+    <div id="camteach"></div></section>${settings}`;
 }
 function camTeacherBind(){
   let pr=null; try{ pr=JSON.parse(store.get('camprefs','null')); }catch(e){}
   camStation($('#camteach'),{prefs:pr,onPrefs:p=>{ try{ store.set('camprefs',JSON.stringify(p)); }catch(e){} }});
-  $('#camfull').onclick=()=>{ const el=$('#camteach'); (el.requestFullscreen||el.webkitRequestFullscreen||(()=>toast('Vollbild wird hier nicht unterstützt'))).call(el); };
 }
-Object.assign(EN,{'Kamerastation':'Camera station','Kamera starten':'Start camera','Kamera beenden':'Stop camera','Standbild':'Freeze','Zeitlupe':'Slow motion','Gitter':'Grid','Spiegeln':'Mirror','Kamera wechseln':'Switch camera','Kamera':'Camera'});
+Object.assign(EN,{'Kamerastation':'Camera station','Kamera starten':'Start camera','Kamera beenden':'Stop camera','Standbild':'Freeze','Zeitlupe':'Slow motion','Gitter':'Grid','Spiegeln':'Mirror','Kamera wechseln':'Switch camera','Kamera':'Camera','Livebild klein':'Small live view','Vollbild beenden':'Exit full screen'});
 
 initLang(); route();
 })();
